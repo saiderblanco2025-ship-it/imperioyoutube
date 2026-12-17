@@ -1,0 +1,35 @@
+# Secrets & local configuration (NEVER commit real API keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local generated outputs, SQLite database & Whisper binary models
+output/
+models/
+*.db
+*.sqlite
+*.sqlite3
+*.mp4
+*.mkv
+*.wav
+*.mp3
+*.log
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/
+
+# OS / IDE artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

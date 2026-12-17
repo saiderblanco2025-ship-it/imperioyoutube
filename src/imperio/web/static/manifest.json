@@ -1,0 +1,9 @@
+{
+  "name": "Tu Imperio YouTube — Suite Abierta",
+  "short_name": "ImperioPro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08080b",
+  "theme_color": "#f97316",
+  "description": "Suite integral de producción audiovisual, nichos, branding e infoproductos para YouTube."
+}

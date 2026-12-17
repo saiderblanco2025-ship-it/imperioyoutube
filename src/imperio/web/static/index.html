@@ -1,0 +1,2685 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f97316" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>Suite Tu Imperio YouTube | ImperioPro Local</title>
+  <style>
+    :root {
+      --bg: #08080b;
+      --surface: #111114;
+      --surface-2: #17171c;
+      --border: #24242b;
+      --border-soft: #1d1d24;
+      --text: #f4f4f7;
+      --muted: #8b8b96;
+      --orange: #e06b14;
+      --orange-bright: #f97316;
+      --purple: #6d4aff;
+      --purple-bg: #1b142c;
+      --purple-border: #3a2b60;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(109, 74, 255, 0.08), transparent 46%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='600' viewBox='0 0 1440 600' fill='none'%3E%3Cpath d='M-50 180 C 320 90, 620 310, 1490 140' stroke='rgba(255,255,255,0.035)' stroke-width='1.5'/%3E%3Cpath d='M-50 320 C 420 440, 880 180, 1490 360' stroke='rgba(255,255,255,0.03)' stroke-width='1.5'/%3E%3Cpath d='M-50 480 C 380 390, 960 530, 1490 420' stroke='rgba(255,255,255,0.025)' stroke-width='1.5'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HUB PRINCIPAL (viani.pro/SuitePreview) */
+    .hub-wrap { max-width: 700px; margin: 0 auto; padding: 56px 20px 72px; text-align: center; }
+    .brand-eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .hub-sub { margin: 0 auto 36px; max-width: 500px; color: #cfcfd7; font-size: 0.96rem; line-height: 1.55; }
+    .suite-list { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .suite-card {
+      display: flex; align-items: center; gap: 16px; width: 100%;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px 20px; color: var(--text); cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, transform 0.12s;
+    }
+    .suite-card:hover { background: var(--surface-2); border-color: #363642; transform: translateY(-1px); }
+    .suite-card:hover .card-arrow, .suite-card.featured .card-arrow { color: var(--orange-bright); }
+    .card-icon {
+      width: 42px; height: 42px; border-radius: 10px; background: #1a1a21;
+      border: 1px solid #2a2a33; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-title { font-weight: 700; font-size: 0.98rem; margin-bottom: 3px; }
+    .card-desc { color: var(--muted); font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-arrow { color: var(--muted); font-size: 1.15rem; font-weight: 600; }
+
+    /* BARRA SUPERIOR DE HERRAMIENTA (exacta a ImperioProPreview) */
+    .ws-shell { display: none; min-height: 100vh; }
+    .ws-shell.active { display: block; }
+    .imp-topbar {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 16px 26px;
+    }
+    .suite-pill-btn {
+      justify-self: start;
+      background: rgba(255,255,255,0.04); color: #d4d4dc; border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 14px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .suite-pill-btn:hover { border-color: var(--orange-bright); color: var(--text); }
+    .imp-logo { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; display: inline-flex; align-items: baseline; gap: 7px; }
+    .imp-logo .o { color: var(--orange-bright); }
+    .imp-logo .by { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .topbar-right { justify-self: end; font-size: 0.74rem; color: var(--muted); }
+
+    .tool-panel { display: none; padding: 6px 20px 80px; }
+    .tool-panel.active { display: block; }
+
+    /* IMPERIO PRO EXACT LAYOUT */
+    .imp-narrow { max-width: 720px; margin: 0 auto; }
+    .mode-switch {
+      display: inline-flex; background: #121217; border: 1px solid var(--border); border-radius: 12px;
+      padding: 4px; gap: 4px; margin: 6px auto 18px;
+    }
+    .mode-center { text-align: center; }
+    .mode-btn {
+      background: transparent; color: var(--muted); border: none; border-radius: 9px;
+      padding: 8px 16px; font-size: 0.82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .mode-btn.active { background: var(--purple-bg); color: #d8cfff; border: 1px solid var(--purple-border); }
+
+    .channel-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .ch-pill {
+      background: #121216; color: #c7c7d1; border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 13px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ch-pill:hover { border-color: #464656; color: var(--text); }
+    .ch-pill.active { background: var(--purple-bg); border-color: var(--purple); color: #efeaff; }
+    .ch-pill.new-ch { border-style: dashed; color: var(--muted); }
+
+    .channel-banner {
+      background: linear-gradient(135deg, rgba(44, 29, 76, 0.55), rgba(20, 17, 30, 0.9));
+      border: 1px solid var(--purple-border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 18px;
+    }
+    .btn-salir {
+      background: rgba(255,255,255,0.06); color: #d6d6e0; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.75rem; cursor: pointer;
+    }
+    .ch-banner-info { flex: 1; }
+    .ch-banner-title { font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .ch-banner-meta { font-size: 0.78rem; color: #b5b0c7; margin-top: 3px; }
+    .ch-banner-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+    .btn-del-ch {
+      background: rgba(255,255,255,0.05); color: #b8b8c4; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px; padding: 5px 10px; font-size: 0.72rem; cursor: pointer;
+    }
+    .mini-select {
+      background: #0d0d12; color: #ddd; border: 1px solid var(--border);
+      border-radius: 7px; padding: 4px 8px; font-size: 0.74rem;
+    }
+
+    .script-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 13px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .script-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: var(--muted); margin-bottom: 8px;
+    }
+    .script-head b { color: #d4d4de; font-weight: 600; }
+    .script-title-in, .script-body-in {
+      width: 100%; background: #09090c; color: var(--text); border: 1px solid var(--border-soft);
+      border-radius: 8px; padding: 9px 12px; font-family: inherit; font-size: 0.82rem;
+    }
+    .script-title-in { margin-bottom: 8px; font-weight: 600; }
+    .script-body-in { min-height: 112px; resize: vertical; line-height: 1.5; }
+    .btn-remove-script {
+      background: transparent; border: none; color: #7e7e8c; cursor: pointer; font-size: 0.74rem;
+    }
+    .btn-remove-script:hover { color: #ef4444; }
+    .btn-add-script {
+      width: 100%; background: transparent; color: #c7c7d2; border: 1px dashed var(--border);
+      border-radius: 11px; padding: 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; margin-bottom: 14px;
+    }
+    .btn-add-script:hover { border-color: var(--purple); color: #efeaff; }
+
+    /* Medidor X de 30 */
+    .capacity-box {
+      background: rgba(34, 24, 58, 0.55); border: 1px solid var(--purple-border);
+      border-radius: 13px; padding: 12px 16px; margin-bottom: 14px;
+    }
+    .capacity-top { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 8px; }
+    .capacity-top strong { color: #fff; }
+    .capacity-top span { color: #a79ec7; }
+    .slots-bar { display: grid; grid-template-columns: repeat(30, 1fr); gap: 4px; margin-bottom: 8px; }
+    .slot { height: 7px; border-radius: 2px; background: rgba(255,255,255,0.1); }
+    .slot.filled { background: #7c3aed; }
+    .capacity-foot { font-size: 0.72rem; color: #9a93b8; }
+
+    /* Botón naranja gigante */
+    .btn-process-batch {
+      width: 100%; background: var(--orange); color: #fff; border: none; border-radius: 999px;
+      padding: 13px 20px; font-size: 0.92rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn-process-batch:hover { background: var(--orange-bright); }
+    .btn-process-batch.producing { background: #944b14; color: #f6e7da; cursor: default; }
+    .capacity-note { text-align: center; font-size: 0.74rem; color: #c48f4d; margin: 10px 0 22px; }
+
+    /* Cola de producción en vivo (2 columnas) */
+    .queue-wrap { max-width: 960px; margin: 0 auto; display: none; }
+    .queue-wrap.active { display: block; }
+    .queue-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 0.8rem; color: var(--muted); }
+    .btn-stop-all {
+      background: #141419; color: #d4d4de; border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 14px; font-size: 0.75rem; cursor: pointer;
+    }
+    .queue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .queue-grid { grid-template-columns: 1fr; } }
+    .q-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px;
+    }
+    .q-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .q-title { font-weight: 700; font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .q-badge {
+      background: #1c1c23; color: #a8a8b5; border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 8px; font-size: 0.68rem; flex-shrink: 0;
+    }
+    .stage-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+    .st-pill {
+      font-size: 0.68rem; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      background: #191920; color: #7e7e8c; border: 1px solid #262630;
+    }
+    .st-pill.done { background: var(--green-bg); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .st-pill.active { background: var(--purple-bg); color: #c4b5fd; border-color: var(--purple); }
+    .q-prog-track { height: 4px; background: #1e1e26; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .q-prog-fill { height: 100%; background: var(--orange-bright); width: 0%; transition: width 0.3s ease; }
+    .thumb-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 6px; }
+    .thumb-mini {
+      aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden;
+      background: #17171e; border: 1px solid var(--border);
+    }
+    .thumb-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-gen {
+      aspect-ratio: 16 / 9; border-radius: 7px; border: 1px dashed rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08); color: #fbbf24; font-size: 0.68rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .q-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.72rem; color: var(--muted); }
+    .q-actions { display: flex; gap: 6px; }
+    .btn-xs {
+      background: #1c1c23; color: var(--orange-bright); border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 6px; padding: 3px 9px; font-size: 0.7rem; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+
+    /* Modales y otras 6 herramientas */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none;
+      align-items: center; justify-content: center; z-index: 50; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .modal-box h3 { margin: 0 0 12px; font-size: 1rem; }
+    .modal-box label { display: block; font-size: 0.76rem; color: var(--muted); margin: 10px 0 4px; }
+    .modal-box input, .modal-box textarea, .modal-box select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; font-family: inherit;
+    }
+    .ws-container { max-width: 1120px; margin: 0 auto; }
+    .grid-2 { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .box label { display: block; font-size: 0.76rem; color: var(--muted); margin: 10px 0 4px; }
+    .box input, .box select, .box textarea {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 11px; font-size: 0.84rem; font-family: inherit;
+    }
+    .box textarea { min-height: 110px; resize: vertical; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      width: 100%; margin-top: 14px; background: var(--orange); color: #fff; border: none;
+      border-radius: 9px; padding: 10px 14px; font-weight: 700; cursor: pointer;
+    }
+    .item-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+    .item-card strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+    .item-card small { color: var(--muted); font-size: 0.78rem; display: block; }
+    .dl-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .dl-link { text-decoration: none; background: var(--bg); border: 1px solid var(--border); color: var(--orange-bright); padding: 6px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; }
+    .status { margin-top: 10px; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; display: none; }
+    .status.busy { display: block; background: rgba(249,115,22,0.12); color: #fdba74; border: 1px solid rgba(249,115,22,0.35); }
+    .status.ok { display: block; background: var(--green-bg); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.35); }
+    .status.err { display: block; background: rgba(239,68,68,0.14); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+    video, img.preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; }
+
+    /* RODRIPRO EXACT LAYOUT */
+    .rodri-wrap { max-width: 720px; margin: 0 auto; }
+    .rodri-hero { text-align: center; margin: 14px 0 22px; }
+    .rodri-hero h1 { margin: 0 0 8px; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+    .rodri-hero p { margin: 0 auto; max-width: 560px; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+    .rodri-action-box {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; text-align: center; margin-bottom: 18px;
+    }
+    .btn-rodri-main {
+      background: #9a4a12; color: #f6e7da; border: 1px solid rgba(249,115,22,0.45);
+      border-radius: 9px; padding: 10px 20px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .btn-rodri-main:hover { background: var(--orange); color: #fff; }
+    .rodri-or { font-size: 0.75rem; color: var(--muted); margin: 10px 0; }
+    .rodri-niche-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; max-width: 440px; margin: 0 auto; }
+    .rodri-niche-in {
+      flex: 1; min-width: 210px; background: #09090c; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-size: 0.8rem;
+    }
+    .btn-rodri-sec {
+      background: #1a1a21; color: #d4d4de; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .btn-rodri-sec:hover { border-color: var(--orange-bright); color: #fff; }
+    .rodri-steps-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin-bottom: 24px;
+    }
+    .rodri-steps-head { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 10px; }
+    .rodri-steps-head .ok-lbl { color: #34d399; font-weight: 700; }
+    .rodri-steps-head .step-cnt { color: var(--muted); }
+    .rodri-step-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 9px; margin-top: 6px; }
+    .rodri-step-row.final { background: rgba(154, 74, 18, 0.2); border: 1px solid rgba(249, 115, 22, 0.28); }
+    .rodri-step-dot {
+      width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; margin-top: 2px;
+      display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 700;
+      background: #1b1b22; color: var(--muted);
+    }
+    .rodri-step-dot.done { background: var(--green-bg); color: #34d399; }
+    .rodri-step-dot.final { background: var(--orange); color: #fff; }
+    .rodri-step-txt b { display: block; font-size: 0.8rem; color: var(--text); }
+    .rodri-step-txt small { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .rodri-ch-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .rodri-ch-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .rodri-ch-id { display: flex; align-items: center; gap: 10px; }
+    .rodri-avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: #26203a; border: 1px solid var(--purple-border);
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: #ddd6fe; flex-shrink: 0;
+    }
+    .rodri-ch-name { font-weight: 700; font-size: 0.96rem; }
+    .rodri-ch-sub { font-size: 0.72rem; color: var(--muted); }
+    .score-pill {
+      padding: 5px 11px; border-radius: 9px; font-weight: 800; font-size: 0.92rem; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .score-pill.high { background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .score-pill.mid { background: rgba(245, 158, 11, 0.14); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .score-pill small { font-size: 0.65rem; font-weight: 500; opacity: 0.75; }
+    .rodri-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .r-badge {
+      font-size: 0.69rem; padding: 3px 9px; border-radius: 999px;
+      background: #17171d; color: #b8b8c5; border: 1px solid #262630;
+    }
+    .r-badge.accent { background: rgba(180, 95, 28, 0.22); color: #f6b376; border-color: rgba(249, 115, 22, 0.35); }
+    .rev-box {
+      background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 10px; padding: 9px 13px; margin-bottom: 12px;
+    }
+    .rev-box b { display: block; color: #34d399; font-size: 0.79rem; }
+    .rev-box small { color: #86efac; opacity: 0.75; font-size: 0.7rem; }
+    .rodri-vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 720px) { .rodri-vids { grid-template-columns: 1fr; } }
+    .rv-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 5px; }
+    .rv-title { font-size: 0.74rem; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
+    .rv-meta { font-size: 0.68rem; color: var(--muted); }
+    .why-toggle { background: transparent; border: none; color: var(--muted); font-size: 0.74rem; cursor: pointer; padding: 4px 0; margin-bottom: 8px; }
+    .why-body { font-size: 0.76rem; color: #c7c7d2; background: #0a0a0d; border: 1px solid var(--border-soft); border-radius: 8px; padding: 9px 12px; margin-bottom: 10px; display: none; }
+    .rodri-card-foot { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-replicate { background: var(--orange-bright); color: #fff; border: none; border-radius: 8px; padding: 7px 14px; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
+    .btn-view-ch { background: #18181f; color: #d4d4de; border: 1px solid var(--border); border-radius: 8px; padding: 7px 14px; font-size: 0.76rem; font-weight: 600; text-decoration: none; }
+    .rodri-disclaimer { text-align: center; font-size: 0.7rem; color: var(--muted); margin-top: 16px; line-height: 1.45; }
+
+    /* REPLICAPRO EXACT 4-STEP WIZARD */
+    .rep-wrap { max-width: 660px; margin: 0 auto; }
+    .rep-stepper { display: flex; justify-content: center; gap: 8px; margin: 10px 0 22px; flex-wrap: wrap; }
+    .rep-step-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+      background: #131318; border: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; font-weight: 600; cursor: pointer;
+    }
+    .rep-step-pill .num {
+      width: 17px; height: 17px; border-radius: 50%; background: #23232c; color: #b8b8c5;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 700;
+    }
+    .rep-step-pill.active { background: var(--orange-bright); border-color: var(--orange-bright); color: #fff; }
+    .rep-step-pill.active .num { background: rgba(0,0,0,0.22); color: #fff; }
+    .rep-step-pill.done { border-color: rgba(16,185,129,0.35); color: #6ee7b7; }
+    .rep-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .rep-label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
+    .rep-input {
+      width: 100%; background: #18181f; color: var(--text); border: 1px solid #2b2b35;
+      border-radius: 9px; padding: 11px 13px; font-size: 0.84rem; margin-bottom: 12px; font-family: inherit;
+    }
+    .btn-rep-orange {
+      width: 100%; background: var(--orange-bright); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 16px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-rep-orange:hover { background: #fb923c; }
+    .rep-ref-line {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 12px; font-size: 0.8rem; color: var(--muted);
+    }
+    .rep-ref-line b { color: #fff; }
+    .rep-niche-pill {
+      background: rgba(180, 95, 28, 0.25); color: #f6b376; border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 999px; padding: 2px 10px; font-size: 0.7rem; font-weight: 600;
+    }
+    .rep-sec-hdr {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #a78bfa; margin: 10px 0 10px;
+    }
+    .rep-vid-row {
+      display: flex; align-items: center; gap: 12px; background: #14141a; border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 12px; margin-bottom: 8px;
+    }
+    .rep-vid-num {
+      width: 22px; height: 22px; border-radius: 50%; background: rgba(249,115,22,0.16); color: #fdba74;
+      font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rep-vid-thumb { width: 76px; aspect-ratio: 16/9; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .rep-vid-info { flex: 1; min-width: 0; }
+    .rep-vid-title { font-size: 0.78rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rep-vid-views { font-size: 0.69rem; color: var(--muted); margin-top: 2px; }
+    .btn-ver-yt {
+      background: #1c1c24; color: #d4d4de; border: 1px solid #2c2c36; border-radius: 7px;
+      padding: 6px 10px; font-size: 0.7rem; font-weight: 600; text-decoration: none; flex-shrink: 0;
+    }
+    .rep-foot {
+      margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border-soft);
+      text-align: center; font-size: 0.72rem; color: var(--muted);
+    }
+
+    /* AGENTEPRO EXACT 4-STEP LAYOUT */
+    .ag-sample-row {
+      display: flex; align-items: center; gap: 12px; background: #14141a; border: 1px solid var(--border);
+      border-radius: 11px; padding: 10px 14px; margin: 10px 0 14px; cursor: pointer;
+    }
+    .ag-sample-row:hover { border-color: var(--orange); }
+    .ag-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 18px; }
+    @media (max-width: 640px) { .ag-kpis { grid-template-columns: 1fr 1fr; } }
+    .ag-kpi {
+      background: #14141a; border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px;
+    }
+    .ag-kpi.warm {
+      background: linear-gradient(180deg, rgba(154, 74, 18, 0.24), #14141a);
+      border-color: rgba(249, 115, 22, 0.35);
+    }
+    .ag-kpi b { display: block; font-size: 1.35rem; font-weight: 800; color: #fff; }
+    .ag-kpi.warm b { color: #fb923c; }
+    .ag-kpi small { display: block; font-size: 0.69rem; color: var(--muted); margin-top: 3px; }
+    .ag-bar-row { margin-bottom: 12px; }
+    .ag-bar-head { display: flex; align-items: center; gap: 6px; font-size: 0.77rem; color: #e4e4ec; margin-bottom: 5px; }
+    .ag-short-tag {
+      background: #23232c; color: #b8b8c5; border-radius: 4px; padding: 1px 6px;
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .ag-bar-line { display: flex; align-items: center; gap: 12px; }
+    .ag-bar-track { flex: 1; height: 6px; background: #1e1e26; border-radius: 999px; overflow: hidden; }
+    .ag-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ea580c, #fdba74); }
+    .ag-bar-val { font-size: 0.74rem; font-weight: 700; color: #d4d4de; width: 38px; text-align: right; }
+
+    /* MUSICPRO EXACT 5-STEP TIMELINE */
+    .mus-timeline { max-width: 720px; margin: 12px auto 0; position: relative; }
+    .mus-step { display: flex; gap: 18px; position: relative; padding-bottom: 26px; }
+    .mus-step:not(:last-child)::before {
+      content: ""; position: absolute; left: 15px; top: 34px; bottom: 0; width: 1px; background: #262630;
+    }
+    .mus-num {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; background: #16161d; color: #7e7e8c; border: 1px solid #282834;
+      z-index: 1;
+    }
+    .mus-num.active { background: var(--orange-bright); color: #fff; border-color: var(--orange-bright); }
+    .mus-num.done { background: var(--green-bg); color: #34d399; border-color: rgba(16,185,129,0.45); }
+    .mus-body { flex: 1; min-width: 0; }
+    .mus-h { font-size: 1.15rem; font-weight: 800; margin: 2px 0 4px; color: #fff; }
+    .mus-sub { font-size: 0.76rem; color: var(--muted); margin: 0 0 12px; }
+    .mus-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .mus-cats { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .mus-cat {
+      background: #1a1a21; color: #c7c7d1; border: 1px solid #282834; border-radius: 999px;
+      padding: 6px 12px; font-size: 0.73rem; font-weight: 600; cursor: pointer;
+    }
+    .mus-cat.active { background: var(--orange-bright); color: #fff; border-color: var(--orange-bright); }
+    .mus-list {
+      background: #09090c; border: 1px solid var(--border); border-radius: 11px;
+      max-height: 250px; overflow-y: auto; margin-bottom: 10px;
+    }
+    .mus-row {
+      display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+      border-bottom: 1px solid #18181f; cursor: pointer;
+    }
+    .mus-row:last-child { border-bottom: none; }
+    .mus-row:hover { background: #14141a; }
+    .mus-row.selected { background: rgba(249, 115, 22, 0.12); }
+    .mus-play-btn {
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(249,115,22,0.16);
+      color: var(--orange-bright); border: 1px solid rgba(249,115,22,0.4);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 0.75rem;
+    }
+    .mus-row-name { font-weight: 700; font-size: 0.82rem; color: #fff; }
+    .mus-row-meta { font-size: 0.7rem; color: var(--muted); }
+    .mus-vis-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 640px) { .mus-vis-grid { grid-template-columns: 1fr; } }
+    .mus-vis-card {
+      background: #14141a; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      cursor: pointer; text-align: left; color: var(--text);
+    }
+    .mus-vis-card.selected { border-color: var(--orange-bright); background: rgba(249,115,22,0.12); }
+
+    /* EBOOKPRO EXACT 5-NICHE GRID */
+    .eb-wrap { max-width: 920px; margin: 0 auto; }
+    .eb-subnav { display: flex; justify-content: flex-end; gap: 14px; margin-bottom: 14px; font-size: 0.78rem; }
+    .eb-nav-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+    .eb-nav-btn.active { color: #fff; background: #1a1a22; border: 1px solid var(--border); }
+    .eb-card { background: #0f0f13; border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+    .eb-card h2 { margin: 0 0 8px; font-size: 1.55rem; font-weight: 800; }
+    .eb-sub { color: var(--muted); font-size: 0.84rem; margin: 0 0 22px; line-height: 1.5; max-width: 700px; }
+    .eb-grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    @media (max-width: 820px) { .eb-grid5 { grid-template-columns: repeat(2, 1fr); } }
+    .eb-niche-tile {
+      background: #14141a; border: 1px solid var(--border); border-radius: 12px; padding: 10px;
+      text-align: left; color: var(--text); cursor: pointer; transition: transform 0.14s, border-color 0.14s;
+    }
+    .eb-niche-tile:hover { transform: translateY(-2px); border-color: var(--orange-bright); }
+    .eb-niche-tile img { width: 100%; aspect-ratio: 3/4.2; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 10px; }
+    .eb-tag { font-size: 0.65rem; font-weight: 800; color: var(--orange-bright); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+    .eb-title { font-size: 0.77rem; font-weight: 700; line-height: 1.3; color: #f4f4f7; }
+    .eb-custom-row { display: grid; grid-template-columns: 1.8fr 1.2fr 0.7fr auto; gap: 8px; margin-top: 14px; }
+    @media (max-width: 720px) { .eb-custom-row { grid-template-columns: 1fr; } }
+
+    /* MINIATURAPRO EXACT 3-STEP & 4-TAB LAYOUT */
+    .min-wrap { max-width: 820px; margin: 0 auto; }
+    .min-step-banner {
+      background: rgba(154, 74, 18, 0.22); border: 1px solid rgba(249, 115, 22, 0.35);
+      border-radius: 12px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 14px; font-size: 0.77rem; color: #f6e7da;
+    }
+    .min-step-banner b { color: #fb923c; margin-right: 6px; }
+    .min-subbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .min-tabs {
+      display: inline-flex; background: #121216; border: 1px solid var(--border); border-radius: 999px; padding: 4px; gap: 4px;
+    }
+    .min-tab {
+      background: transparent; color: var(--muted); border: none; border-radius: 999px;
+      padding: 6px 13px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .min-tab.active { background: rgba(154, 74, 18, 0.45); color: #fed7aa; }
+    .min-ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    @media (max-width: 760px) { .min-ch-grid { grid-template-columns: 1fr; } }
+    .min-ch-card {
+      background: #14141a; border: 1px solid var(--border); border-radius: 12px; padding: 11px;
+      text-align: left; color: var(--text); cursor: pointer; transition: border-color 0.14s, transform 0.12s;
+    }
+    .min-ch-card:hover { border-color: var(--orange-bright); transform: translateY(-1px); }
+    .min-ch-thumbs3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-bottom: 9px; }
+    .min-ch-thumbs3 img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 5px; display: block; }
+    .min-thumbs6 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 12px 0; }
+    @media (max-width: 700px) { .min-thumbs6 { grid-template-columns: repeat(2, 1fr); } }
+    .min-thumbs6 img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block; }
+    .min-char-tabs { display: inline-flex; background: #14141a; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 4px; margin: 6px 0 10px; }
+    .min-gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 740px) { .min-gal-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- HUB PRINCIPAL (SuitePreview) -->
+  <section id="hub-view" class="hub-wrap">
+    <div class="brand-eyebrow">SUITE TU IMPERIO YOUTUBE &bull; BY VIANI.PRO</div>
+    <p class="hub-sub">
+      Prueba cada herramienta con un clic: todo ya hecho. Elige una y mira cómo trabaja de principio a fin.
+    </p>
+    <div class="suite-list" aria-label="Herramientas de la suite">
+      <button class="suite-card featured" type="button" onclick="openTool('imperio')">
+        <div class="card-icon">🎬</div>
+        <div class="card-body">
+          <div class="card-title">Imperio Pro</div>
+          <div class="card-desc">Videos completos: guion, narración, escenas, imágenes y animación</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('rodri')">
+        <div class="card-icon">🏆</div>
+        <div class="card-body">
+          <div class="card-title">RodriPro</div>
+          <div class="card-desc">Canales ganadores para replicar</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('replica')">
+        <div class="card-icon">📡</div>
+        <div class="card-body">
+          <div class="card-title">ReplicaPro</div>
+          <div class="card-desc">Replica un canal de YouTube: virales, guiones, voz y marca</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('agente')">
+        <div class="card-icon">🤖</div>
+        <div class="card-body">
+          <div class="card-title">AgentePro</div>
+          <div class="card-desc">Tu asesor de YouTube: lee tu canal y te propone los siguientes videos</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('music')">
+        <div class="card-icon">🎵</div>
+        <div class="card-body">
+          <div class="card-title">MusicPro</div>
+          <div class="card-desc">Videos musicales largos para YouTube: música con IA, mezcla y escenas</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('ebook')">
+        <div class="card-icon">📘</div>
+        <div class="card-body">
+          <div class="card-title">EbookPro</div>
+          <div class="card-desc">Ebooks en PDF con su página de ventas</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('miniatura')">
+        <div class="card-icon">🖼️</div>
+        <div class="card-body">
+          <div class="card-title">MiniaturaPro</div>
+          <div class="card-desc">Miniaturas de YouTube: fondo con IA en tu estilo y texto editable</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+      <button class="suite-card" type="button" onclick="openTool('branding')">
+        <div class="card-icon">🎨</div>
+        <div class="card-body">
+          <div class="card-title">Branding / eBranding</div>
+          <div class="card-desc">3 logos, 3 banners con zonas seguras (TV/PC/móvil), descripción SEO y tags</div>
+        </div>
+        <span class="card-arrow">→</span>
+      </button>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap;">
+      <button class="suite-pill-btn" type="button" onclick="openTool('library')">📦 Biblioteca (7 días TTL)</button>
+      <button class="suite-pill-btn" type="button" onclick="openTool('billing')">💳 Costos &amp; Ledger Pass-Through</button>
+    </div>
+  </section>
+
+  <!-- WORKSPACE -->
+  <section id="ws-shell" class="ws-shell">
+    <header class="imp-topbar">
+      <button class="suite-pill-btn" type="button" onclick="showHub()">≡ Suite</button>
+      <div class="imp-logo" id="topbar-logo">
+        <span><span class="o">Imperio</span>Pro</span>
+        <span class="by">by viani.pro</span>
+      </div>
+      <div style="justify-self:end;display:flex;gap:8px;align-items:center;">
+        <button class="suite-pill-btn" type="button" onclick="openTool('providers')" id="api-pill" title="Configurar API Keys">⚙️ APIs</button>
+        <button class="suite-pill-btn" type="button" onclick="openTool('library')" title="Biblioteca 7 días">📦</button>
+        <button class="suite-pill-btn" type="button" onclick="openTool('billing')" id="wallet-pill">💳 $25.00</button>
+      </div>
+    </header>
+    <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 16px 12px;">
+      <button class="ch-pill" data-nav="imperio" onclick="openTool('imperio')">ImperioPro</button>
+      <button class="ch-pill" data-nav="rodri" onclick="openTool('rodri')">RodriPro</button>
+      <button class="ch-pill" data-nav="replica" onclick="openTool('replica')">ReplicaPro</button>
+      <button class="ch-pill" data-nav="agente" onclick="openTool('agente')">AgentePro</button>
+      <button class="ch-pill" data-nav="music" onclick="openTool('music')">MusicPro</button>
+      <button class="ch-pill" data-nav="ebook" onclick="openTool('ebook')">EbookPro</button>
+      <button class="ch-pill" data-nav="miniatura" onclick="openTool('miniatura')">MiniaturaPro</button>
+      <button class="ch-pill" data-nav="branding" onclick="openTool('branding')">Branding</button>
+    </div>
+
+    <!-- 1. IMPERIO PRO (Réplica exacta de las 4 capturas) -->
+    <div id="tool-imperio" class="tool-panel">
+      <div class="imp-narrow">
+        <div class="mode-center">
+          <div class="mode-switch">
+            <button class="mode-btn" id="mode-single-btn" type="button" onclick="setImpSubMode('single')">🎬 Un solo video</button>
+            <button class="mode-btn active" id="mode-channels-btn" type="button" onclick="setImpSubMode('channels')">📺 Canales</button>
+          </div>
+        </div>
+
+        <!-- MODO CANALES (Tanda hasta 30 guiones) -->
+        <div id="imp-channels-view">
+          <div id="channel-pills" class="channel-pills"></div>
+
+          <div class="channel-banner" id="channel-banner">
+            <button class="btn-salir" type="button" onclick="showHub()">← Salir</button>
+            <div class="ch-banner-info">
+              <div class="ch-banner-title">📺 <span id="ch-title">Vector Financiero Minimalista</span></div>
+              <div class="ch-banner-meta" id="ch-meta">Voz Narrador &bull; Estilo Vector Financiero Minimalista &bull; 4s por escena</div>
+              <div class="ch-banner-actions">
+                <button class="btn-del-ch" type="button" onclick="deleteSelectedChannel()">🗑 Eliminar canal</button>
+                <select id="batch-format" class="mini-select"><option value="16:9">16:9</option><option value="9:16">9:16</option></select>
+                <select id="batch-target-min" class="mini-select" title="Duración objetivo para redactar con IA" onchange="renderScriptCards()">
+                  <option value="10">Objetivo: ~10 min</option>
+                  <option value="15">Objetivo: ~15 min</option>
+                  <option value="20" selected>Objetivo: ~20 min</option>
+                  <option value="25">Objetivo: ~25 min</option>
+                  <option value="30">Objetivo: ~30 min</option>
+                  <option value="45">Objetivo: ~45 min</option>
+                  <option value="60">Objetivo: ~60 min</option>
+                </select>
+                <select id="batch-scene-sec" class="mini-select" title="Duración promedio por imagen/escena" onchange="refreshPreflightCost()">
+                  <option value="8" selected>8s/escena (Óptimo 20m+)</option>
+                  <option value="4">4s/escena (Dinámico)</option>
+                  <option value="6">6s/escena (Balanceado)</option>
+                  <option value="10">10s/escena (Económico)</option>
+                  <option value="12">12s/escena (Ultra largo)</option>
+                </select>
+                <select id="batch-tts" class="mini-select" onchange="refreshPreflightCost()">
+                  <option value="edge">Voz Edge-TTS (Gratis)</option>
+                  <option value="elevenlabs">ElevenLabs Pro ($0.18/1K)</option>
+                  <option value="openai">OpenAI TTS ($0.015/1K)</option>
+                  <option value="piper">Piper Local</option>
+                  <option value="mock">Mock Offline</option>
+                </select>
+                <select id="batch-visuals" class="mini-select" onchange="refreshPreflightCost()">
+                  <option value="auto">Visuales IA Auto (Together/Fal/Gemini/Gratis)</option>
+                  <option value="together">Together AI Qwen Image 2.0 ($0.035/img)</option>
+                  <option value="fal">fal.ai FLUX ($0.005/img)</option>
+                  <option value="gemini">Google Imagen 3 ($0.03/img)</option>
+                  <option value="openai">OpenAI DALL-E ($0.04/img)</option>
+                  <option value="pollinations">Pollinations IA (Gratis sin API)</option>
+                  <option value="comfyui">ComfyUI Local</option>
+                  <option value="procedural">Procedural FFmpeg (Offline)</option>
+                </select>
+                <select id="batch-music" class="mini-select" title="Música ambiental suave mezclada bajo la narración">
+                  <option value="auto" selected>Música: Auto según nicho</option>
+                  <option value="none">Sin música de fondo</option>
+                  <option value="lofi-hip-hop">Lo-Fi Hip Hop</option>
+                  <option value="ambient-meditacion">Ambient Meditación</option>
+                  <option value="cuerdas-contemplativas">Cuerdas Contemplativas</option>
+                  <option value="rainy-jazz">Smooth Rainy Jazz</option>
+                  <option value="piano-camara">Piano Nocturno</option>
+                </select>
+                <label class="mini-select" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="batch-auto-expand" checked style="width:auto;margin:0;" /> Auto-cargar guion al tiempo elegido
+                </label>
+                <label class="mini-select" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;" title="Anima solo el 1.er minuto (Hook) para renderizar 4x más rápido">
+                  <input type="checkbox" id="batch-hook-only" style="width:auto;margin:0;" /> Hook animado + render rápido
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="scripts-container"></div>
+
+          <button class="btn-add-script" type="button" onclick="addScriptSlot()">+ Añadir guion (hasta 30 por tanda)</button>
+
+          <div class="capacity-box">
+            <div class="capacity-top">
+              <strong id="cap-used">1 de 30</strong>
+              <span id="cap-free">29 libres</span>
+            </div>
+            <div class="slots-bar" id="slots-bar"></div>
+            <div class="capacity-foot" id="cap-foot">
+              Puedes añadir 29 guiones más: cada canal hace hasta 30 videos en una sola tanda local, sin créditos.
+            </div>
+          </div>
+
+          <div class="capacity-box" id="preflight-cost-box" style="margin-bottom:12px;">
+            <div class="capacity-top" style="margin-bottom:4px;">
+              <strong>Estimador de Costo Real (Pass-Through)</strong>
+              <span id="preflight-cost-val" style="color:#34d399;font-weight:700;">$0.0000 USD</span>
+            </div>
+            <div class="capacity-foot" id="preflight-cost-detail">Calculando desglose por escena, voz e imágenes...</div>
+          </div>
+
+          <button id="btn-process-batch" class="btn-process-batch" type="button" onclick="startBatch()">
+            ▶ Procesar 1 video(s)
+          </button>
+          <div class="capacity-note" id="capacity-note">
+            ⚡ Capacidad completa: ejecución local ilimitada ($0 en créditos)
+          </div>
+        </div>
+
+        <!-- MODO UN SOLO VIDEO (Texto o Audio) -->
+        <div id="imp-single-view" style="display:none;">
+          <div class="box">
+            <div class="row2" style="margin-bottom:8px;">
+              <button class="ch-pill active" id="s-tab-text" type="button" onclick="setSingleMode('text')">Guion de Texto</button>
+              <button class="ch-pill" id="s-tab-audio" type="button" onclick="setSingleMode('audio')">Archivo de Audio</button>
+            </div>
+            <div id="s-panel-text">
+              <div class="row2" style="align-items:end;margin-bottom:8px;">
+                <div>
+                  <label>Tema / Título para generar guion largo con IA</label>
+                  <input id="s-topic" placeholder="Ej: La historia oculta del dólar y los bancos centrales" />
+                </div>
+                <div style="display:flex;gap:8px;align-items:end;">
+                  <div style="flex:1;">
+                    <label>Duración (min)</label>
+                    <input id="s-target-min" type="number" value="20" min="1" max="120" />
+                  </div>
+                  <button class="suite-pill-btn" style="height:40px;white-space:nowrap;border-color:rgba(255,123,0,.45);color:var(--orange-bright);" type="button" onclick="generateSingleLongScript()" id="s-gen-btn">✨ Redactar guion</button>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label>Guion exacto</label>
+                <small id="s-script-meta" style="color:var(--muted);font-size:0.74rem;"></small>
+              </div>
+              <textarea id="s-script" oninput="updateSingleCounter()">En 1999, un ingeniero solitario descubrió un fallo silencioso en los servidores bancarios que amenazaba con borrar millones de registros financieros antes del cambio de milenio. Durante setenta y dos horas consecutivas trabajó sin descanso bajo la luz fría de un sótano repleto de cintas magnéticas y monitores CRT parpadeantes.</textarea>
+            </div>
+            <div id="s-panel-audio" style="display:none;">
+              <label>Archivo de audio (.wav / .mp3)</label>
+              <input id="s-audio-file" type="file" accept="audio/*" />
+              <label>Texto opcional para alinear sin Whisper instalado</label>
+              <textarea id="s-audio-text" style="min-height:70px;"></textarea>
+            </div>
+            <div class="row2">
+              <div><label>Estilo / Canal</label><select id="s-channel"></select></div>
+              <div><label>Formato</label><select id="s-format"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Shorts</option></select></div>
+            </div>
+            <div class="row2">
+              <div><label>Ritmo de escenas</label><select id="s-scene-sec"><option value="8" selected>8s por escena (Óptimo 20m+)</option><option value="4">4s por escena (Dinámico)</option><option value="6">6s por escena (Balanceado)</option><option value="10">10s por escena (Económico)</option><option value="12">12s por escena (Ultra largo)</option></select></div>
+              <div><label>TTS</label><select id="s-tts"><option value="edge">Edge-TTS (Gratis)</option><option value="elevenlabs">ElevenLabs Pro</option><option value="openai">OpenAI TTS</option><option value="piper">Piper Local</option><option value="mock">Mock Offline</option></select></div>
+            </div>
+            <div class="row2">
+              <div><label>Visuales</label><select id="s-visuals"><option value="auto">Auto (Together / Fal / Gemini / Gratis)</option><option value="together">Together AI Qwen Image 2.0 ($0.035/img)</option><option value="fal">fal.ai FLUX ($0.005/img)</option><option value="gemini">Google Imagen 3 ($0.03/img)</option><option value="openai">OpenAI DALL-E ($0.04/img)</option><option value="pollinations">Pollinations IA (Gratis sin API)</option><option value="comfyui">ComfyUI Local</option><option value="procedural">Procedural FFmpeg (Offline)</option></select></div>
+              <div><label>Música de fondo</label><select id="s-music"><option value="auto" selected>Auto según nicho</option><option value="none">Sin música</option><option value="lofi-hip-hop">Lo-Fi Hip Hop</option><option value="ambient-meditacion">Ambient Meditación</option><option value="cuerdas-contemplativas">Cuerdas Contemplativas</option><option value="rainy-jazz">Smooth Rainy Jazz</option><option value="piano-camara">Piano Nocturno</option></select></div>
+            </div>
+            <div class="row2" style="margin-top:8px;">
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);cursor:pointer;margin:0;">
+                <input type="checkbox" id="s-auto-expand" checked style="width:auto;" /> Auto-expandir si el texto es corto al tiempo elegido
+              </label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);cursor:pointer;margin:0;">
+                <input type="checkbox" id="s-hook-only" style="width:auto;" /> Animar solo 1.er min (Render 4x rápido)
+              </label>
+            </div>
+            <button class="btn-primary" type="button" onclick="runSingleVideo()">▶ Producir Video</button>
+            <div id="s-status" class="status"></div>
+            <div id="s-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLA DE PRODUCCIÓN EN VIVO (2 COLUMNAS) -->
+      <div id="queue-wrap" class="queue-wrap">
+        <div class="queue-header">
+          <span id="queue-summary">0 video(s) · 0 listo(s)</span>
+          <button class="btn-stop-all" type="button" onclick="stopBatch()">Detener todo</button>
+        </div>
+        <div id="queue-grid" class="queue-grid"></div>
+      </div>
+    </div>
+
+    <!-- 2. RODRIPRO (Réplica exacta de RodriProPreview) -->
+    <div id="tool-rodri" class="tool-panel">
+      <div class="rodri-wrap">
+        <div class="rodri-hero">
+          <h1>Encuentra canales ganadores</h1>
+          <p>Virales de los últimos días, formatos únicos e ideas que aún no existen en tu mercado, en canales con muchas vistas y pocos suscriptores.</p>
+        </div>
+
+        <div class="rodri-action-box">
+          <button class="btn-rodri-main" type="button" onclick="startRodriRun('recent')">Buscar canales recientes</button>
+          <div class="rodri-or">o</div>
+          <div class="rodri-niche-row">
+            <input id="rodri-topic" class="rodri-niche-in" placeholder="Ej: psicología, finanzas, misterio..." />
+            <button class="btn-rodri-sec" type="button" onclick="startRodriRun('niche')">Búsqueda por nicho</button>
+          </div>
+          <div style="font-size:0.68rem;color:var(--muted);margin-top:8px;">Búsqueda por nicho desbloqueada &bull; Usa YOUTUBE_API_KEY si está configurada o motor local</div>
+        </div>
+
+        <div id="rodri-steps-card" class="rodri-steps-card" style="display:none;">
+          <div class="rodri-steps-head">
+            <span class="ok-lbl" id="rodri-step-status">Buscando...</span>
+            <span class="step-cnt" id="rodri-step-cnt">paso 0 de 8</span>
+          </div>
+          <div class="q-prog-track"><div class="q-prog-fill" id="rodri-prog"></div></div>
+          <div id="rodri-steps-list"></div>
+        </div>
+
+        <div id="rodri-results-wrap" style="display:none;">
+          <div style="margin-bottom:12px;">
+            <strong id="rodri-res-title" style="font-size:0.95rem;">Canales recientes</strong>
+            <div id="rodri-res-sub" style="font-size:0.74rem;color:var(--muted);"></div>
+          </div>
+          <div id="rodri-out"></div>
+          <div class="rodri-disclaimer">
+            Estimado con las vistas públicas del último mes y el pago típico por cada 1.000 vistas en su idioma; los ingresos reales dependen de la monetización del canal. La cifra se queda corta: solo cuenta sus 3 mejores videos recientes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. REPLICAPRO (Réplica exacta del wizard de 4 pasos de ReplicaProPreview) -->
+    <div id="tool-replica" class="tool-panel">
+      <div class="rep-wrap">
+        <div class="rep-stepper">
+          <button class="rep-step-pill active" id="rep-pill-1" type="button" onclick="setReplicaStep(1)"><span class="num">1</span> Canal</button>
+          <button class="rep-step-pill" id="rep-pill-2" type="button" onclick="setReplicaStep(2)"><span class="num">2</span> Estilo y voz</button>
+          <button class="rep-step-pill" id="rep-pill-3" type="button" onclick="setReplicaStep(3)"><span class="num">3</span> Branding</button>
+          <button class="rep-step-pill" id="rep-pill-4" type="button" onclick="setReplicaStep(4)"><span class="num">4</span> Videos</button>
+        </div>
+
+        <div class="rep-card">
+          <!-- PASO 1: CANAL -->
+          <div id="rep-step-1">
+            <label class="rep-label">Link del canal a replicar</label>
+            <input id="rep-url" class="rep-input" value="https://www.youtube.com/@CasuallyFinance" placeholder="https://www.youtube.com/@..." />
+            <button class="btn-rep-orange" type="button" onclick="analyzeReplicaChannel()">Analizar canal</button>
+            <div id="rep-status" class="status"></div>
+
+            <div id="rep-step1-results" style="display:none;">
+              <div class="rep-ref-line">
+                <span>Canal de referencia: <b id="rep-ch-name">Casual Finance</b></span>
+                <span class="rep-niche-pill" id="rep-niche-pill">finanzas personales y economía</span>
+              </div>
+              <div class="rep-sec-hdr">7 VIDEOS CON MÁS VISTAS</div>
+              <div id="rep-top7-list"></div>
+              <button class="btn-rep-orange" style="margin-top:10px;" type="button" onclick="setReplicaStep(2)">Continuar → Estilo visual</button>
+            </div>
+          </div>
+
+          <!-- PASO 2: ESTILO Y VOZ -->
+          <div id="rep-step-2" style="display:none;">
+            <div class="rep-sec-hdr">PASO 2 · ESTILO VISUAL Y VOZ</div>
+            <label class="rep-label">Estilo visual recomendado</label>
+            <select id="rep-style-select" class="rep-input" onchange="onReplicaStyleChange()"></select>
+            <label class="rep-label">Style Lock (prompt inmutable en inglés)</label>
+            <textarea id="rep-style-lock" class="rep-input" style="min-height:80px;"></textarea>
+            <div class="row2">
+              <div><label class="rep-label">Voz TTS</label><input id="rep-voice" class="rep-input" value="es-ES-AlvaroNeural" /></div>
+              <div><label class="rep-label">Segundos por escena</label><input id="rep-sec" class="rep-input" type="number" value="4" /></div>
+            </div>
+            <div class="row2">
+              <button class="btn-salir" type="button" onclick="setReplicaStep(1)">← Canal</button>
+              <button class="btn-rep-orange" type="button" onclick="setReplicaStep(3)">Continuar → Branding</button>
+            </div>
+          </div>
+
+          <!-- PASO 3: BRANDING -->
+          <div id="rep-step-3" style="display:none;">
+            <div class="rep-sec-hdr">PASO 3 · IDENTIDAD Y BRANDING DEL CANAL</div>
+            <label class="rep-label">Nombre sugerido para tu canal</label>
+            <input id="rep-brand-name" class="rep-input" />
+            <label class="rep-label">Descripción / Bio SEO</label>
+            <textarea id="rep-brand-bio" class="rep-input" style="min-height:70px;"></textarea>
+            <label class="rep-label">Prompt de Banner del canal</label>
+            <textarea id="rep-brand-banner" class="rep-input" style="min-height:65px;"></textarea>
+            <div class="row2">
+              <button class="btn-salir" type="button" onclick="setReplicaStep(2)">← Estilo y voz</button>
+              <button class="btn-rep-orange" type="button" onclick="setReplicaStep(4)">Continuar → 7 Videos</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: 7 VIDEOS -->
+          <div id="rep-step-4" style="display:none;">
+            <div class="rep-sec-hdr">PASO 4 · 7 GUIONES ADAPTADOS LISTOS PARA PRODUCIR</div>
+            <div id="rep-adapted-list"></div>
+            <div class="row2" style="margin-top:12px;">
+              <button class="btn-salir" type="button" onclick="setReplicaStep(3)">← Branding</button>
+              <button class="btn-rep-orange" type="button" onclick="sendReplicaBatchToImperio()">Enviar los 7 videos a ImperioPro →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rep-foot">
+          <div><b style="color:#d4d4de;">Suite abierta local</b> &bull; Sin registro ni créditos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. AGENTEPRO (Réplica exacta del wizard de 4 pasos de AgenteProPreview) -->
+    <div id="tool-agente" class="tool-panel">
+      <div class="rep-wrap">
+        <div class="rep-stepper">
+          <button class="rep-step-pill active" id="ag-pill-1" type="button" onclick="setAgenteStep(1)"><span class="num">1</span> Tu canal</button>
+          <button class="rep-step-pill" id="ag-pill-2" type="button" onclick="setAgenteStep(2)"><span class="num">2</span> Leído</button>
+          <button class="rep-step-pill" id="ag-pill-3" type="button" onclick="setAgenteStep(3)"><span class="num">3</span> Qué hacer ahora</button>
+          <button class="rep-step-pill" id="ag-pill-4" type="button" onclick="setAgenteStep(4)"><span class="num">4</span> Qué publicar</button>
+        </div>
+
+        <div class="rep-card">
+          <!-- PASO 1: TU CANAL -->
+          <div id="ag-step-1">
+            <div style="font-weight:700;font-size:0.95rem;margin-bottom:10px;">Tu canal</div>
+            <input id="ag-url" class="rep-input" placeholder="Pega el enlace de tu canal de YouTube" />
+            <div style="font-size:0.7rem;color:var(--muted);margin:-6px 0 14px;">Desbloqueado en suite local &bull; Analiza cualquier canal o usa el ejemplo</div>
+            <div style="font-size:0.74rem;color:var(--muted);">Mira cómo trabaja el asesor con este canal:</div>
+            <div class="ag-sample-row" onclick="document.getElementById('ag-url').value='Nuestra FE'; readAgenteChannel();">
+              <div class="rodri-avatar" style="background:#0f172a;border-color:#1e3a8a;color:#93c5fd;">NF</div>
+              <div>
+                <div style="font-weight:700;font-size:0.86rem;">Nuestra FE</div>
+                <div style="font-size:0.72rem;color:var(--muted);">795 suscriptores &bull; 212 videos &bull; 125 k vistas</div>
+              </div>
+            </div>
+            <button class="btn-rep-orange" type="button" onclick="readAgenteChannel()">Leer el canal</button>
+            <div id="ag-status" class="status"></div>
+          </div>
+
+          <!-- PASO 2: CANAL LEÍDO -->
+          <div id="ag-step-2" style="display:none;">
+            <div style="font-weight:700;font-size:0.92rem;margin-bottom:12px;">Canal leído</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="rodri-avatar" id="ag-read-avatar">NF</div>
+              <strong id="ag-read-name" style="font-size:0.95rem;">Nuestra FE</strong>
+            </div>
+            <div class="ag-kpis" id="ag-kpis"></div>
+            <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;color:var(--muted);margin-bottom:10px;">MÁS VISTOS</div>
+            <div id="ag-bars"></div>
+            <button class="btn-rep-orange" style="margin-top:8px;" type="button" onclick="setAgenteStep(3)">Preguntar al asesor</button>
+          </div>
+
+          <!-- PASO 3: QUÉ HACER AHORA -->
+          <div id="ag-step-3" style="display:none;">
+            <div class="rep-sec-hdr">PASO 3 · DIAGNÓSTICO Y QUÉ HACER AHORA</div>
+            <div id="ag-todo-list"></div>
+            <div class="row2" style="margin-top:12px;">
+              <button class="btn-salir" type="button" onclick="setAgenteStep(2)">← Leído</button>
+              <button class="btn-rep-orange" type="button" onclick="setAgenteStep(4)">Ver qué publicar →</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: QUÉ PUBLICAR -->
+          <div id="ag-step-4" style="display:none;">
+            <div class="rep-sec-hdr">PASO 4 · PRÓXIMOS VIDEOS PROPUESTOS</div>
+            <div id="ag-pub-list"></div>
+            <div class="row2" style="margin-top:12px;">
+              <button class="btn-salir" type="button" onclick="setAgenteStep(3)">← Qué hacer ahora</button>
+              <button class="btn-rep-orange" type="button" onclick="sendAgenteBatchToImperio()">Enviar todos a ImperioPro →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. MUSICPRO (Réplica exacta de la línea temporal de 5 pasos de MusicProPreview) -->
+    <div id="tool-music" class="tool-panel">
+      <div class="mus-timeline">
+        <!-- PASO 1 -->
+        <div class="mus-step">
+          <div class="mus-num active" id="m-num-1">1</div>
+          <div class="mus-body">
+            <div class="mus-h">Elige el estilo musical</div>
+            <div class="mus-card">
+              <div id="mus-cats" class="mus-cats"></div>
+              <div id="mus-styles-list" class="mus-list"></div>
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">
+                Pulsa ▶ para escuchar una muestra o haz clic en un estilo para seleccionarlo.
+              </div>
+              <audio id="mus-preview-audio" style="display:none;"></audio>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-salir" type="button" onclick="openNewMusicModal(false)">Crear estilo nuevo</button>
+                <button class="btn-salir" type="button" onclick="openNewMusicModal(true)">Duplicar estilo musical</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 2 -->
+        <div class="mus-step">
+          <div class="mus-num" id="m-num-2">2</div>
+          <div class="mus-body">
+            <div class="mus-h">Elige el estilo visual</div>
+            <div class="mus-sub">Al elegir la música aparecen aquí los estilos visuales recomendados.</div>
+            <div id="mus-vis-wrap" class="mus-card" style="display:none;">
+              <div id="mus-vis-grid" class="mus-vis-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 3 -->
+        <div class="mus-step">
+          <div class="mus-num" id="m-num-3">3</div>
+          <div class="mus-body">
+            <div class="mus-h">Duración y efectos</div>
+            <div class="mus-sub">Con los dos estilos elegidos: aquí van la duración y los efectos antes de lanzar.</div>
+            <div id="mus-cfg-wrap" class="mus-card" style="display:none;">
+              <div class="row2">
+                <div>
+                  <label class="rep-label">Duración del video</label>
+                  <select id="mus-dur" class="rep-input" style="margin-bottom:0;">
+                    <option value="15">15 seg (prueba rápida)</option>
+                    <option value="60">1 minuto</option>
+                    <option value="300">5 minutos</option>
+                    <option value="900">15 minutos</option>
+                    <option value="1800">30 minutos</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="rep-label">Formato</label>
+                  <select id="mus-format" class="rep-input" style="margin-bottom:0;">
+                    <option value="16:9">16:9 Horizontal</option>
+                    <option value="9:16">9:16 Vertical</option>
+                  </select>
+                </div>
+              </div>
+              <label class="rep-label" style="margin-top:10px;">Efecto atmosférico</label>
+              <select id="mus-effect" class="rep-input">
+                <option value="ninguno">Limpio (Sin ruido)</option>
+                <option value="vinilo">Textura Vinilo Cálido</option>
+                <option value="lluvia">Lluvia Sutil Nocturna</option>
+              </select>
+              <button class="btn-rep-orange" type="button" onclick="produceMusicVideo()">▶ Lanzar producción musical</button>
+              <div id="mus-status" class="status"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 4 -->
+        <div class="mus-step">
+          <div class="mus-num" id="m-num-4">4</div>
+          <div class="mus-body">
+            <div class="mus-h">Producción</div>
+            <div class="mus-sub">Canción, escenas y montaje local con FFmpeg. Verás cada etapa aquí.</div>
+            <div id="mus-prod-wrap" class="mus-card" style="display:none;">
+              <div id="mus-prod-stages" class="stage-pills"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASO 5 -->
+        <div class="mus-step">
+          <div class="mus-num" id="m-num-5">5</div>
+          <div class="mus-body">
+            <div class="mus-h">Tu video</div>
+            <div class="mus-sub">Aquí aparecerá el video para verlo y descargarlo.</div>
+            <div id="mus-out" class="mus-card" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. EBOOKPRO (Réplica exacta de EbookProPreview) -->
+    <div id="tool-ebook" class="tool-panel">
+      <div class="eb-wrap">
+        <div class="eb-subnav">
+          <button class="eb-nav-btn active" id="eb-tab-creator" type="button" onclick="setEbookTab('creator')">Creador de ebooks</button>
+          <button class="eb-nav-btn" id="eb-tab-mine" type="button" onclick="setEbookTab('mine')">Mis ebooks</button>
+        </div>
+
+        <div id="eb-view-creator" class="eb-card">
+          <h2>Elige un nicho</h2>
+          <p class="eb-sub">
+            Mira, paso a paso, cómo se crea un ebook real: la idea, la portada, los capítulos ilustrados, el PDF listo para vender y su página de ventas. Todo lo que vas a ver lo creó EbookPro.
+          </p>
+          <div id="eb-presets-grid" class="eb-grid5"></div>
+
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border-soft);">
+            <div style="font-size:0.75rem;color:var(--muted);">O crea un ebook sobre tu propio tema (desbloqueado):</div>
+            <div class="eb-custom-row">
+              <input id="eb-topic" class="rep-input" style="margin:0;" placeholder="Título o tema del ebook..." />
+              <input id="eb-aud" class="rep-input" style="margin:0;" placeholder="Público objetivo..." />
+              <input id="eb-price" class="rep-input" style="margin:0;" type="number" value="19" placeholder="USD" />
+              <button class="btn-rep-orange" style="width:auto;padding:10px 18px;" type="button" onclick="buildEbook()">Crear Ebook</button>
+            </div>
+            <div id="eb-status" class="status"></div>
+          </div>
+
+          <div id="eb-result-panel" style="display:none;margin-top:22px;padding-top:20px;border-top:1px solid var(--border);"></div>
+        </div>
+
+        <div id="eb-view-mine" class="eb-card" style="display:none;">
+          <h2>Mis ebooks</h2>
+          <p class="eb-sub">Ebooks generados y guardados localmente con su página de ventas.</p>
+          <div id="eb-mine-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. MINIATURAPRO (Réplica exacta de MiniaturaProPreview) -->
+    <div id="tool-miniatura" class="tool-panel">
+      <div class="min-wrap">
+        <div class="min-step-banner">
+          <span id="min-banner-txt"><b>Paso 1 de 3</b> Elige un canal de ejemplo o pega su link: la herramienta saca el formato de sus miniaturas y hace las de tus guiones con ese mismo estilo.</span>
+          <button id="min-btn-reset" class="btn-salir" style="display:none;" type="button" onclick="resetMiniaturaChannel()">Elegir otro canal</button>
+        </div>
+
+        <div class="min-subbar">
+          <div class="min-tabs">
+            <button class="min-tab" id="min-tab-batch" type="button" onclick="setMiniaturaTab('batch')">Desde guiones</button>
+            <button class="min-tab" id="min-tab-single" type="button" onclick="setMiniaturaTab('single')">Una miniatura</button>
+            <button class="min-tab active" id="min-tab-formats" type="button" onclick="setMiniaturaTab('formats')">Mis formatos <span id="min-fmt-cnt"></span></button>
+            <button class="min-tab" id="min-tab-gallery" type="button" onclick="setMiniaturaTab('gallery')">Mis miniaturas</button>
+          </div>
+          <div id="min-active-ch-lbl" style="font-size:0.75rem;color:var(--orange-bright);font-weight:600;"></div>
+        </div>
+
+        <!-- PESTAÑA: MIS FORMATOS (Paso 1 -> 6 miniaturas -> Receta del formato) -->
+        <div id="min-view-formats">
+          <!-- Stage A: 6 canales ejemplo + link libre -->
+          <div id="min-stage-pick" class="eb-card">
+            <h3 style="margin:0 0 6px;">Elige un canal para ver el proceso completo</h3>
+            <p class="eb-sub" style="margin-bottom:10px;">6 canales con estilos de miniatura muy distintos, o pega el link de cualquier canal que quieras.</p>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+              <input id="min-ch-input" class="rep-input" style="flex:1;margin:0;" placeholder="https://www.youtube.com/@wealthverse11" />
+              <button class="btn-rep-orange" style="width:auto;padding:10px 18px;" type="button" onclick="loadMiniaturaChannel(document.getElementById('min-ch-input').value)">Cargar las miniaturas del canal</button>
+            </div>
+            <div id="min-samples-grid" class="min-ch-grid"></div>
+          </div>
+
+          <!-- Stage B: 6 miniaturas cargadas del canal -->
+          <div id="min-stage-thumbs6" class="eb-card" style="display:none;">
+            <h3 style="margin:0 0 4px;">Crear un formato nuevo</h3>
+            <p class="eb-sub" style="margin-bottom:10px;">Estas son 6 miniaturas del canal. La herramienta saca lo que se repite en todas: composición, colores, luz, estilo y texto.</p>
+            <div id="min-thumbs6-grid" class="min-thumbs6"></div>
+            <div id="min-thumbs6-meta" style="font-size:0.72rem;color:var(--muted);margin-bottom:12px;"></div>
+            <button class="btn-rep-orange" style="width:auto;padding:11px 22px;" type="button" onclick="openExtractedRecipe()">Crear formato con 6 miniaturas</button>
+          </div>
+
+          <!-- Stage C: Receta del Formato + Prueba -->
+          <div id="min-stage-recipe" class="eb-card" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+              <div id="min-ref3" class="min-ch-thumbs3" style="width:210px;margin:0;"></div>
+              <div style="flex:1;min-width:220px;">
+                <strong id="min-rec-heading" style="font-size:1rem;display:block;margin-bottom:4px;">Formato</strong>
+                <small id="min-rec-desc" style="color:var(--muted);font-size:0.75rem;display:block;margin-bottom:8px;"></small>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="r-badge accent">De guardar</span>
+                  <span class="r-badge accent" id="min-badge-char">Personaje adaptable</span>
+                  <span class="r-badge" id="min-badge-words">Frase de 3-5 palabras</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="row2">
+              <div><label class="rep-label">Nombre</label><input id="mf-name" class="rep-input" /></div>
+              <div><label class="rep-label">Texto fijo (si va igual en todas; vacío = ninguno)</label><input id="mf-fixed" class="rep-input" /></div>
+            </div>
+            <label class="rep-label">Qué hace reconocible este formato</label>
+            <textarea id="mf-what" class="rep-input" style="min-height:66px;"></textarea>
+            <div class="row2">
+              <div><label class="rep-label">Cómo es el texto</label><textarea id="mf-text-style" class="rep-input" style="min-height:60px;"></textarea></div>
+              <div><label class="rep-label">Palabras de la frase</label><input id="mf-words" class="rep-input" /></div>
+            </div>
+
+            <label class="rep-label">Personaje</label>
+            <div class="min-char-tabs">
+              <button class="min-tab" id="mc-none" type="button" onclick="setCharMode('ninguno')">Ninguno</button>
+              <button class="min-tab active" id="mc-adapt" type="button" onclick="setCharMode('adaptable')">Adaptable</button>
+              <button class="min-tab" id="mc-fixed" type="button" onclick="setCharMode('fijo')">Fijo</button>
+            </div>
+            <label class="rep-label">Cómo es (en inglés)</label>
+            <textarea id="mf-char-en" class="rep-input" style="min-height:64px;"></textarea>
+
+            <button class="why-toggle" type="button" onclick="const e=document.getElementById('mf-ai-box');e.style.display=e.style.display==='block'?'none':'block'">▸ Receta para la IA (en inglés, avanzada)</button>
+            <div id="mf-ai-box" style="display:none;">
+              <textarea id="mf-ai-recipe" class="rep-input" style="min-height:64px;"></textarea>
+            </div>
+
+            <div style="margin-top:12px;padding-top:14px;border-top:1px solid var(--border);">
+              <strong style="font-size:0.86rem;display:block;margin-bottom:8px;">Probar el formato</strong>
+              <div class="row2">
+                <div><label class="rep-label">Frase</label><input id="mf-test-phrase" class="rep-input" /></div>
+                <div><label class="rep-label">Qué se verá</label><input id="mf-test-scene" class="rep-input" /></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn-rep-orange" style="width:auto;padding:10px 18px;" type="button" onclick="generateMiniaturaFromRecipe()">Generar una prueba</button>
+                <button class="btn-rep-orange" style="width:auto;padding:10px 18px;background:#ea580c;" type="button" onclick="saveCurrentMiniaturaFormat()">GUARDAR FORMATO</button>
+              </div>
+              <div id="min-rec-status" class="status"></div>
+              <div id="min-rec-preview" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div id="min-saved-formats-list" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- PESTAÑA: UNA MINIATURA -->
+        <div id="min-view-single" class="eb-card" style="display:none;">
+          <h3 style="margin:0 0 10px;">Generar una miniatura 1280x720</h3>
+          <label class="rep-label">Formato guardado</label>
+          <select id="min-single-fmt" class="rep-input"></select>
+          <div class="row2">
+            <div><label class="rep-label">Frase</label><input id="min-single-phrase" class="rep-input" value="EL FALLO OCULTO" /></div>
+            <div><label class="rep-label">Generador de fondo</label><select id="min-single-vis" class="rep-input"><option value="auto">Auto (Together / Fal / Gemini / Gratis)</option><option value="together">Together FLUX</option><option value="fal">fal.ai FLUX</option><option value="gemini">Google Imagen 3</option><option value="openai">OpenAI / API Custom</option><option value="pollinations">Pollinations IA (Gratis sin API)</option><option value="comfyui">ComfyUI Local</option><option value="procedural">Procedural FFmpeg</option></select></div>
+          </div>
+          <label class="rep-label">Qué se verá</label>
+          <textarea id="min-single-scene" class="rep-input" style="min-height:70px;">Personaje sorprendido frente a pantalla financiera con alerta roja</textarea>
+          <button class="btn-rep-orange" type="button" onclick="generateSingleMiniatura()">Generar miniatura 1280x720</button>
+          <div id="min-single-status" class="status"></div>
+          <div id="min-single-out" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- PESTAÑA: DESDE GUIONES -->
+        <div id="min-view-batch" class="eb-card" style="display:none;">
+          <h3 style="margin:0 0 8px;">Generar miniaturas desde guiones / titulares</h3>
+          <p class="eb-sub" style="margin-bottom:10px;">Escribe un titular por línea (o <code>Frase | Escena</code>) para generar todas las miniaturas con el mismo formato.</p>
+          <label class="rep-label">Formato guardado</label>
+          <select id="min-batch-fmt" class="rep-input"></select>
+          <textarea id="min-batch-lines" class="rep-input" style="min-height:110px;">6 PAYMENTS, 1 TRAP | Escritorio con facturas y alerta
+THE HIDDEN COST | Calculadora y moneda dorada
+NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
+          <button class="btn-rep-orange" type="button" onclick="generateBatchMiniaturas()">Generar lote de miniaturas</button>
+          <div id="min-batch-status" class="status"></div>
+          <div id="min-batch-out" class="min-gal-grid" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- PESTAÑA: MIS MINIATURAS -->
+        <div id="min-view-gallery" class="eb-card" style="display:none;">
+          <h3 style="margin:0 0 12px;">Mis miniaturas generadas</h3>
+          <div id="min-gallery-grid" class="min-gal-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. BRANDING / eBRANDING -->
+    <div id="tool-branding" class="tool-panel">
+      <div class="min-wrap">
+        <div class="eb-card">
+          <h2 style="margin-top:0;">Branding / eBranding de Canal</h2>
+          <p class="eb-sub" style="margin-bottom:16px;">Ingresa el nombre y temática de tu canal para generar 3 logos, 3 banners 2560×1440 con zonas seguras (TV, escritorio y móvil), descripción SEO y etiquetas.</p>
+          <div class="row2">
+            <div><label class="rep-label">Nombre del canal</label><input id="br-name" class="rep-input" value="Archivos Ocultos" /></div>
+            <div><label class="rep-label">Temática / nicho</label><input id="br-topic" class="rep-input" value="misterios tecnológicos, ingeniería y finanzas" /></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted);margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="br-guides" checked style="width:auto;" /> Mostrar guías de zonas seguras (TV 2560×1440 / Escritorio 2560×423 / Móvil 1546×423)
+          </label>
+          <div class="row2">
+            <button class="btn-rep-orange" type="button" onclick="runBranding(false)">Generar Identidad Ahora</button>
+            <button class="btn-salir" type="button" onclick="runBranding(true)">Enviar a Cola Asíncrona</button>
+          </div>
+          <div id="br-status" class="status"></div>
+          <div id="br-out" style="margin-top:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIBLIOTECA TEMPORAL (7 DÍAS TTL) -->
+    <div id="tool-library" class="tool-panel">
+      <div class="min-wrap">
+        <div class="eb-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">Biblioteca de Activos (TTL 7 días)</h2>
+              <p class="eb-sub" style="margin:4px 0 0;">Videos, miniaturas, logos, banners y ebooks listos para descargar.</p>
+            </div>
+            <button class="btn-salir" type="button" onclick="cleanupExpiredLibrary()">Purgar expirados (&gt;7 días)</button>
+          </div>
+          <div id="lib-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COSTOS & LEDGER PASS-THROUGH -->
+    <div id="tool-billing" class="tool-panel">
+      <div class="min-wrap">
+        <div class="eb-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">Costos Reales &amp; Ledger Pass-Through</h2>
+              <p class="eb-sub" style="margin:4px 0 0;">Solo pagas el costo exacto de API ($0.00 USD en proveedores locales/gratuitos).</p>
+            </div>
+            <button class="btn-rep-orange" style="width:auto;padding:8px 16px;" type="button" onclick="topUpWallet(10)">+ Simular recarga $10 USD</button>
+          </div>
+          <div id="bill-summary"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIGURACIÓN DE API KEYS -->
+    <div id="tool-providers" class="tool-panel">
+      <div class="min-wrap">
+        <div class="eb-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">Conexión de API Keys (Motores Profesionales)</h2>
+              <p class="eb-sub" style="margin:4px 0 0;">Pega tus llaves aquí y guárdalas en <code id="prov-env-path">.env</code> sin reiniciar. Las llaves guardadas se muestran enmascaradas; deja un campo vacío para conservar la llave actual.</p>
+            </div>
+            <span class="r-badge accent" id="prov-active-llm">LLM: detectando...</span>
+          </div>
+
+          <div class="rep-sec-hdr">1. CEREBRO LLM (GUIONES, RODRI PRO, AGENTE PRO, EBOOK PRO)</div>
+          <div class="row2">
+            <div><label class="rep-label">Gemini API Key <small id="st-GEMINI_API_KEY"></small></label><input id="cfg-GEMINI_API_KEY" type="password" class="rep-input" placeholder="AIza..." /></div>
+            <div><label class="rep-label">OpenRouter API Key <small id="st-OPENROUTER_API_KEY"></small></label><input id="cfg-OPENROUTER_API_KEY" type="password" class="rep-input" placeholder="sk-or-v1-..." /></div>
+          </div>
+          <div class="row2">
+            <div><label class="rep-label">OpenAI API Key (LLM + TTS + DALL-E) <small id="st-OPENAI_API_KEY"></small></label><input id="cfg-OPENAI_API_KEY" type="password" class="rep-input" placeholder="sk-..." /></div>
+            <div><label class="rep-label">LLM Custom Base URL (opcional / Ollama)</label><input id="cfg-IMPERIO_LLM_BASE_URL" class="rep-input" placeholder="http://localhost:11434/v1" /></div>
+          </div>
+
+          <div class="rep-sec-hdr" style="margin-top:14px;">2. IMÁGENES EN PARALELO &amp; MINIATURAS</div>
+          <div class="row2">
+            <div><label class="rep-label">Together AI Key (Qwen Image 2.0 ~$0.035/img) <small id="st-TOGETHER_API_KEY"></small></label><input id="cfg-TOGETHER_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">fal.ai Key (FLUX Schnell/Pro ~$0.005/img) <small id="st-FAL_KEY"></small></label><input id="cfg-FAL_KEY" type="password" class="rep-input" placeholder="..." /></div>
+          </div>
+
+          <div class="rep-sec-hdr" style="margin-top:14px;">3. VOZ ULTRA REALISTA &amp; YOUTUBE DATA API</div>
+          <div class="row2">
+            <div><label class="rep-label">ElevenLabs API Key (+ Auto-QA) <small id="st-ELEVENLABS_API_KEY"></small></label><input id="cfg-ELEVENLABS_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">ElevenLabs Voice ID (opcional)</label><input id="cfg-ELEVENLABS_VOICE_ID" class="rep-input" placeholder="JBFqnCBsd6RMkjVDRZzb" /></div>
+          </div>
+          <div class="row2">
+            <div><label class="rep-label">YouTube Data API v3 Key (RodriPro / RéplicaPro) <small id="st-YOUTUBE_API_KEY"></small></label><input id="cfg-YOUTUBE_API_KEY" type="password" class="rep-input" placeholder="AIza..." /></div>
+            <div><label class="rep-label">Modelo LLM preferido (opcional)</label><input id="cfg-IMPERIO_LLM_MODEL" class="rep-input" placeholder="gemini-3.5-flash-lite / openai/gpt-4o-mini" /></div>
+          </div>
+
+          <button class="btn-rep-orange" style="margin-top:14px;" type="button" onclick="saveProvidersConfig()">Guardar API Keys en .env y activar ahora</button>
+          <div id="prov-status" class="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL NUEVO ESTILO MUSICAL (MusicPro) -->
+  <div id="new-music-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="nm-title">Crear estilo musical nuevo</h3>
+      <label>Nombre del estilo</label><input id="nm-name" placeholder="Ej: Ambient Cósmico 528Hz" />
+      <label>Categoría</label><select id="nm-cat"></select>
+      <label>Etiqueta corta</label><input id="nm-tag" value="Custom" />
+      <div class="row2" style="margin-top:14px;">
+        <button class="btn-salir" type="button" onclick="document.getElementById('new-music-modal').classList.remove('open')">Cancelar</button>
+        <button class="btn-primary" style="margin-top:0;" type="button" onclick="saveNewMusicStyle()">Guardar estilo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO CANAL -->
+  <div id="new-channel-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>+ Nuevo canal / estilo visual</h3>
+      <label>Nombre del canal</label><input id="nc-name" placeholder="Ej: Documentales Ciber-Noir" />
+      <label>Style Lock (Prompt visual inmutable en inglés)</label>
+      <textarea id="nc-style" style="min-height:80px;" placeholder="cinematic neo-noir documentary, 35mm lens, cyan and amber lighting, no text"></textarea>
+      <div class="row2">
+        <div><label>Voz TTS</label><input id="nc-voice" value="es-ES-AlvaroNeural" /></div>
+        <div><label>Segundos por escena</label><input id="nc-sec" type="number" value="8" min="3" max="15" /></div>
+      </div>
+      <div class="row2" style="margin-top:14px;">
+        <button class="btn-salir" type="button" onclick="closeNewChannelModal()">Cancelar</button>
+        <button class="btn-primary" style="margin-top:0;" type="button" onclick="saveNewChannel()">Guardar canal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL REPRODUCTOR DE VIDEO -->
+  <div id="player-modal" class="modal-backdrop" onclick="if(event.target===this) closePlayer()">
+    <div class="modal-box" style="max-width:760px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="pm-title">Video terminado</strong>
+        <button class="btn-salir" type="button" onclick="closePlayer()">Cerrar</button>
+      </div>
+      <video id="pm-video" controls playsinline></video>
+      <div id="pm-links" class="dl-bar"></div>
+    </div>
+  </div>
+
+<script>
+  const TOOL_LOGOS = {
+    imperio: ['Imperio', 'Pro'],
+    rodri: ['Rodri', 'Pro'],
+    replica: ['Replica', 'Pro'],
+    agente: ['Agente', 'Pro'],
+    music: ['Music', 'Pro'],
+    ebook: ['Ebook', 'Pro'],
+    miniatura: ['Miniatura', 'Pro'],
+    branding: ['Branding', 'Pro'],
+    library: ['Biblioteca', '7d'],
+    billing: ['Ledger', 'USD'],
+    providers: ['Motores IA', 'APIs']
+  };
+
+  let channels = [];
+  let selectedChannelId = "vector-financiero-minimalista";
+  let scriptItems = [
+    {
+      title: "Presupuesto rápido en 15 minutos",
+      script: "¿Te cuesta saber a dónde se va tu dinero cada mes? Hoy te propongo un presupuesto rápido que puedes armar en 15 minutos. Primero anota tu ingreso neto del mes. Luego separa gastos fijos, como alquiler, servicios, transporte, y también deudas. Después estima gastos variables, comida, compras del hogar y ocio, con un promedio real de los últimos meses si lo tienes. Ahora asigna un monto a ahorro, aunque sea pequeño, porque pagarás a tu futuro primero."
+    },
+    {
+      title: "Regla 24 horas para no comprar por impulso",
+      script: "¿Compras y luego te arrepientes al abrir la tarjeta? Prueba la regla de 24 horas. Cada vez que te surja un gasto no esencial, detén la compra y anota el artículo, el precio y por qué quieres comprarlo. Ponle una fecha para revisarlo al día siguiente. Durante ese tiempo observa si el deseo baja o si era una necesidad real. Si al volver sigues queriendo lo mismo, compara alternativas y busca reducir el costo."
+    }
+  ];
+  let activeBatchId = null;
+  let batchPollTimer = null;
+  let singleMode = "text";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+  }
+  function setStatus(id, msg, kind) {
+    const el = document.getElementById(id);
+    el.textContent = msg; el.className = "status " + kind;
+  }
+  async function postJson(url, body) {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Error");
+    return data;
+  }
+  function showHub() {
+    document.getElementById("hub-view").style.display = "";
+    document.getElementById("ws-shell").classList.remove("active");
+  }
+  function openTool(name) {
+    document.getElementById("hub-view").style.display = "none";
+    document.getElementById("ws-shell").classList.add("active");
+    document.querySelectorAll(".tool-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tool-" + name).classList.add("active");
+    const [a, b] = TOOL_LOGOS[name] || ['Imperio', 'Pro'];
+    document.getElementById("topbar-logo").innerHTML = `<span><span class="o">${a}</span>${b}</span><span class="by">by viani.pro</span>`;
+    document.querySelectorAll("[data-nav]").forEach(el => el.classList.toggle("active", el.dataset.nav === name));
+    if (name === "library") loadLibrary();
+    if (name === "billing") loadBilling();
+    if (name === "providers") loadProvidersConfig();
+  }
+  function setImpSubMode(mode) {
+    document.getElementById("mode-single-btn").classList.toggle("active", mode === "single");
+    document.getElementById("mode-channels-btn").classList.toggle("active", mode === "channels");
+    document.getElementById("imp-channels-view").style.display = mode === "channels" ? "" : "none";
+    document.getElementById("imp-single-view").style.display = mode === "single" ? "" : "none";
+  }
+  function setSingleMode(mode) {
+    singleMode = mode;
+    document.getElementById("s-tab-text").classList.toggle("active", mode === "text");
+    document.getElementById("s-tab-audio").classList.toggle("active", mode === "audio");
+    document.getElementById("s-panel-text").style.display = mode === "text" ? "" : "none";
+    document.getElementById("s-panel-audio").style.display = mode === "audio" ? "" : "none";
+  }
+
+  async function loadChannels() {
+    const res = await fetch("/api/imperio/channels");
+    const data = await res.json();
+    channels = data.channels || [];
+    if (!channels.some(c => c.id === selectedChannelId) && channels.length) selectedChannelId = channels[0].id;
+    renderChannels();
+  }
+
+  function renderChannels() {
+    const pillsEl = document.getElementById("channel-pills");
+    pillsEl.innerHTML = channels.map(c =>
+      `<button class="ch-pill ${c.id === selectedChannelId ? "active" : ""}" type="button" onclick="selectChannel('${esc(c.id)}')">${esc(c.name)}</button>`
+    ).join("") + `<button class="ch-pill new-ch" type="button" onclick="openNewChannelModal()">+ Nuevo canal</button>`;
+
+    const ch = channels.find(c => c.id === selectedChannelId) || channels[0];
+    if (ch) {
+      document.getElementById("ch-title").textContent = ch.name;
+      document.getElementById("ch-meta").textContent = `Voz ${ch.voice_label} (${ch.voice_id}) · Estilo ${ch.name} · ${ch.seconds_per_scene}s por escena`;
+    }
+    const sel = document.getElementById("s-channel");
+    sel.innerHTML = channels.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+    sel.value = selectedChannelId;
+  }
+
+  function selectChannel(id) {
+    selectedChannelId = id;
+    renderChannels();
+  }
+
+  function openNewChannelModal() { document.getElementById("new-channel-modal").classList.add("open"); }
+  function closeNewChannelModal() { document.getElementById("new-channel-modal").classList.remove("open"); }
+  async function saveNewChannel() {
+    const data = await postJson("/api/imperio/channels", {
+      name: document.getElementById("nc-name").value,
+      style_lock: document.getElementById("nc-style").value,
+      voice_id: document.getElementById("nc-voice").value,
+      seconds_per_scene: Number(document.getElementById("nc-sec").value)
+    });
+    channels = data.channels;
+    selectedChannelId = data.channel.id;
+    closeNewChannelModal();
+    renderChannels();
+  }
+  async function deleteSelectedChannel() {
+    if (channels.length <= 1) return;
+    const data = await postJson("/api/imperio/channels/delete", { id: selectedChannelId });
+    channels = data.channels;
+    selectedChannelId = channels[0].id;
+    renderChannels();
+  }
+
+  function scriptStatsText(txt) {
+    const words = String(txt || "").trim() ? String(txt).trim().split(/\s+/).length : 0;
+    const mins = (words / 150).toFixed(1);
+    return `${words} palabras · ~${mins} min`;
+  }
+
+  function renderScriptCards() {
+    const cont = document.getElementById("scripts-container");
+    const targetMin = document.getElementById("batch-target-min")?.value || "20";
+    cont.innerHTML = scriptItems.map((item, idx) => `
+      <div class="script-card">
+        <div class="script-head">
+          <span><b>Guion ${idx + 1}</b> &nbsp; <span id="chars-${idx}">${scriptStatsText(item.script)}</span></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="suite-pill-btn" style="padding:3px 9px;font-size:0.7rem;border-color:rgba(255,123,0,.45);color:var(--orange-bright);" type="button" id="gen-slot-${idx}" onclick="generateSlotScript(${idx})">✨ Redactar ~${targetMin} min</button>
+            ${scriptItems.length > 1 ? `<button class="btn-remove-script" type="button" onclick="removeScriptSlot(${idx})">Quitar</button>` : ""}
+          </div>
+        </div>
+        <input class="script-title-in" value="${esc(item.title)}" oninput="scriptItems[${idx}].title=this.value" placeholder="Título o tema del video..." />
+        <textarea class="script-body-in" oninput="scriptItems[${idx}].script=this.value;document.getElementById('chars-${idx}').textContent=scriptStatsText(this.value);refreshPreflightCost()" placeholder="Pega aquí el guion o escribe un título arriba y pulsa Redactar ~${targetMin} min...">${esc(item.script)}</textarea>
+      </div>
+    `).join("");
+
+    const count = scriptItems.length;
+    const free = 30 - count;
+    document.getElementById("cap-used").textContent = `${count} de 30`;
+    document.getElementById("cap-free").textContent = `${free} libres`;
+    document.getElementById("cap-foot").textContent = `Puedes añadir ${free} guiones más: cada canal hace hasta 30 videos (20–60+ min) en una sola tanda local, sin créditos.`;
+    document.getElementById("slots-bar").innerHTML = Array.from({ length: 30 }, (_, i) =>
+      `<div class="slot ${i < count ? "filled" : ""}"></div>`
+    ).join("");
+    const btn = document.getElementById("btn-process-batch");
+    if (!activeBatchId) btn.textContent = `▶ Procesar ${count} video(s)`;
+    refreshPreflightCost();
+  }
+
+  async function generateSlotScript(idx) {
+    const item = scriptItems[idx];
+    const topic = (item?.title || "").trim() || `Documental completo ${idx + 1}`;
+    const targetMinutes = Number(document.getElementById("batch-target-min")?.value || 20);
+    const ch = channels.find(c => c.id === selectedChannelId);
+    const btn = document.getElementById(`gen-slot-${idx}`);
+    if (btn) { btn.disabled = true; btn.textContent = `Redactando ${targetMinutes}m...`; }
+    try {
+      const data = await postJson("/api/imperio/generate-script", {
+        topic,
+        target_minutes: targetMinutes,
+        language: "es",
+        style_hint: ch ? ch.name : ""
+      });
+      scriptItems[idx].title = data.title || topic;
+      scriptItems[idx].script = data.script;
+      renderScriptCards();
+    } catch (e) {
+      alert(e.message);
+      if (btn) { btn.disabled = false; btn.textContent = `✨ Redactar ~${targetMinutes} min`; }
+    }
+  }
+
+  function updateSingleCounter() {
+    const el = document.getElementById("s-script-meta");
+    const txt = document.getElementById("s-script")?.value || "";
+    if (el) el.textContent = scriptStatsText(txt);
+  }
+
+  async function generateSingleLongScript() {
+    const topic = (document.getElementById("s-topic")?.value || "").trim() || "Cómo funcionan los mercados globales y el dinero moderno";
+    const mins = Math.max(1, Math.min(120, Number(document.getElementById("s-target-min")?.value || 20)));
+    const btn = document.getElementById("s-gen-btn");
+    const ch = channels.find(c => c.id === document.getElementById("s-channel")?.value);
+    if (btn) { btn.disabled = true; btn.textContent = `Redactando ${mins}m...`; }
+    setStatus("s-status", `Generando guion continuo de ~${mins} minutos (~${mins * 150} palabras)...`, "busy");
+    try {
+      const data = await postJson("/api/imperio/generate-script", {
+        topic,
+        target_minutes: mins,
+        language: "es",
+        style_hint: ch ? ch.name : ""
+      });
+      document.getElementById("s-script").value = data.script;
+      updateSingleCounter();
+      setStatus("s-status", `Guion listo: ${data.word_count} palabras (~${data.estimated_minutes} min) vía ${data.provider}.`, "ok");
+    } catch (e) {
+      setStatus("s-status", e.message, "err");
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = "✨ Redactar guion"; }
+    }
+  }
+
+  async function refreshPreflightCost() {
+    try {
+      const data = await postJson("/api/billing/estimate", {
+        module: "imperio_batch",
+        params: {
+          items: scriptItems,
+          tts: document.getElementById("batch-tts").value,
+          visuals: document.getElementById("batch-visuals").value,
+          seconds_per_scene: Number(document.getElementById("batch-scene-sec")?.value || 8),
+          mode: "auto"
+        }
+      });
+      const valEl = document.getElementById("preflight-cost-val");
+      const detEl = document.getElementById("preflight-cost-detail");
+      if (valEl) {
+        valEl.textContent = data.is_free ? "$0.0000 USD (Gratis / Local)" : `$${data.total_usd.toFixed(4)} USD`;
+      }
+      if (detEl) {
+        detEl.textContent = (data.breakdown || []).map(b => `${b.operation} (${b.provider}): $${b.subtotal_usd}`).join(" · ");
+      }
+    } catch (_) {}
+  }
+
+  function addScriptSlot() {
+    if (scriptItems.length >= 30) return;
+    scriptItems.push({ title: `Video ${scriptItems.length + 1}`, script: "" });
+    renderScriptCards();
+  }
+  function removeScriptSlot(idx) {
+    scriptItems.splice(idx, 1);
+    renderScriptCards();
+  }
+
+  async function startBatch() {
+    const autoExpand = Boolean(document.getElementById("batch-auto-expand")?.checked);
+    const validItems = scriptItems
+      .filter(i => i.script.trim().length > 0 || (autoExpand && i.title.trim().length > 0))
+      .map(i => ({ title: i.title.trim() || "Video ImperioPro", script: i.script.trim() || i.title.trim() }));
+    if (!validItems.length) return alert("Escribe al menos un título o guion.");
+    const btn = document.getElementById("btn-process-batch");
+    btn.classList.add("producing");
+    btn.textContent = "Produciendo...";
+    btn.disabled = true;
+
+    try {
+      const data = await postJson("/api/imperio/batch", {
+        channel_id: selectedChannelId,
+        items: validItems,
+        seconds_per_scene: Number(document.getElementById("batch-scene-sec")?.value || 8),
+        target_minutes: Number(document.getElementById("batch-target-min")?.value || 20),
+        auto_expand_script: autoExpand,
+        animate_hook_only: Boolean(document.getElementById("batch-hook-only")?.checked),
+        bg_music_style: document.getElementById("batch-music")?.value || "auto",
+        format: document.getElementById("batch-format").value,
+        tts: document.getElementById("batch-tts").value,
+        visuals: document.getElementById("batch-visuals").value
+      });
+      activeBatchId = data.batch_id;
+      document.getElementById("queue-wrap").classList.add("active");
+      renderBatchQueue(data);
+      if (batchPollTimer) clearInterval(batchPollTimer);
+      batchPollTimer = setInterval(pollBatch, 1000);
+    } catch (e) {
+      alert(e.message);
+      resetBatchBtn();
+    }
+  }
+
+  function resetBatchBtn() {
+    const btn = document.getElementById("btn-process-batch");
+    btn.classList.remove("producing");
+    btn.disabled = false;
+    btn.textContent = `▶ Procesar ${scriptItems.length} video(s)`;
+  }
+
+  async function pollBatch() {
+    if (!activeBatchId) return;
+    const res = await fetch(`/api/imperio/batch/${activeBatchId}`);
+    const data = await res.json();
+    renderBatchQueue(data);
+    if (data.status !== "running") {
+      clearInterval(batchPollTimer);
+      batchPollTimer = null;
+      activeBatchId = null;
+      resetBatchBtn();
+      loadBilling();
+    }
+  }
+
+  async function stopBatch() {
+    if (!activeBatchId) return;
+    await postJson(`/api/imperio/batch/${activeBatchId}/stop`, {});
+  }
+
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.round(Number(sec || 0)));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m ? `${m}m ${String(r).padStart(2, "0")}s` : `${r}s`;
+  }
+
+  function safeMp4Name(title) {
+    return (String(title || "video_imperio").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g, "") || "video_imperio") + ".mp4";
+  }
+
+  function renderBatchQueue(data) {
+    document.getElementById("queue-summary").textContent = `${data.total} video(s) · ${data.done_count} listo(s)`;
+    document.getElementById("queue-grid").innerHTML = (data.videos || []).map(v => {
+      const st = (key, label) => {
+        const done = v.stages_done[key];
+        const act = !done && ((key === "narration" && v.stage === "narration") || (key === "verification" && v.stage === "verification") || (key === "scenes" && v.stage === "scenes") || (key === "images" && v.stage === "images") || (key === "assembly" && v.stage === "assembly"));
+        return `<span class="st-pill ${done ? "done" : (act ? "active" : "")}">${done ? "✓ " : ""}${label}</span>`;
+      };
+      const thumbs = v.image_urls.slice(0, 3).map(u => `<div class="thumb-mini"><img src="${u}" alt="escena" /></div>`).join("");
+      const genBox = v.stage !== "done" && v.stage !== "error" ? `<div class="thumb-gen">+ generando...</div>` : "";
+      const extraThumb = v.stage === "done" && v.thumbnail_url ? `<div class="thumb-mini"><img src="${v.thumbnail_url}" alt="miniatura" /></div>` : "";
+      const dlFile = safeMp4Name(v.title);
+      const dlHref = v.video_url ? `${v.video_url}?download=1&name=${encodeURIComponent(dlFile)}` : "";
+      const doneText = v.final_duration_sec ? `${v.images_total} imágenes · ${fmtDur(v.final_duration_sec)} · Listo` : `${v.images_total} imágenes · Listo`;
+      return `
+        <div class="q-card">
+          <div class="q-card-top">
+            <div class="q-title">${esc(v.title)}</div>
+            <span class="q-badge">Guion</span>
+          </div>
+          <div class="stage-pills">
+            ${st("narration", "Narración")}
+            ${st("verification", "Verificación")}
+            ${st("scenes", "Escenas")}
+            ${st("images", "Imágenes")}
+            ${st("assembly", "Montaje")}
+          </div>
+          <div class="q-prog-track"><div class="q-prog-fill" style="width:${v.progress_pct}%"></div></div>
+          <div class="thumb-strip">${thumbs}${genBox}${extraThumb}</div>
+          <div class="q-foot">
+            <span>${v.error ? "Error: " + esc(v.error) : (v.stage === "done" ? doneText : `${v.images_done}/${v.images_total || "?"} imágenes...`)}</span>
+            <div class="q-actions" style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${v.video_url ? `<button class="btn-xs" type="button" onclick='openPlayer(${JSON.stringify(v.title)}, ${JSON.stringify(v.video_url)}, ${JSON.stringify(v.payload_url)})'>▶ Ver Video</button><a class="btn-xs" style="text-decoration:none;background:#10b981;color:#052e16;font-weight:700;" href="${dlHref}" download="${esc(dlFile)}">⬇ Descargar MP4</a>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openPlayer(title, videoUrl, payloadUrl) {
+    const dlFile = safeMp4Name(title);
+    const dlHref = `${videoUrl}?download=1&name=${encodeURIComponent(dlFile)}`;
+    document.getElementById("pm-title").textContent = title;
+    document.getElementById("pm-video").src = videoUrl + "?t=" + Date.now();
+    document.getElementById("pm-links").innerHTML = `
+      <a class="dl-link" href="${dlHref}" download="${esc(dlFile)}">⬇ Descargar MP4 completo</a>
+      ${payloadUrl ? `<a class="dl-link" href="${payloadUrl}?download=1" download="automation_payload.json">⬇ Descargar JSON</a>` : ""}
+    `;
+    document.getElementById("player-modal").classList.add("open");
+  }
+  function closePlayer() {
+    document.getElementById("pm-video").pause();
+    document.getElementById("player-modal").classList.remove("open");
+  }
+
+  async function runSingleVideo() {
+    try {
+      const ch = channels.find(c => c.id === document.getElementById("s-channel").value) || channels[0];
+      if (singleMode === "audio") {
+        setStatus("s-status", "Produciendo video desde audio...", "busy");
+        const f = document.getElementById("s-audio-file");
+        if (!f.files.length) throw new Error("Selecciona un audio.");
+        const body = {
+          format: document.getElementById("s-format").value,
+          tts: document.getElementById("s-tts").value,
+          voice: ch ? ch.voice_id : "es-ES-AlvaroNeural",
+          visuals: document.getElementById("s-visuals").value,
+          style: ch ? ch.style_lock : null,
+          burn_subtitles: true,
+          generate_thumbnail: true,
+          audio_base64: await fileToB64(f.files[0]),
+          filename: f.files[0].name,
+          script: document.getElementById("s-audio-text").value
+        };
+        const data = await postJson("/api/build-audio", body);
+        document.getElementById("s-result").innerHTML = `
+          <video src="${data.urls.video}?t=${Date.now()}" controls playsinline></video>
+          <div class="dl-bar">${Object.entries(data.urls).map(([k, u]) => `<a class="dl-link" href="${u}" target="_blank">${k}</a>`).join("")}</div>
+        `;
+        setStatus("s-status", `Listo (${data.total_rendered_sec}s)`, "ok");
+        return;
+      }
+
+      const scriptText = document.getElementById("s-script").value.trim();
+      const titleText = (document.getElementById("s-topic")?.value || "").trim() || "Video ImperioPro";
+      if (!scriptText && !titleText) throw new Error("Escribe un tema o guion primero.");
+      setStatus("s-status", "Lanzando producción en cola en vivo (auto-ajusta duración y permite descarga directa)...", "busy");
+      const data = await postJson("/api/imperio/batch", {
+        channel_id: ch ? ch.id : selectedChannelId,
+        items: [{ title: titleText, script: scriptText || titleText }],
+        seconds_per_scene: Number(document.getElementById("s-scene-sec")?.value || 8),
+        target_minutes: Number(document.getElementById("s-target-min")?.value || 20),
+        auto_expand_script: Boolean(document.getElementById("s-auto-expand")?.checked),
+        animate_hook_only: Boolean(document.getElementById("s-hook-only")?.checked),
+        bg_music_style: document.getElementById("s-music")?.value || "auto",
+        format: document.getElementById("s-format").value,
+        tts: document.getElementById("s-tts").value,
+        visuals: document.getElementById("s-visuals").value
+      });
+      activeBatchId = data.batch_id;
+      document.getElementById("queue-wrap").classList.add("active");
+      renderBatchQueue(data);
+      if (batchPollTimer) clearInterval(batchPollTimer);
+      batchPollTimer = setInterval(pollBatch, 1000);
+      setStatus("s-status", "Produciendo en vivo abajo (puedes ver escena por escena sin timeouts).", "ok");
+    } catch (e) { setStatus("s-status", e.message, "err"); }
+  }
+
+  function fileToB64(file) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(file); });
+  }
+
+  function loadScriptsIntoBatch(items, styleLock) {
+    openTool("imperio");
+    setImpSubMode("channels");
+    scriptItems = items;
+    renderScriptCards();
+    if (styleLock) {
+      // mantiene el canal actual o permite producir directo
+    }
+  }
+
+  let rodriPollTimer = null;
+  function fmtNum(n) {
+    if (n >= 1000) return `${Math.round(n / 1000)} k`;
+    return String(n);
+  }
+  function fmtUsd(n) {
+    return "$" + Number(n).toLocaleString("es-CO");
+  }
+  async function startRodriRun(mode) {
+    const query = document.getElementById("rodri-topic").value.trim();
+    const data = await postJson("/api/rodri/run", { mode, query });
+    document.getElementById("rodri-steps-card").style.display = "";
+    renderRodriState(data);
+    if (rodriPollTimer) clearInterval(rodriPollTimer);
+    rodriPollTimer = setInterval(async () => {
+      const res = await fetch(`/api/rodri/run/${data.run_id}`);
+      const st = await res.json();
+      renderRodriState(st);
+      if (st.status !== "running") {
+        clearInterval(rodriPollTimer);
+        rodriPollTimer = null;
+      }
+    }, 220);
+  }
+  function renderRodriState(st) {
+    const total = st.steps.length || 8;
+    const doneCnt = st.steps.filter(s => s.done).length;
+    document.getElementById("rodri-step-status").textContent = st.status === "done" ? "Listo" : "Analizando...";
+    document.getElementById("rodri-step-cnt").textContent = `paso ${doneCnt} de ${total}`;
+    document.getElementById("rodri-prog").style.width = `${Math.round((doneCnt / total) * 100)}%`;
+
+    document.getElementById("rodri-steps-list").innerHTML = st.steps.map((s, idx) => {
+      const isFinal = idx === total - 1 && s.done;
+      return `
+        <div class="rodri-step-row ${isFinal ? "final" : ""}">
+          <div class="rodri-step-dot ${isFinal ? "final" : (s.done ? "done" : "")}">${s.done ? "✓" : (idx + 1)}</div>
+          <div class="rodri-step-txt"><b>${esc(s.title)}</b><small>${esc(s.detail)}</small></div>
+        </div>
+      `;
+    }).join("");
+
+    if (st.status === "done") {
+      document.getElementById("rodri-results-wrap").style.display = "";
+      document.getElementById("rodri-res-title").textContent = `${st.channels.length} canales recientes`;
+      document.getElementById("rodri-res-sub").textContent = `nichos de esta búsqueda: ${st.query}`;
+      document.getElementById("rodri-out").innerHTML = st.channels.map((ch, idx) => {
+        const pillCls = ch.score >= 60 ? "high" : "mid";
+        const badgesHtml = (ch.badges || []).map(b => `<span class="r-badge ${b.tone === "accent" ? "accent" : ""}">${esc(b.text)}</span>`).join("");
+        const vidsHtml = (ch.videos || []).map(v => `
+          <div class="rv-item">
+            <img src="${esc(v.thumb_url)}" alt="${esc(v.title)}" />
+            <div class="rv-title">${esc(v.title)}</div>
+            <div class="rv-meta">${fmtNum(v.views)} vistas &bull; hace ${v.age_days} días &bull; ${v.ratio} × suscriptores</div>
+          </div>
+        `).join("");
+        const batchSeed = (ch.videos || []).map(v => ({
+          title: v.title,
+          script: `Pocas personas conocen el secreto detrás de ${v.title}. Hoy analizamos en detalle por qué este enfoque funciona tan bien y cómo aplicarlo paso a paso.`
+        }));
+        return `
+          <div class="rodri-ch-card">
+            <div class="rodri-ch-top">
+              <div class="rodri-ch-id">
+                <div class="rodri-avatar">${esc(ch.channel_name.slice(0, 1).toUpperCase())}</div>
+                <div>
+                  <div class="rodri-ch-name">${esc(ch.channel_name)}</div>
+                  <div class="rodri-ch-sub">${fmtNum(ch.subscribers)} suscriptores &bull; ${esc(ch.language)} &bull; primer video hace ${ch.age_days} días</div>
+                </div>
+              </div>
+              <div class="score-pill ${pillCls}">● ${ch.score}<small>/100</small></div>
+            </div>
+            <div class="rodri-badges">${badgesHtml}</div>
+            <div class="rev-box">
+              <b>Ingresos estimados (último mes): ${fmtUsd(ch.est_rev_low)} – ${fmtUsd(ch.est_rev_high)} USD</b>
+              <small>con ${fmtNum(ch.views_sum)} vistas de sus mejores videos del mes</small>
+            </div>
+            <div class="rodri-vids">${vidsHtml}</div>
+            <button class="why-toggle" type="button" onclick="const el=document.getElementById('why-${idx}');el.style.display=el.style.display==='block'?'none':'block'">▸ Por qué</button>
+            <div id="why-${idx}" class="why-body">${esc(ch.why)}</div>
+            <div class="rodri-card-foot">
+              <button class="btn-replicate" type="button" onclick='openTool("replica");analyzeReplicaChannel(${JSON.stringify(ch.channel_url)})'>Replicar este canal</button>
+              <a class="btn-view-ch" href="${esc(ch.channel_url)}" target="_blank">Ver canal ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+  let replicaData = null;
+  let replicaStep = 1;
+  function setReplicaStep(step) {
+    replicaStep = step;
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`rep-step-${i}`).style.display = i === step ? "" : "none";
+      const pill = document.getElementById(`rep-pill-${i}`);
+      pill.classList.toggle("active", i === step);
+      pill.classList.toggle("done", i < step);
+    }
+  }
+  function populateReplicaStyles() {
+    const sel = document.getElementById("rep-style-select");
+    if (!sel) return;
+    sel.innerHTML = channels.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  }
+  function onReplicaStyleChange() {
+    const ch = channels.find(c => c.id === document.getElementById("rep-style-select").value);
+    if (ch) {
+      document.getElementById("rep-style-lock").value = ch.style_lock;
+      document.getElementById("rep-voice").value = ch.voice_id;
+      document.getElementById("rep-sec").value = ch.seconds_per_scene;
+    }
+  }
+  async function analyzeReplicaChannel(autoUrl) {
+    if (autoUrl) document.getElementById("rep-url").value = autoUrl;
+    setStatus("rep-status", "Analizando canal y 7 videos más vistos...", "busy");
+    try {
+      const data = await postJson("/api/replica/analyze", {
+        channel_url: document.getElementById("rep-url").value,
+        live_lookup: true
+      });
+      replicaData = data;
+      document.getElementById("rep-ch-name").textContent = data.channel_name;
+      document.getElementById("rep-niche-pill").textContent = data.niche_label;
+      document.getElementById("rep-top7-list").innerHTML = (data.top_videos || []).map((v, i) => `
+        <div class="rep-vid-row">
+          <div class="rep-vid-num">${i + 1}</div>
+          <img class="rep-vid-thumb" src="${esc(v.thumb_url)}" alt="${esc(v.title)}" />
+          <div class="rep-vid-info">
+            <div class="rep-vid-title">${esc(v.title)}</div>
+            <div class="rep-vid-views">${esc(v.views_label)}</div>
+          </div>
+          <a class="btn-ver-yt" href="${esc(v.url)}" target="_blank">▶ Ver en YouTube</a>
+        </div>
+      `).join("");
+      document.getElementById("rep-step1-results").style.display = "";
+
+      populateReplicaStyles();
+      const rec = data.recommended_style;
+      document.getElementById("rep-style-select").value = rec.channel_id;
+      document.getElementById("rep-style-lock").value = rec.style_lock;
+      document.getElementById("rep-voice").value = rec.voice_id;
+      document.getElementById("rep-sec").value = rec.seconds_per_scene;
+
+      document.getElementById("rep-brand-name").value = data.branding.suggested_names[0] || data.channel_name;
+      document.getElementById("rep-brand-bio").value = data.branding.bio;
+      document.getElementById("rep-brand-banner").value = data.branding.banner_prompt;
+
+      document.getElementById("rep-adapted-list").innerHTML = (data.top_videos || []).map((v, i) => `
+        <div class="item-card">
+          <strong>#${i + 1} ${esc(v.adapted_title || v.title)}</strong>
+          <small style="margin-bottom:6px;">Original: ${esc(v.title)} (${esc(v.views_label)})</small>
+          <textarea class="script-body-in" style="min-height:68px;" oninput="replicaData.top_videos[${i}].script_draft=this.value">${esc(v.script_draft)}</textarea>
+        </div>
+      `).join("");
+
+      setStatus("rep-status", "Canal analizado: 7 videos listos.", "ok");
+    } catch (e) { setStatus("rep-status", e.message, "err"); }
+  }
+  function sendReplicaBatchToImperio() {
+    if (!replicaData) return;
+    selectedChannelId = document.getElementById("rep-style-select").value || selectedChannelId;
+    renderChannels();
+    loadScriptsIntoBatch(
+      (replicaData.top_videos || []).map(v => ({ title: v.adapted_title || v.title, script: v.script_draft }))
+    );
+  }
+  let agenteData = null;
+  function setAgenteStep(step) {
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById(`ag-step-${i}`).style.display = i === step ? "" : "none";
+      const pill = document.getElementById(`ag-pill-${i}`);
+      pill.classList.toggle("active", i === step);
+      pill.classList.toggle("done", i < step);
+    }
+  }
+  async function readAgenteChannel() {
+    setStatus("ag-status", "Leyendo métricas y videos del canal...", "busy");
+    try {
+      const data = await postJson("/api/agente/read", {
+        channel_url: document.getElementById("ag-url").value,
+        live_lookup: true
+      });
+      agenteData = data;
+      document.getElementById("ag-read-name").textContent = data.channel_name;
+      document.getElementById("ag-read-avatar").textContent = data.channel_name.slice(0, 2).toUpperCase();
+      const k = data.kpis;
+      document.getElementById("ag-kpis").innerHTML = `
+        <div class="ag-kpi warm"><b>${esc(k.total_views_fmt)}</b><small>vistas totales</small></div>
+        <div class="ag-kpi warm"><b>${esc(k.last_month_views_fmt)}</b><small>vistas del último mes &bull; ${k.last_month_videos} videos</small></div>
+        <div class="ag-kpi"><b>${esc(k.subscribers_fmt)}</b><small>suscriptores</small></div>
+        <div class="ag-kpi"><b>${k.total_videos}</b><small>videos</small></div>
+      `;
+      document.getElementById("ag-bars").innerHTML = (data.top_videos || []).map(v => `
+        <div class="ag-bar-row">
+          <div class="ag-bar-head">
+            ${v.is_short ? `<span class="ag-short-tag">SHORT</span>` : ""}
+            <span>${esc(v.title)}</span>
+          </div>
+          <div class="ag-bar-line">
+            <div class="ag-bar-track"><div class="ag-bar-fill" style="width:${v.bar_pct}%"></div></div>
+            <div class="ag-bar-val">${esc(v.views_fmt)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("ag-todo-list").innerHTML = (data.what_to_do || []).map(t => `
+        <div class="item-card">
+          <strong>${esc(t.title)} <span class="rep-niche-pill" style="margin-left:6px;">Prioridad ${esc(t.priority)}</span></strong>
+          <small>${esc(t.detail)}</small>
+        </div>
+      `).join("");
+
+      document.getElementById("ag-pub-list").innerHTML = (data.what_to_publish || []).map((p, i) => `
+        <div class="item-card">
+          <strong>${esc(p.title)} <span class="q-badge" style="margin-left:6px;">${esc(p.format)}</span></strong>
+          <small style="margin-bottom:6px;">Gancho 15s: "${esc(p.hook)}"</small>
+          <textarea class="script-body-in" style="min-height:66px;" oninput="agenteData.what_to_publish[${i}].script=this.value">${esc(p.script)}</textarea>
+        </div>
+      `).join("");
+
+      setStatus("ag-status", "Canal leído.", "ok");
+      setAgenteStep(2);
+    } catch (e) { setStatus("ag-status", e.message, "err"); }
+  }
+  function sendAgenteBatchToImperio() {
+    if (!agenteData) return;
+    loadScriptsIntoBatch(
+      (agenteData.what_to_publish || []).map(p => ({ title: p.title, script: p.script }))
+    );
+  }
+  let musicCategories = [];
+  let musicStyles = [];
+  let activeMusicCategory = "Manifestación, frecuencia, relajación";
+  let selectedMusicStyleId = "lofi-hip-hop";
+  let selectedMusicVisualId = "cozy-chibi-anime";
+  let musicDuplicateMode = false;
+
+  async function loadMusicCatalog() {
+    const res = await fetch("/api/music/styles");
+    const data = await res.json();
+    musicCategories = data.categories || [];
+    musicStyles = data.styles || [];
+    if (musicCategories.length && !musicCategories.includes(activeMusicCategory)) {
+      activeMusicCategory = musicCategories[0];
+    }
+    const nmCat = document.getElementById("nm-cat");
+    if (nmCat) nmCat.innerHTML = musicCategories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    renderMusicCatalog();
+  }
+
+  function renderMusicCatalog() {
+    const catsEl = document.getElementById("mus-cats");
+    if (!catsEl) return;
+    catsEl.innerHTML = musicCategories.map(c =>
+      `<button class="mus-cat ${c === activeMusicCategory ? "active" : ""}" type="button" onclick="selectMusicCategory(${JSON.stringify(c)})">${esc(c)}</button>`
+    ).join("") + `<button class="mus-cat ${activeMusicCategory === "__custom__" ? "active" : ""}" type="button" onclick="selectMusicCategory('__custom__')">Mis estilos</button>`;
+
+    const filtered = activeMusicCategory === "__custom__"
+      ? musicStyles.filter(s => s.is_custom)
+      : musicStyles.filter(s => s.category === activeMusicCategory);
+
+    document.getElementById("mus-styles-list").innerHTML = filtered.length ? filtered.map(s => `
+      <div class="mus-row ${s.id === selectedMusicStyleId ? "selected" : ""}" onclick="selectMusicStyle('${esc(s.id)}')">
+        <button class="mus-play-btn" type="button" onclick="event.stopPropagation();previewMusicStyle('${esc(s.id)}')">▶</button>
+        <div>
+          <div class="mus-row-name">${esc(s.name)}</div>
+          <div class="mus-row-meta">${esc(s.category)} &bull; ${esc(s.tag)}</div>
+        </div>
+      </div>
+    `).join("") : `<div style="padding:14px;color:var(--muted);font-size:0.78rem;">Aún no has creado estilos propios. Usa "Crear estilo nuevo".</div>`;
+
+    const selStyle = musicStyles.find(s => s.id === selectedMusicStyleId);
+    if (selStyle) {
+      document.getElementById("m-num-1").className = "mus-num done";
+      document.getElementById("m-num-2").className = "mus-num active";
+      document.getElementById("m-num-3").className = "mus-num active";
+      document.getElementById("mus-vis-wrap").style.display = "";
+      document.getElementById("mus-cfg-wrap").style.display = "";
+      const recs = (selStyle.recommended_visuals || []).map(vid => channels.find(c => c.id === vid)).filter(Boolean);
+      const visList = recs.length ? recs : channels.slice(0, 3);
+      if (!visList.some(v => v.id === selectedMusicVisualId) && visList.length) {
+        selectedMusicVisualId = visList[0].id;
+      }
+      document.getElementById("mus-vis-grid").innerHTML = visList.map(v => `
+        <button class="mus-vis-card ${v.id === selectedMusicVisualId ? "selected" : ""}" type="button" onclick="selectedMusicVisualId='${esc(v.id)}';renderMusicCatalog()">
+          <strong style="display:block;font-size:0.78rem;">${esc(v.name)}</strong>
+          <small style="color:var(--muted);font-size:0.68rem;">Recomendado para ${esc(selStyle.tag)}</small>
+        </button>
+      `).join("");
+    }
+  }
+
+  function selectMusicCategory(cat) { activeMusicCategory = cat; renderMusicCatalog(); }
+  function selectMusicStyle(id) { selectedMusicStyleId = id; renderMusicCatalog(); }
+  function previewMusicStyle(id) {
+    const audio = document.getElementById("mus-preview-audio");
+    audio.src = `/api/music/preview?style=${encodeURIComponent(id)}&t=${Date.now()}`;
+    audio.play().catch(() => {});
+  }
+  function openNewMusicModal(isDup) {
+    musicDuplicateMode = isDup;
+    document.getElementById("nm-title").textContent = isDup ? "Duplicar estilo musical" : "Crear estilo musical nuevo";
+    const cur = musicStyles.find(s => s.id === selectedMusicStyleId);
+    document.getElementById("nm-name").value = isDup && cur ? `${cur.name} (Copia)` : "";
+    if (cur) document.getElementById("nm-cat").value = cur.category;
+    document.getElementById("new-music-modal").classList.add("open");
+  }
+  async function saveNewMusicStyle() {
+    const data = await postJson("/api/music/styles", {
+      name: document.getElementById("nm-name").value,
+      category: document.getElementById("nm-cat").value,
+      tag: document.getElementById("nm-tag").value,
+      source_id: musicDuplicateMode ? selectedMusicStyleId : null
+    });
+    musicStyles = data.styles;
+    selectedMusicStyleId = data.style.id;
+    activeMusicCategory = "__custom__";
+    document.getElementById("new-music-modal").classList.remove("open");
+    renderMusicCatalog();
+  }
+  async function produceMusicVideo() {
+    document.getElementById("m-num-4").className = "mus-num active";
+    document.getElementById("mus-prod-wrap").style.display = "";
+    document.getElementById("mus-prod-stages").innerHTML =
+      `<span class="st-pill active">Síntesis WAV</span><span class="st-pill">Escenas</span><span class="st-pill">Montaje MP4</span>`;
+    setStatus("mus-status", "Sintetizando pista y renderizando video...", "busy");
+    try {
+      const data = await postJson("/api/music/produce", {
+        style_id: selectedMusicStyleId,
+        visual_style_id: selectedMusicVisualId,
+        duration_sec: Number(document.getElementById("mus-dur").value),
+        format: document.getElementById("mus-format").value,
+        effect: document.getElementById("mus-effect").value
+      });
+      document.getElementById("m-num-4").className = "mus-num done";
+      document.getElementById("m-num-5").className = "mus-num done";
+      document.getElementById("mus-prod-stages").innerHTML =
+        `<span class="st-pill done">✓ Pista WAV</span><span class="st-pill done">✓ Portada y Escenas</span><span class="st-pill done">✓ Montaje MP4</span>`;
+      const outEl = document.getElementById("mus-out");
+      outEl.style.display = "";
+      outEl.innerHTML = `
+        <video src="${data.urls.video}?t=${Date.now()}" controls playsinline></video>
+        <div class="dl-bar">
+          <a class="dl-link" href="${data.urls.video}" target="_blank">Descargar MP4</a>
+          <a class="dl-link" href="${data.urls.track}" target="_blank">Descargar WAV</a>
+          <a class="dl-link" href="${data.urls.cover}" target="_blank">Descargar Portada PNG</a>
+        </div>
+      `;
+      setStatus("mus-status", `Video musical listo (${data.duration_sec}s).`, "ok");
+    } catch (e) { setStatus("mus-status", e.message, "err"); }
+  }
+  async function loadEbookPresets() {
+    const res = await fetch("/api/ebook/presets");
+    const data = await res.json();
+    const grid = document.getElementById("eb-presets-grid");
+    if (!grid) return;
+    grid.innerHTML = (data.presets || []).map(p => `
+      <button class="eb-niche-tile" type="button" onclick="buildEbook('${esc(p.id)}')">
+        <img src="${esc(p.cover_url)}" alt="${esc(p.title)}" />
+        <div class="eb-tag">${esc(p.niche_tag)}</div>
+        <div class="eb-title">${esc(p.title)}</div>
+      </button>
+    `).join("");
+  }
+  function setEbookTab(tab) {
+    document.getElementById("eb-tab-creator").classList.toggle("active", tab === "creator");
+    document.getElementById("eb-tab-mine").classList.toggle("active", tab === "mine");
+    document.getElementById("eb-view-creator").style.display = tab === "creator" ? "" : "none";
+    document.getElementById("eb-view-mine").style.display = tab === "mine" ? "" : "none";
+    if (tab === "mine") loadMyEbooks();
+  }
+  async function loadMyEbooks() {
+    const res = await fetch("/api/ebook/list");
+    const data = await res.json();
+    document.getElementById("eb-mine-list").innerHTML = (data.ebooks || []).length
+      ? data.ebooks.map(eb => `
+        <div class="item-card" style="display:flex;gap:14px;align-items:center;">
+          <img src="${esc(eb.cover_url)}" style="width:64px;border-radius:6px;" />
+          <div style="flex:1;">
+            <strong>${esc(eb.title)}</strong>
+            <small>${esc(eb.niche_tag)} &bull; $${eb.price_usd} USD</small>
+            <div class="dl-bar">
+              <a class="dl-link" href="${eb.urls.ebook}" target="_blank">Abrir Ebook (PDF)</a>
+              <a class="dl-link" href="${eb.urls.sales_page}" target="_blank">Abrir Página de Ventas</a>
+            </div>
+          </div>
+        </div>
+      `).join("")
+      : `<div style="color:var(--muted);font-size:0.84rem;">Aún no has generado ebooks. Elige un nicho para crear el primero.</div>`;
+  }
+  async function buildEbook(presetId) {
+    setStatus("eb-status", "Creando idea, portada, capítulos ilustrados, PDF y página de ventas...", "busy");
+    try {
+      const data = await postJson("/api/ebook/build", {
+        preset_id: presetId || null,
+        title: presetId ? null : document.getElementById("eb-topic").value,
+        audience: presetId ? null : document.getElementById("eb-aud").value,
+        price_usd: presetId ? null : Number(document.getElementById("eb-price").value)
+      });
+      const panel = document.getElementById("eb-result-panel");
+      panel.style.display = "";
+      panel.innerHTML = `
+        <div class="stage-pills" style="margin-bottom:14px;">
+          <span class="st-pill done">✓ 1 Idea</span>
+          <span class="st-pill done">✓ 2 Portada</span>
+          <span class="st-pill done">✓ 3 Capítulos ilustrados</span>
+          <span class="st-pill done">✓ 4 Ebook PDF</span>
+          <span class="st-pill done">✓ 5 Página de ventas</span>
+        </div>
+        <div style="display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:start;">
+          <img src="${esc(data.cover_url)}" style="width:100%;border-radius:10px;" />
+          <div>
+            <div class="eb-tag">${esc(data.niche_tag)}</div>
+            <h3 style="margin:4px 0 8px;">${esc(data.title)}</h3>
+            <p style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;">${esc(data.motif)}</p>
+            <div class="dl-bar">
+              <a class="dl-link" href="${data.urls.ebook}" target="_blank">Abrir Ebook (Imprimir / Guardar PDF)</a>
+              <a class="dl-link" href="${data.urls.sales_page}" target="_blank">Abrir Página de Ventas</a>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          ${(data.chapters || []).map(c => `<div class="item-card"><strong>Capítulo ${c.num}: ${esc(c.title)}</strong><small>${esc(c.body)}</small></div>`).join("")}
+        </div>
+      `;
+      setStatus("eb-status", `Ebook "${data.title}" listo.`, "ok");
+    } catch (e) { setStatus("eb-status", e.message, "err"); }
+  }
+  let miniaturaState = { sample_channels: [], formats: [], gallery: [] };
+  let activeMiniaturaChannel = null;
+  let currentCharMode = "adaptable";
+
+  async function loadMiniaturaState() {
+    const res = await fetch("/api/miniatura/state");
+    miniaturaState = await res.json();
+    renderMiniaturaSamples();
+    renderMiniaturaFormatsAndGallery();
+  }
+  function setMiniaturaTab(tab) {
+    ["batch", "single", "formats", "gallery"].forEach(t => {
+      document.getElementById(`min-tab-${t}`).classList.toggle("active", t === tab);
+      document.getElementById(`min-view-${t}`).style.display = t === tab ? "" : "none";
+    });
+  }
+  function renderMiniaturaSamples() {
+    const grid = document.getElementById("min-samples-grid");
+    if (!grid) return;
+    grid.innerHTML = (miniaturaState.sample_channels || []).map(ch => `
+      <button class="min-ch-card" type="button" onclick="loadMiniaturaChannel(${JSON.stringify(ch.id)})">
+        <div class="min-ch-thumbs3">
+          ${(ch.thumbs || []).slice(0, 3).map(t => `<img src="${esc(t.thumb_url)}" alt="${esc(t.tag)}" />`).join("")}
+        </div>
+        <strong style="display:block;font-size:0.84rem;">${esc(ch.name)}</strong>
+        <small style="color:var(--muted);font-size:0.7rem;display:block;margin:2px 0 6px;">${esc(ch.handle)} &bull; ${esc(ch.lang)}</small>
+        <span class="r-badge">${esc(ch.category)}</span>
+      </button>
+    `).join("");
+  }
+  async function loadMiniaturaChannel(ref) {
+    const data = await postJson("/api/miniatura/load-channel", { channel_ref: ref || "wealthverse" });
+    activeMiniaturaChannel = data;
+    document.getElementById("min-ch-input").value = data.url || ref;
+    document.getElementById("min-active-ch-lbl").textContent = `${data.name} · ${data.handle}`;
+    document.getElementById("min-btn-reset").style.display = "";
+    document.getElementById("min-banner-txt").innerHTML =
+      `<b>Paso 1 de 3</b> Estas son 6 miniaturas del canal. Crea el formato: la herramienta saca lo que se repite en todas y escribe la receta.`;
+    document.getElementById("min-stage-pick").style.display = "none";
+    document.getElementById("min-stage-thumbs6").style.display = "";
+    document.getElementById("min-stage-recipe").style.display = "none";
+    document.getElementById("min-thumbs6-grid").innerHTML = (data.thumbs || []).map(t =>
+      `<img src="${esc(t.thumb_url)}" title="${esc(t.title)}" />`
+    ).join("");
+    document.getElementById("min-thumbs6-meta").textContent =
+      `6 miniaturas de ${data.name} (${data.handle}): ` + (data.thumbs || []).map(t => `«${t.title}» (${t.views})`).join(" · ");
+  }
+  function resetMiniaturaChannel() {
+    activeMiniaturaChannel = null;
+    document.getElementById("min-active-ch-lbl").textContent = "";
+    document.getElementById("min-btn-reset").style.display = "none";
+    document.getElementById("min-banner-txt").innerHTML =
+      `<b>Paso 1 de 3</b> Elige un canal de ejemplo o pega su link: la herramienta saca el formato de sus miniaturas y hace las de tus guiones con ese mismo estilo.`;
+    document.getElementById("min-stage-pick").style.display = "";
+    document.getElementById("min-stage-thumbs6").style.display = "none";
+    document.getElementById("min-stage-recipe").style.display = "none";
+  }
+  function setCharMode(mode) {
+    currentCharMode = mode;
+    document.getElementById("mc-none").classList.toggle("active", mode === "ninguno");
+    document.getElementById("mc-adapt").classList.toggle("active", mode === "adaptable");
+    document.getElementById("mc-fixed").classList.toggle("active", mode === "fijo");
+    document.getElementById("min-badge-char").textContent = `Personaje ${mode}`;
+  }
+  function openExtractedRecipe() {
+    if (!activeMiniaturaChannel) return;
+    const f = activeMiniaturaChannel.format;
+    document.getElementById("min-banner-txt").innerHTML =
+      `<b>Paso 2 de 3</b> Ya tienes la receta revisada o cambiada a mano. Luego genera una prueba para ver cómo queda.`;
+    document.getElementById("min-stage-thumbs6").style.display = "none";
+    document.getElementById("min-stage-recipe").style.display = "";
+    document.getElementById("min-ref3").innerHTML = (activeMiniaturaChannel.thumbs || []).slice(0, 3).map(t => `<img src="${esc(t.thumb_url)}" />`).join("");
+    document.getElementById("min-rec-heading").textContent = f.name;
+    document.getElementById("min-rec-desc").textContent = f.what_makes_it;
+    document.getElementById("min-badge-words").textContent = `Frase de ${f.word_range} palabras`;
+    document.getElementById("mf-name").value = f.name;
+    document.getElementById("mf-fixed").value = f.fixed_text || "";
+    document.getElementById("mf-what").value = f.what_makes_it;
+    document.getElementById("mf-text-style").value = f.text_style;
+    document.getElementById("mf-words").value = f.word_range;
+    document.getElementById("mf-char-en").value = f.character_en;
+    document.getElementById("mf-ai-recipe").value = f.ai_recipe_en;
+    document.getElementById("mf-test-phrase").value = f.sample_phrase;
+    document.getElementById("mf-test-scene").value = f.sample_scene;
+    setCharMode(f.character_mode || "adaptable");
+  }
+  function collectRecipeObj() {
+    return {
+      name: document.getElementById("mf-name").value,
+      fixed_text: document.getElementById("mf-fixed").value,
+      what_makes_it: document.getElementById("mf-what").value,
+      text_style: document.getElementById("mf-text-style").value,
+      word_range: document.getElementById("mf-words").value,
+      character_mode: currentCharMode,
+      character_en: document.getElementById("mf-char-en").value,
+      ai_recipe_en: document.getElementById("mf-ai-recipe").value
+    };
+  }
+  async function generateMiniaturaFromRecipe() {
+    setStatus("min-rec-status", "Generando miniatura de prueba 1280x720...", "busy");
+    try {
+      const rec = collectRecipeObj();
+      const data = await postJson("/api/miniatura/generate", {
+        phrase: document.getElementById("mf-test-phrase").value,
+        scene_desc: `${rec.character_en} — ${document.getElementById("mf-test-scene").value}`,
+        style_recipe: rec.ai_recipe_en,
+        visuals: document.getElementById("min-single-vis").value,
+        format_name: rec.name
+      });
+      miniaturaState.gallery = data.gallery;
+      renderMiniaturaFormatsAndGallery();
+      document.getElementById("min-rec-preview").innerHTML = `
+        <img class="preview" src="${data.thumbnail.urls.thumbnail}?t=${Date.now()}" />
+        <div class="dl-bar"><a class="dl-link" href="${data.thumbnail.urls.thumbnail}" target="_blank">Descargar PNG (1280x720)</a></div>
+      `;
+      document.getElementById("min-banner-txt").innerHTML = `<b>Paso 3 de 3</b> Prueba generada. Si te gusta, pulsa GUARDAR FORMATO.`;
+      setStatus("min-rec-status", "Prueba generada.", "ok");
+    } catch (e) { setStatus("min-rec-status", e.message, "err"); }
+  }
+  async function saveCurrentMiniaturaFormat() {
+    const rec = collectRecipeObj();
+    const data = await postJson("/api/miniatura/save-format", { format: rec });
+    miniaturaState.formats = data.formats;
+    renderMiniaturaFormatsAndGallery();
+    setStatus("min-rec-status", `Formato "${rec.name}" guardado en Mis formatos.`, "ok");
+  }
+  function renderMiniaturaFormatsAndGallery() {
+    const fmts = miniaturaState.formats || [];
+    const cnt = document.getElementById("min-fmt-cnt");
+    if (cnt) cnt.textContent = fmts.length ? `· ${fmts.length}` : "";
+    const opts = fmts.length
+      ? fmts.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join("")
+      : `<option value="-1">Formato base (Negocios / Alto Contraste)</option>`;
+    const sSel = document.getElementById("min-single-fmt");
+    const bSel = document.getElementById("min-batch-fmt");
+    if (sSel) sSel.innerHTML = opts;
+    if (bSel) bSel.innerHTML = opts;
+
+    const savedEl = document.getElementById("min-saved-formats-list");
+    if (savedEl) {
+      savedEl.innerHTML = fmts.length
+        ? fmts.map(f => `<div class="item-card"><strong>${esc(f.name)}</strong><small>${esc(f.what_makes_it)}</small></div>`).join("")
+        : `<div style="font-size:0.78rem;color:var(--muted);">Todavía no tienes formatos guardados. Elige un canal arriba para crear el primero.</div>`;
+    }
+
+    const galEl = document.getElementById("min-gallery-grid");
+    if (galEl) {
+      galEl.innerHTML = (miniaturaState.gallery || []).length
+        ? miniaturaState.gallery.map(g => `
+          <div class="item-card" style="margin:0;">
+            <img class="preview" src="${esc(g.urls.thumbnail)}" style="margin-bottom:8px;" />
+            <strong>${esc(g.phrase)}</strong>
+            <small>${esc(g.format_name)}</small>
+            <div class="dl-bar"><a class="dl-link" href="${g.urls.thumbnail}" target="_blank">PNG</a></div>
+          </div>
+        `).join("")
+        : `<div style="color:var(--muted);font-size:0.82rem;">Aún no hay miniaturas generadas.</div>`;
+    }
+  }
+  async function generateSingleMiniatura() {
+    setStatus("min-single-status", "Generando miniatura...", "busy");
+    try {
+      const idx = Number(document.getElementById("min-single-fmt").value);
+      const fmt = idx >= 0 ? miniaturaState.formats[idx] : null;
+      const data = await postJson("/api/miniatura/generate", {
+        phrase: document.getElementById("min-single-phrase").value,
+        scene_desc: document.getElementById("min-single-scene").value,
+        style_recipe: fmt ? fmt.ai_recipe_en : "",
+        visuals: document.getElementById("min-single-vis").value,
+        format_name: fmt ? fmt.name : "Base"
+      });
+      miniaturaState.gallery = data.gallery;
+      renderMiniaturaFormatsAndGallery();
+      document.getElementById("min-single-out").innerHTML = `
+        <img class="preview" src="${data.thumbnail.urls.thumbnail}?t=${Date.now()}" />
+        <div class="dl-bar"><a class="dl-link" href="${data.thumbnail.urls.thumbnail}" target="_blank">Descargar PNG (1280x720)</a></div>
+      `;
+      setStatus("min-single-status", "Miniatura generada.", "ok");
+    } catch (e) { setStatus("min-single-status", e.message, "err"); }
+  }
+  async function generateBatchMiniaturas() {
+    const lines = document.getElementById("min-batch-lines").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return;
+    setStatus("min-batch-status", `Generando ${lines.length} miniaturas...`, "busy");
+    const idx = Number(document.getElementById("min-batch-fmt").value);
+    const fmt = idx >= 0 ? miniaturaState.formats[idx] : null;
+    const out = document.getElementById("min-batch-out");
+    out.innerHTML = "";
+    try {
+      for (const line of lines) {
+        const [phrase, scene] = line.split("|").map(s => s.trim());
+        const data = await postJson("/api/miniatura/generate", {
+          phrase: phrase || "IMPERIO",
+          scene_desc: scene || phrase,
+          style_recipe: fmt ? fmt.ai_recipe_en : "",
+          format_name: fmt ? fmt.name : "Lote"
+        });
+        miniaturaState.gallery = data.gallery;
+        out.innerHTML += `<div class="item-card" style="margin:0;"><img class="preview" src="${data.thumbnail.urls.thumbnail}" /><strong>${esc(data.thumbnail.phrase)}</strong></div>`;
+      }
+      renderMiniaturaFormatsAndGallery();
+      setStatus("min-batch-status", `${lines.length} miniaturas generadas.`, "ok");
+    } catch (e) { setStatus("min-batch-status", e.message, "err"); }
+  }
+
+  async function runBranding(asyncQueue) {
+    setStatus("br-status", asyncQueue ? "Encolando en worker asíncrono..." : "Generando 3 logos, 3 banners, bio SEO y tags...", "busy");
+    try {
+      const body = {
+        channel_name: document.getElementById("br-name").value,
+        topic: document.getElementById("br-topic").value,
+        show_safe_guides: document.getElementById("br-guides").checked
+      };
+      let res;
+      if (asyncQueue) {
+        const job = await postJson("/api/jobs/enqueue", { module: "branding", payload: body });
+        for (let i = 0; i < 30; i++) {
+          const jRes = await fetch(`/api/jobs/${job.job_id}`);
+          const jData = await jRes.json();
+          if (jData.status === "completed") { res = jData.result; break; }
+          if (jData.status === "failed") throw new Error(jData.error || "Falló el worker.");
+          await new Promise(r => setTimeout(r, 200));
+        }
+      } else {
+        res = await postJson("/api/branding/generate", body);
+      }
+      if (!res) throw new Error("Tiempo de espera agotado.");
+      document.getElementById("br-out").innerHTML = `
+        <div class="rep-sec-hdr">3 OPCIONES DE LOGO</div>
+        <div class="min-gal-grid" style="margin-bottom:16px;">
+          ${(res.logos || []).map(l => `<div class="item-card" style="margin:0;text-align:center;"><img src="${esc(l.url)}" style="width:120px;border-radius:14px;display:block;margin:0 auto 8px;" /><strong>${esc(l.label)}</strong><div class="dl-bar" style="justify-content:center;"><a class="dl-link" href="${l.url}" target="_blank">SVG</a></div></div>`).join("")}
+        </div>
+        <div class="rep-sec-hdr">3 OPCIONES DE BANNER (2560×1440 · TV / PC / MÓVIL)</div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+          ${(res.banners || []).map(b => `<div class="item-card" style="margin:0;"><img class="preview" src="${esc(b.url)}" style="margin-bottom:6px;" /><strong>${esc(b.label)}</strong> <a class="dl-link" href="${b.url}" target="_blank">Descargar Banner SVG</a></div>`).join("")}
+        </div>
+        <div class="item-card">
+          <strong>Descripción SEO del Canal</strong>
+          <textarea class="script-body-in" style="min-height:80px;margin-top:6px;">${esc(res.seo_description)}</textarea>
+          <strong style="margin-top:10px;">Etiquetas (Tags)</strong>
+          <small>${(res.tags || []).map(t => `<span class="r-badge" style="margin:2px;">${esc(t)}</span>`).join("")}</small>
+        </div>
+      `;
+      setStatus("br-status", "Identidad generada y guardada en Biblioteca (7 días).", "ok");
+      loadBilling();
+    } catch (e) { setStatus("br-status", e.message, "err"); }
+  }
+
+  async function loadLibrary() {
+    const res = await fetch("/api/library");
+    const data = await res.json();
+    const assets = data.assets || [];
+    document.getElementById("lib-list").innerHTML = assets.length
+      ? assets.map(a => {
+          const fname = `${a.module}_${a.asset_type}_${a.job_id}.${(a.public_url || "").split(".").pop() || "bin"}`;
+          const dlUrl = `${a.public_url}?download=1&name=${encodeURIComponent(fname)}`;
+          return `<div class="item-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><strong>${esc(a.module.toUpperCase())} &bull; ${esc(a.asset_type)}</strong><small>Expira: ${new Date(a.expires_at * 1000).toLocaleDateString()} &bull; ${Math.round((a.size_bytes || 0)/1024)} KB</small></div><div style="display:flex;gap:6px;"><a class="dl-link" href="${esc(dlUrl)}" download="${esc(fname)}">⬇ Descargar</a><a class="dl-link" href="${esc(a.public_url)}" target="_blank">Abrir</a></div></div>`;
+        }).join("")
+      : `<div style="color:var(--muted);font-size:0.84rem;">No hay activos registrados todavía en la Biblioteca de 7 días.</div>`;
+  }
+
+  async function cleanupExpiredLibrary() {
+    const data = await postJson("/api/jobs/cleanup", {});
+    alert(`Limpieza ejecutada: ${data.removed_files} archivos y ${data.removed_jobs} jobs expirados eliminados.`);
+    loadLibrary();
+  }
+
+  async function loadBilling() {
+    try {
+      const res = await fetch("/api/billing/summary");
+      const data = await res.json();
+      const bal = Number(data.wallet?.balance_usd || 0).toFixed(2);
+      const pill = document.getElementById("wallet-pill");
+      if (pill) pill.textContent = `💳 $${bal}`;
+      const el = document.getElementById("bill-summary");
+      if (!el) return;
+      el.innerHTML = `
+        <div class="ag-kpis" style="grid-template-columns:repeat(3,1fr);">
+          <div class="ag-kpi warm"><b>$${bal}</b><small>Saldo disponible (USD)</small></div>
+          <div class="ag-kpi"><b>$${Number(data.total_spent_usd || 0).toFixed(4)}</b><small>Consumo histórico Pass-Through</small></div>
+          <div class="ag-kpi"><b>0%</b><small>Margen extra sobre API</small></div>
+        </div>
+        <div class="rep-sec-hdr">REGISTRO DE MOVIMIENTOS (LEDGER SQLITE)</div>
+        ${(data.entries || []).length ? data.entries.map(e => `<div class="item-card"><strong>${esc(e.module)} &bull; ${esc(e.operation)} (${esc(e.provider)})</strong><small>${e.units} u. × $${e.unit_cost_usd} = $${e.total_cost_usd} USD &bull; ${esc(e.status)}</small></div>`).join("") : '<div style="color:var(--muted);font-size:0.82rem;">Sin cargos aún (los proveedores locales/gratuitos cuestan $0.00).</div>'}
+      `;
+    } catch (_) {}
+  }
+
+  async function topUpWallet(amt) {
+    await postJson("/api/billing/topup", { amount_usd: amt });
+    loadBilling();
+  }
+
+  const PROVIDER_SECRET_KEYS = [
+    "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY",
+    "TOGETHER_API_KEY", "FAL_KEY", "ELEVENLABS_API_KEY", "YOUTUBE_API_KEY"
+  ];
+  const PROVIDER_PREF_KEYS = ["IMPERIO_LLM_BASE_URL", "IMPERIO_LLM_MODEL", "ELEVENLABS_VOICE_ID"];
+
+  async function loadProvidersConfig() {
+    try {
+      const res = await fetch("/api/config/providers");
+      const data = await res.json();
+      const envEl = document.getElementById("prov-env-path");
+      if (envEl && data.env_file) envEl.textContent = data.env_file;
+      const llmEl = document.getElementById("prov-active-llm");
+      if (llmEl) llmEl.textContent = `LLM activo: ${data.active_llm || "local"}`;
+      let configuredCount = 0;
+      for (const k of PROVIDER_SECRET_KEYS) {
+        const info = (data.secrets || {})[k] || {};
+        if (info.configured) configuredCount++;
+        const st = document.getElementById(`st-${k}`);
+        if (st) st.innerHTML = info.configured
+          ? `<span style="color:#34d399;">✅ Activa (${esc(info.masked)})</span>`
+          : `<span style="color:var(--muted);">Sin clave</span>`;
+        const inp = document.getElementById(`cfg-${k}`);
+        if (inp) {
+          inp.value = "";
+          if (info.configured) inp.placeholder = `Actual: ${info.masked} (deja vacío para conservar)`;
+        }
+      }
+      for (const k of PROVIDER_PREF_KEYS) {
+        const inp = document.getElementById(`cfg-${k}`);
+        if (inp) inp.value = (data.preferences || {})[k] || "";
+      }
+      const pill = document.getElementById("api-pill");
+      if (pill) pill.textContent = configuredCount ? `⚙️ APIs (${configuredCount})` : "⚙️ APIs";
+    } catch (_) {}
+  }
+
+  async function saveProvidersConfig() {
+    setStatus("prov-status", "Guardando llaves en .env y activando...", "busy");
+    try {
+      const payload = {};
+      for (const k of [...PROVIDER_SECRET_KEYS, ...PROVIDER_PREF_KEYS]) {
+        const inp = document.getElementById(`cfg-${k}`);
+        if (!inp) continue;
+        const val = inp.value.trim();
+        if (PROVIDER_SECRET_KEYS.includes(k) && !val) continue;
+        payload[k] = val;
+      }
+      await postJson("/api/config/providers", { providers: payload });
+      await loadProvidersConfig();
+      setStatus("prov-status", "API Keys guardadas y activadas en caliente.", "ok");
+    } catch (e) {
+      setStatus("prov-status", e.message, "err");
+    }
+  }
+
+  async function loadRecentBatches() {
+    try {
+      const res = await fetch("/api/imperio/batches");
+      const data = await res.json();
+      const batches = data.batches || [];
+      if (!batches.length) return;
+      const picked = batches.find(b => b.status === "running") || batches.find(b => (b.done_count || 0) > 0) || batches[0];
+      if (!picked || !(picked.videos || []).length) return;
+      document.getElementById("queue-wrap").classList.add("active");
+      renderBatchQueue(picked);
+      if (picked.status === "running") {
+        activeBatchId = picked.batch_id;
+        if (batchPollTimer) clearInterval(batchPollTimer);
+        batchPollTimer = setInterval(pollBatch, 1000);
+      }
+    } catch (_) {}
+  }
+
+  loadChannels().then(() => { populateReplicaStyles(); loadMusicCatalog(); });
+  loadEbookPresets();
+  loadMiniaturaState();
+  loadBilling();
+  loadProvidersConfig();
+  loadRecentBatches();
+  updateSingleCounter();
+  renderScriptCards();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  if (location.pathname === "/ImperioProPreview") openTool("imperio");
+  else if (location.pathname === "/RodriProPreview") openTool("rodri");
+  else if (location.pathname === "/ReplicaProPreview") { openTool("replica"); analyzeReplicaChannel(); }
+  else if (location.pathname === "/AgenteProPreview") openTool("agente");
+  else if (location.pathname === "/MusicProPreview") openTool("music");
+  else if (location.pathname === "/EbookProPreview") openTool("ebook");
+  else if (location.pathname === "/MiniaturaProPreview") openTool("miniatura");
+  else if (location.pathname === "/BrandingPreview") openTool("branding");
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "name": "ImperioYouTube — Script to Rendered Video Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "imperio/produce",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook: Receive Script",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [140, 300],
+      "webhookId": "imperio-produce-hook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-project",
+              "name": "projectDir",
+              "value": "d:\\Desktop\\antigravity\\imperioyoutube",
+              "type": "string"
+            },
+            {
+              "id": "cfg-format",
+              "name": "format",
+              "value": "={{ $json.body.format || '16:9' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-tts",
+              "name": "ttsProvider",
+              "value": "={{ $json.body.tts || 'edge' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-visuals",
+              "name": "visualProvider",
+              "value": "={{ $json.body.visuals || 'procedural' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-burn-subs",
+              "name": "burnSubsFlag",
+              "value": "={{ $json.body.burnSubs === false ? '' : '--burn-subs' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-thumb",
+              "name": "thumbnailFlag",
+              "value": "={{ $json.body.thumbnail === false ? '' : '--thumbnail' }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-job-id",
+              "name": "jobId",
+              "value": "={{ 'job_' + Date.now() }}",
+              "type": "string"
+            },
+            {
+              "id": "cfg-script",
+              "name": "scriptText",
+              "value": "={{ $json.body.script }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "node-config",
+      "name": "Prepare Job Parameters",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [360, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = require('path');\nconst item = $input.first().json;\nconst jobDir = path.join(item.projectDir, 'output', item.jobId);\nfs.mkdirSync(jobDir, { recursive: true });\nconst scriptPath = path.join(jobDir, 'script.txt');\nfs.writeFileSync(scriptPath, item.scriptText || '', 'utf8');\nreturn [{ json: { ...item, jobDir, scriptPath } }];"
+      },
+      "id": "node-write-script",
+      "name": "Write Script File",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [580, 300]
+    },
+    {
+      "parameters": {
+        "command": "={{ `PYTHONPATH=\"${$json.projectDir}\\\\src\" python -m imperio plan --script \"${$json.scriptPath}\" --format ${$json.format} --out \"${$json.jobDir}\"` }}"
+      },
+      "id": "node-plan",
+      "name": "Imperio Plan (Style Lock + Scenes JSON)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [800, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const fs = require('fs');\nconst path = require('path');\nconst prev = $('Write Script File').first().json;\nconst payloadPath = path.join(prev.jobDir, 'automation_payload.json');\nconst pkgPath = path.join(prev.jobDir, 'package.json');\nconst payload = JSON.parse(fs.readFileSync(payloadPath, 'utf8'));\nreturn [{ json: { ...prev, pkgPath, scenesCount: payload.scenes.length, scenes: payload.scenes } }];"
+      },
+      "id": "node-read-payload",
+      "name": "Load Automation Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1020, 300]
+    },
+    {
+      "parameters": {
+        "command": "={{ `PYTHONPATH=\"${$json.projectDir}\\\\src\" python -m imperio render --package \"${$json.pkgPath}\" --tts ${$json.ttsProvider} --visuals ${$json.visualProvider} ${$json.burnSubsFlag} ${$json.thumbnailFlag} --out \"${$json.jobDir}\"` }}"
+      },
+      "id": "node-render",
+      "name": "Imperio Render (TTS + Visuals + Subs + Thumbnail)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1240, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\n  ok: true,\n  jobId: $('Load Automation Payload').first().json.jobId,\n  scenesCount: $('Load Automation Payload').first().json.scenesCount,\n  outputDir: $('Load Automation Payload').first().json.jobDir,\n  videoPath: $('Load Automation Payload').first().json.jobDir + '\\\\final.mp4',\n  thumbnailPath: $('Load Automation Payload').first().json.jobDir + '\\\\thumbnail.png',\n  reportPath: $('Load Automation Payload').first().json.jobDir + '\\\\report.md',\n  payloadPath: $('Load Automation Payload').first().json.jobDir + '\\\\automation_payload.json'\n} }}"
+      },
+      "id": "node-respond",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1460, 300]
+    }
+  ],
+  "connections": {
+    "Webhook: Receive Script": {
+      "main": [[{ "node": "Prepare Job Parameters", "type": "main", "index": 0 }]]
+    },
+    "Prepare Job Parameters": {
+      "main": [[{ "node": "Write Script File", "type": "main", "index": 0 }]]
+    },
+    "Write Script File": {
+      "main": [[{ "node": "Imperio Plan (Style Lock + Scenes JSON)", "type": "main", "index": 0 }]]
+    },
+    "Imperio Plan (Style Lock + Scenes JSON)": {
+      "main": [[{ "node": "Load Automation Payload", "type": "main", "index": 0 }]]
+    },
+    "Load Automation Payload": {
+      "main": [[{ "node": "Imperio Render (TTS + Visuals + Subs + Thumbnail)", "type": "main", "index": 0 }]]
+    },
+    "Imperio Render (TTS + Visuals + Subs + Thumbnail)": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
