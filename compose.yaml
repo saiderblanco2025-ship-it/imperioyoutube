@@ -1,0 +1,49 @@
+services:
+  imperio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${IMPERIO_PORT:-8765}:8765"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      IMPERIO_ENV_FILE: /app/output/.env
+    volumes:
+      - imperio_output:/app/output
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+
+  caddy:
+    image: caddy:2.10.0-alpine
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      imperio:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      IMPERIO_DOMAIN: ${IMPERIO_DOMAIN:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  imperio_output:
+  caddy_data:
+  caddy_config:

@@ -69,7 +69,12 @@ def _job_urls(job_id: str, has_video: bool, has_thumb: bool) -> dict[str, str]:
 
 def create_handler(output_root: Path, env_path: Path | None = None):
     output_root = output_root.resolve()
-    resolved_env_path = (env_path if env_path is not None else output_root.parent / ".env").resolve()
+    env_override = os.getenv("IMPERIO_ENV_FILE", "").strip()
+    resolved_env_path = (
+        env_path
+        if env_path is not None
+        else (Path(env_override) if env_override else (output_root.parent / ".env"))
+    ).resolve()
     load_dotenv(resolved_env_path)
     output_root.mkdir(parents=True, exist_ok=True)
 

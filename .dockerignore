@@ -1,0 +1,23 @@
+# Build context exclusions
+.git/
+.github/
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.md
+output/
+models/
+tests/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+dist/
+build/

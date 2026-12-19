@@ -9,7 +9,8 @@ from pathlib import Path
 def load_dotenv(env_path: str | Path | None = None) -> Path | None:
     """Carga pares KEY=VALUE de .env hacia os.environ si no están ya definidos."""
     if env_path is None:
-        candidate = Path(__file__).resolve().parents[2] / ".env"
+        env_override = os.getenv("IMPERIO_ENV_FILE", "").strip()
+        candidate = Path(env_override) if env_override else (Path(__file__).resolve().parents[2] / ".env")
     else:
         candidate = Path(env_path)
     if not candidate.exists() or not candidate.is_file():

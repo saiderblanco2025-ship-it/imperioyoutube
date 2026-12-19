@@ -1,0 +1,6 @@
+{$IMPERIO_DOMAIN} {
+	encode gzip
+	reverse_proxy imperio:8765 {
+		flush_interval -1
+	}
+}
