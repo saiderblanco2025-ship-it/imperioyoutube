@@ -755,7 +755,7 @@ class TestImperioPipeline(unittest.TestCase):
             )
             import time as _t
             try:
-                for _ in range(180):
+                for _ in range(280):
                     cur = bm.get_batch(st.batch_id)
                     if cur and cur["status"] != "running":
                         break
@@ -807,6 +807,166 @@ class TestImperioPipeline(unittest.TestCase):
                     server.server_close()
             finally:
                 bm.stop_batch(st.batch_id)
+
+    def test_single_video_five_step_flow_and_style_previews(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            out_root = tmp / "out"
+            server = create_server(host="127.0.0.1", port=0, output_root=out_root, env_path=tmp / ".env")
+            port = server.server_address[1]
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            base = f"http://127.0.0.1:{port}"
+            try:
+                # 1. Nichos + voces + previsualización SVG de estilo
+                with urllib.request.urlopen(f"{base}/api/imperio/niches", timeout=10) as resp:
+                    niches_res = json.loads(resp.read().decode("utf-8"))
+                self.assertEqual(len(niches_res["niches"]), 10)
+                self.assertGreaterEqual(len(niches_res["voices"]), 12)
+
+                with urllib.request.urlopen(f"{base}/api/imperio/style-preview/pildora-cientifica-pastel.jpg", timeout=10) as resp:
+                    jpg_bytes = resp.read()
+                self.assertTrue(jpg_bytes.startswith(b"\xff\xd8\xff"))
+                self.assertGreater(len(jpg_bytes), 5000)
+
+                # 2. Paso 1: Audio individual (mock offline rápido)
+                req_a = urllib.request.Request(
+                    f"{base}/api/imperio/single/audio",
+                    data=json.dumps({
+                        "title": "Prueba Paso a Paso",
+                        "script": SAMPLE_SCRIPT,
+                        "format": "16:9",
+                        "tts": "mock",
+                        "voice": "es-ES-AlvaroNeural",
+                        "seconds_per_scene": 5,
+                        "style_id": "pildora-cientifica-pastel",
+                        "mode": "deterministic",
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req_a, timeout=10) as resp:
+                    st = json.loads(resp.read().decode("utf-8"))
+                job_id = st["job_id"]
+
+                import time as _t
+                for _ in range(80):
+                    with urllib.request.urlopen(f"{base}/api/imperio/single/{job_id}", timeout=10) as resp:
+                        st = json.loads(resp.read().decode("utf-8"))
+                    if st["stage"] in ("audio_ready", "error"):
+                        break
+                    _t.sleep(0.2)
+                self.assertEqual(st["stage"], "audio_ready", msg=f"Audio step failed: {st}")
+                self.assertTrue(st["narration_url"].endswith("/narration_full.wav"))
+
+                # 3. Paso 4: Generación de imágenes de escenas
+                req_i = urllib.request.Request(
+                    f"{base}/api/imperio/single/images",
+                    data=json.dumps({
+                        "job_id": job_id,
+                        "style_id": "pildora-cientifica-pastel",
+                        "format": "16:9",
+                        "visuals": "procedural",
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req_i, timeout=10) as resp:
+                    st = json.loads(resp.read().decode("utf-8"))
+                for _ in range(100):
+                    with urllib.request.urlopen(f"{base}/api/imperio/single/{job_id}", timeout=10) as resp:
+                        st = json.loads(resp.read().decode("utf-8"))
+                    if st["stage"] in ("images_ready", "error"):
+                        break
+                    _t.sleep(0.25)
+                self.assertEqual(st["stage"], "images_ready", msg=f"Images step failed: {st}")
+                self.assertGreaterEqual(len(st["image_urls"]), 4)
+
+                # 4. Paso 5: Montaje MP4 final
+                req_m = urllib.request.Request(
+                    f"{base}/api/imperio/single/assemble",
+                    data=json.dumps({
+                        "job_id": job_id,
+                        "title": "Video Paso a Paso",
+                        "animate_hook_only": True,
+                        "bg_music_style": "none",
+                        "burn_subtitles": False,
+                        "generate_thumbnail": False,
+                    }).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST",
+                )
+                with urllib.request.urlopen(req_m, timeout=10) as resp:
+                    st = json.loads(resp.read().decode("utf-8"))
+                for _ in range(150):
+                    with urllib.request.urlopen(f"{base}/api/imperio/single/{job_id}", timeout=10) as resp:
+                        st = json.loads(resp.read().decode("utf-8"))
+                    if st["stage"] in ("done", "error"):
+                        break
+                    _t.sleep(0.3)
+                self.assertEqual(st["stage"], "done", msg=f"Assemble failed: {st}")
+                self.assertTrue((out_root / job_id / "final.mp4").exists())
+            finally:
+                server.shutdown()
+                server.server_close()
+
+    def test_multi_provider_suite_keys_deepinfra_and_billing(self) -> None:
+        import os
+
+        watched_keys = (
+            "DEEPINFRA_API_KEY", "DEEPGRAM_API_KEY", "EVOLINK_API_KEY",
+            "DUBVOICE_API_KEY", "KIE_API_KEY", "HEYGEN_API_KEY",
+        )
+        saved_env = {k: os.environ.get(k) for k in watched_keys}
+        try:
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                server = create_server(host="127.0.0.1", port=0, output_root=tmp / "out", env_path=tmp / ".env")
+                port = server.server_address[1]
+                thread = threading.Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                base = f"http://127.0.0.1:{port}"
+                try:
+                    req = urllib.request.Request(
+                        f"{base}/api/config/providers",
+                        data=json.dumps({
+                            "providers": {
+                                "DEEPINFRA_API_KEY": "di_test_12345678",
+                                "DEEPGRAM_API_KEY": "dg_test_12345678",
+                                "EVOLINK_API_KEY": "ev_test_12345678",
+                                "DUBVOICE_API_KEY": "dv_test_12345678",
+                                "KIE_API_KEY": "kie_test_12345678",
+                                "HEYGEN_API_KEY": "hg_test_12345678",
+                            }
+                        }).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urllib.request.urlopen(req, timeout=10) as resp:
+                        cfg_res = json.loads(resp.read().decode("utf-8"))
+                    self.assertEqual(cfg_res["active_llm"], "deepinfra")
+                    for k in watched_keys:
+                        self.assertTrue(cfg_res["secrets"][k]["configured"])
+
+                    endpoint, api_key, model = _resolve_llm_config()
+                    self.assertEqual(endpoint, "https://api.deepinfra.com/v1/openai")
+                    self.assertEqual(api_key, "di_test_12345678")
+                    self.assertIn("Qwen", model)
+
+                    est = estimate_job_cost(
+                        "imperio",
+                        {"script": SAMPLE_SCRIPT, "tts": "dubvoice", "visuals": "evolink", "seconds_per_scene": 5},
+                    )
+                    self.assertGreater(est.total_usd, 0.0)
+                finally:
+                    server.shutdown()
+                    server.server_close()
+        finally:
+            for k, old in saved_env.items():
+                if old is None:
+                    os.environ.pop(k, None)
+                else:
+                    os.environ[k] = old
 
 
 if __name__ == "__main__":

@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
+import time
+import urllib.error
+import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -143,6 +147,77 @@ def synthesize_music_wav(style: MusicStyle, duration_sec: int, out_wav: Path) ->
     return out_wav
 
 
+def synthesize_music_ai_or_local(
+    style: MusicStyle,
+    duration_sec: int,
+    out_wav: Path,
+    prefer_ai: bool = True,
+) -> tuple[Path, str]:
+    """Genera pista musical IA vía EvoLink (Suno V6) si hay clave, o cae a síntesis local WAV."""
+    evolink_key = os.getenv("EVOLINK_API_KEY", "").strip()
+    if prefer_ai and evolink_key:
+        base_url = os.getenv("IMPERIO_EVOLINK_URL", "https://api.evolink.ai/v1").rstrip("/")
+        model = os.getenv("IMPERIO_EVOLINK_MUSIC_MODEL", "evolink-ai-music-v6-beta").strip()
+        body = json.dumps(
+            {
+                "model": model,
+                "prompt": f"Instrumental {style.name}, category {style.category}, clean studio master, loop-friendly",
+                "custom_mode": False,
+                "instrumental": True,
+            }
+        ).encode("utf-8")
+        try:
+            req = urllib.request.Request(
+                f"{base_url}/audios/generations",
+                data=body,
+                headers={
+                    "Authorization": f"Bearer {evolink_key}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                created = json.loads(resp.read().decode("utf-8"))
+            task_id = created.get("id") or (created.get("data") or {}).get("id")
+            deadline = time.time() + 180
+            audio_url = ""
+            while task_id and time.time() < deadline:
+                treq = urllib.request.Request(
+                    f"{base_url}/tasks/{task_id}",
+                    headers={"Authorization": f"Bearer {evolink_key}"},
+                )
+                with urllib.request.urlopen(treq, timeout=30) as tresp:
+                    tstat = json.loads(tresp.read().decode("utf-8"))
+                status = str(tstat.get("status", "")).lower()
+                if status == "completed":
+                    res = tstat.get("results") or []
+                    first = res[0] if res else None
+                    audio_url = str(first.get("audio_url") or first.get("url") if isinstance(first, dict) else first or "")
+                    break
+                if status == "failed":
+                    break
+                time.sleep(3.5)
+            if audio_url:
+                tmp_dl = out_wav.with_suffix(".evolink.mp3")
+                dl_req = urllib.request.Request(audio_url, headers={"User-Agent": "ImperioStudio/2.0"})
+                with urllib.request.urlopen(dl_req, timeout=90) as dresp:
+                    tmp_dl.write_bytes(dresp.read())
+                dur = max(4, min(3600, int(duration_sec)))
+                out_wav.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(
+                    [
+                        "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(tmp_dl),
+                        "-t", str(dur), "-ac", "2", "-ar", "44100", "-c:a", "pcm_s16le", str(out_wav),
+                    ],
+                    capture_output=True, text=True, check=True,
+                )
+                tmp_dl.unlink(missing_ok=True)
+                return out_wav, "evolink_music"
+        except Exception:
+            pass
+    return synthesize_music_wav(style, duration_sec, out_wav), "local_synth"
+
+
 def produce_music_video(
     style: MusicStyle,
     visual_style_id: str,
@@ -156,7 +231,7 @@ def produce_music_video(
     dur = max(6, min(3600, int(duration_sec)))
     width, height = (1080, 1920) if video_format == "9:16" else (1920, 1080)
 
-    wav_path = synthesize_music_wav(style, dur, out_dir / "music_track.wav")
+    wav_path, music_provider = synthesize_music_ai_or_local(style, dur, out_dir / "music_track.wav")
     cover_path = out_dir / "music_cover.png"
     visual_preset = next((c for c in DEFAULT_CHANNELS if c.id == visual_style_id), DEFAULT_CHANNELS[0])
 
@@ -219,6 +294,7 @@ def produce_music_video(
     return {
         "style_id": style.id,
         "style_name": style.name,
+        "music_provider": music_provider,
         "visual_style": visual_preset.name,
         "duration_sec": dur,
         "format": video_format,

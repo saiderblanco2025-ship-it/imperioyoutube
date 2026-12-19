@@ -17,15 +17,19 @@ API_COST_TABLE: dict[str, dict[str, float]] = {
         "mock": 0.0,
         "openai": 0.015,       # por cada 1,000 caracteres
         "elevenlabs": 0.18,    # por cada 1,000 caracteres
+        "dubvoice": 0.04,      # por cada 1,000 caracteres
+        "ai33": 0.05,          # por cada 1,000 caracteres
     },
     "visuals": {
         "procedural": 0.0,
+        "stock": 0.0,
         "pollinations": 0.0,
         "comfyui": 0.0,
         "auto": 0.0,           # gratuito salvo que use API de pago
         "together": 0.035,     # Qwen-Image-2.0 serverless por imagen
         "fal": 0.005,          # fal.ai Flux por imagen
-        "gemini": 0.03,        # Imagen 3 por imagen
+        "evolink": 0.04,       # Evolink gpt-image-2 por imagen
+        "gemini": 0.03,        # Imagen 3 / Nano Banana por imagen
         "openai": 0.04,        # por imagen 1024/1792
         "flux_api": 0.025,     # por imagen
     },
@@ -33,6 +37,7 @@ API_COST_TABLE: dict[str, dict[str, float]] = {
         "deterministic": 0.0,
         "ollama": 0.0,
         "auto": 0.0,
+        "deepinfra": 0.0008,   # por guion / análisis
         "gemini": 0.001,       # por guion / análisis
         "openrouter": 0.002,   # por guion / análisis
         "llm": 0.003,          # por guion / análisis

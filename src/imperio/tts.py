@@ -200,6 +200,79 @@ def _generate_elevenlabs_tts(text: str, out_wav: Path, voice: str) -> Path:
     return out_wav
 
 
+def _generate_dubvoice_tts(text: str, out_wav: Path, voice: str) -> Path:
+    """Genera voz humana vía DubVoice / Dubverse REST API (POST https://audio.dubverse.ai/api/tts)."""
+    api_key = os.getenv("DUBVOICE_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("DUBVOICE_API_KEY no está configurada.")
+    endpoint = os.getenv("IMPERIO_DUBVOICE_URL", "https://audio.dubverse.ai/api/tts").strip()
+    speaker_no = int(voice) if str(voice).isdigit() else int(os.getenv("IMPERIO_DUBVOICE_SPEAKER", "1195"))
+    body = json.dumps(
+        {
+            "text": text,
+            "speaker_no": speaker_no,
+            "config": {"use_streaming_response": False},
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        endpoint,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "X-API-Key": api_key,
+            "Authorization": f"Bearer {api_key}",
+        },
+        method="POST",
+    )
+    tmp_audio = out_wav.with_suffix(".dub.bin")
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            raw = resp.read()
+            ctype = str(resp.headers.get("Content-Type", "")).lower()
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Error en DubVoice TTS: {exc}") from exc
+
+    if "application/json" in ctype or raw.lstrip().startswith(b"{"):
+        data = json.loads(raw.decode("utf-8"))
+        audio_url = data.get("audio_url") or data.get("url") or (data.get("data") or {}).get("url")
+        if not audio_url:
+            raise RuntimeError(f"DubVoice no devolvió URL de audio: {data}")
+        with urllib.request.urlopen(str(audio_url), timeout=60) as dl:
+            raw = dl.read()
+    tmp_audio.write_bytes(raw)
+    try:
+        _normalize_to_wav(tmp_audio, out_wav)
+    finally:
+        tmp_audio.unlink(missing_ok=True)
+    return out_wav
+
+
+def _generate_ai33_tts(text: str, out_wav: Path, voice: str) -> Path:
+    """Conector opcional para ai33.pro si se proporciona AI33_API_KEY + endpoint compatible ElevenLabs."""
+    api_key = os.getenv("AI33_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("AI33_API_KEY no está configurada.")
+    base_url = os.getenv("IMPERIO_AI33_URL", "").strip().rstrip("/")
+    if not base_url:
+        raise ValueError("ai33.pro no tiene API pública estándar; configura IMPERIO_AI33_URL o usa ElevenLabs/DubVoice/Edge.")
+    voice_id = voice or os.getenv("ELEVENLABS_VOICE_ID", "JBFqnCBsd6RMkjVDRZzb")
+    body = json.dumps({"text": text, "model_id": "eleven_multilingual_v2"}).encode("utf-8")
+    req = urllib.request.Request(
+        f"{base_url}/v1/text-to-speech/{voice_id}",
+        data=body,
+        headers={"Content-Type": "application/json", "xi-api-key": api_key, "Authorization": f"Bearer {api_key}"},
+        method="POST",
+    )
+    tmp_mp3 = out_wav.with_suffix(".ai33.mp3")
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            tmp_mp3.write_bytes(resp.read())
+        _normalize_to_wav(tmp_mp3, out_wav)
+    finally:
+        tmp_mp3.unlink(missing_ok=True)
+    return out_wav
+
+
 def synthesize_scene_audio(
     scene: Scene,
     out_dir: str | Path,
@@ -225,6 +298,10 @@ def synthesize_scene_audio(
             _generate_openai_tts(scene.narration_text, out_wav, selected_voice)
         elif provider == "elevenlabs":
             _generate_elevenlabs_tts(scene.narration_text, out_wav, selected_voice)
+        elif provider == "dubvoice":
+            _generate_dubvoice_tts(scene.narration_text, out_wav, selected_voice)
+        elif provider == "ai33":
+            _generate_ai33_tts(scene.narration_text, out_wav, selected_voice)
         else:
             raise ValueError(f"Proveedor TTS no soportado: '{provider}'.")
 

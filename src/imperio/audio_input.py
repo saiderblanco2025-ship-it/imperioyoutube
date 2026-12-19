@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import mimetypes
 import os
 import re
 import shutil
 import subprocess
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from dataclasses import dataclass
@@ -191,6 +193,67 @@ def _transcribe_openai_stt(audio_path: Path, language: str) -> TranscriptionResu
     return TranscriptionResult(full_text, segments, "openai", duration)
 
 
+def _transcribe_deepgram_stt(audio_path: Path, language: str) -> TranscriptionResult:
+    """Transcripción palabra a palabra usando Deepgram Nova-2/3."""
+    api_key = os.getenv("DEEPGRAM_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("DEEPGRAM_API_KEY no está configurada.")
+    model = os.getenv("IMPERIO_DEEPGRAM_MODEL", "nova-2").strip() or "nova-2"
+    lang_code = (language or "es").split("-")[0].lower()
+    qs = urllib.parse.urlencode(
+        {
+            "model": model,
+            "language": lang_code,
+            "smart_format": "true",
+            "punctuate": "true",
+            "utterances": "true",
+        }
+    )
+    ctype = mimetypes.guess_type(str(audio_path))[0] or "audio/wav"
+    req = urllib.request.Request(
+        f"https://api.deepgram.com/v1/listen?{qs}",
+        data=audio_path.read_bytes(),
+        headers={
+            "Authorization": f"Token {api_key}",
+            "Content-Type": ctype,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Error en Deepgram STT: {exc}") from exc
+
+    results = payload.get("results") or {}
+    utterances = results.get("utterances") or []
+    segments: list[TranscriptionSegment] = []
+    for utt in utterances:
+        txt = str(utt.get("transcript", "")).strip()
+        if txt:
+            segments.append(
+                TranscriptionSegment(
+                    round(float(utt.get("start", 0.0)), 2),
+                    round(float(utt.get("end", 0.0)), 2),
+                    txt,
+                )
+            )
+    full_text = ""
+    channels_res = results.get("channels") or []
+    if channels_res:
+        alts = channels_res[0].get("alternatives") or []
+        if alts:
+            full_text = str(alts[0].get("transcript", "")).strip()
+    if not full_text:
+        full_text = " ".join(s.text for s in segments).strip()
+    if not segments and full_text:
+        duration = probe_media_duration(audio_path)
+        segments = [TranscriptionSegment(0.0, round(duration, 2), full_text)]
+    else:
+        duration = probe_media_duration(audio_path)
+    return TranscriptionResult(full_text, segments, "deepgram", duration)
+
+
 def _transcribe_fallback(
     audio_path: Path,
     fallback_script: str | None = None,
@@ -241,6 +304,8 @@ def transcribe_audio(
         return _transcribe_faster_whisper(path, language, model_size)
     if provider == "ffmpeg_whisper":
         return _transcribe_ffmpeg_whisper(path, language)
+    if provider == "deepgram":
+        return _transcribe_deepgram_stt(path, language)
     if provider == "openai":
         return _transcribe_openai_stt(path, language)
     if provider == "fallback":
@@ -248,6 +313,11 @@ def transcribe_audio(
     if provider != "auto":
         raise ValueError(f"Proveedor STT no soportado: '{provider}'.")
 
+    if os.getenv("DEEPGRAM_API_KEY"):
+        try:
+            return _transcribe_deepgram_stt(path, language)
+        except Exception:
+            pass
     try:
         return _transcribe_faster_whisper(path, language, model_size)
     except ImportError:

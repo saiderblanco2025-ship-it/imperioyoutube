@@ -548,6 +548,183 @@
     .min-char-tabs { display: inline-flex; background: #14141a; border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 4px; margin: 6px 0 10px; }
     .min-gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     @media (max-width: 740px) { .min-gal-grid { grid-template-columns: 1fr; } }
+
+    /* IMPERIO PRO — UN SOLO VIDEO (5-STEP TIMELINE + NICHOS + GALERÍA DE ESTILOS) */
+    .s-timeline { position: relative; max-width: 760px; margin: 0 auto; }
+    .s-step { position: relative; display: flex; gap: 16px; margin-bottom: 22px; }
+    .s-step::before {
+      content: ""; position: absolute; left: 13px; top: 32px; bottom: -22px;
+      width: 2px; background: rgba(255,255,255,0.08);
+    }
+    .s-step:last-child::before { display: none; }
+    .s-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 800; background: #18181f; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .s-num.active { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: 0 0 14px rgba(234,88,12,0.38); }
+    .s-num.done { background: #10b981; color: #052e16; border-color: #10b981; }
+    .s-body { flex: 1; min-width: 0; }
+    .s-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+    .s-head h3 { margin: 0; font-size: 1.02rem; font-weight: 700; color: #f4f4f6; }
+    .s-pill-tag {
+      font-size: 0.68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+      background: rgba(154,74,18,0.28); color: #fb923c; border: 1px solid rgba(249,115,22,0.25);
+    }
+    .s-sub { color: var(--muted); font-size: 0.78rem; margin: 0 0 12px; line-height: 1.45; }
+    .s-card {
+      background: #0f0f13; border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .s-lbl { display: block; font-size: 0.75rem; font-weight: 600; color: #d4d4de; margin-bottom: 8px; }
+    .fmt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+    .fmt-card {
+      background: #14141a; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 11px;
+      cursor: pointer; color: var(--text); text-align: left; transition: border-color 0.14s, background 0.14s;
+    }
+    .fmt-card.active { border-color: var(--orange-bright); background: rgba(154,74,18,0.16); }
+    .fmt-icon-w { width: 28px; height: 18px; border: 2px solid var(--orange-bright); border-radius: 4px; flex-shrink: 0; }
+    .fmt-icon-v { width: 16px; height: 26px; border: 2px solid var(--muted); border-radius: 4px; flex-shrink: 0; }
+    .fmt-card.active .fmt-icon-v { border-color: var(--orange-bright); }
+    .start-modes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .start-pill {
+      background: #15151c; color: #a1a1aa; border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 13px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    }
+    .start-pill.active { background: rgba(154,74,18,0.38); color: #fed7aa; border-color: rgba(249,115,22,0.55); }
+    .s-textarea {
+      width: 100%; min-height: 115px; background: #09090d; color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      font-size: 0.83rem; line-height: 1.5; font-family: inherit; resize: vertical;
+    }
+    .niche-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .niche-row {
+      background: #131319; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+      text-align: left; color: var(--text); cursor: pointer; transition: border-color 0.14s, background 0.14s;
+    }
+    .niche-row:hover { border-color: var(--orange-bright); background: #181820; }
+    .niche-row-ic { font-size: 1.2rem; width: 32px; text-align: center; flex-shrink: 0; }
+    .niche-row-t { font-size: 0.84rem; font-weight: 700; color: #f4f4f7; margin-bottom: 2px; }
+    .niche-row-sub { font-size: 0.71rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 560px; }
+    .idea-row {
+      background: #131319; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; text-align: left; color: var(--text); cursor: pointer;
+    }
+    .idea-row:hover { border-color: var(--orange-bright); background: #191923; }
+    .idea-row strong { display: block; font-size: 0.83rem; color: #fff; margin-bottom: 3px; }
+    .idea-row small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .v-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 12px 0 8px; }
+    .v-tab {
+      background: #15151c; color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+    }
+    .v-tab.active { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .v-search {
+      background: #09090d; color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 0.72rem; width: 170px;
+    }
+    .v-list {
+      max-height: 215px; overflow-y: auto; border: 1px solid var(--border);
+      border-radius: 12px; background: #0a0a0e; padding: 6px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .v-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 9px; border: 1px solid transparent; cursor: pointer;
+      background: #111117;
+    }
+    .v-item:hover { background: #16161f; }
+    .v-item.active { background: rgba(154,74,18,0.22); border-color: rgba(249,115,22,0.6); }
+    .v-play {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border);
+      background: #1c1c25; color: #f4f4f7; cursor: pointer; font-size: 0.65rem; flex-shrink: 0;
+    }
+    .v-play:hover { border-color: var(--orange-bright); color: var(--orange-bright); }
+    .v-badge-free {
+      font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(16,185,129,0.16); color: #34d399;
+    }
+    .v-badge-pro {
+      font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(245,158,11,0.16); color: #fbbf24;
+    }
+    .btn-orange-big {
+      width: 100%; background: var(--orange-bright); color: #fff; border: none;
+      border-radius: 11px; padding: 12px 18px; font-weight: 800; font-size: 0.88rem;
+      cursor: pointer; margin-top: 12px; transition: filter 0.15s;
+    }
+    .btn-orange-big:hover { filter: brightness(1.08); }
+    .btn-orange-big:disabled { opacity: 0.55; cursor: wait; }
+    .st-gal-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .st-grid4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      max-height: 430px; overflow-y: auto; padding-right: 4px;
+    }
+    @media (max-width: 740px) { .st-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .st-card {
+      position: relative; background: #14141b; border: 2px solid var(--border);
+      border-radius: 12px; overflow: hidden; cursor: pointer; text-align: left;
+      padding: 0; color: var(--text); transition: border-color 0.14s, transform 0.12s;
+    }
+    .st-card:hover { border-color: rgba(168,85,247,0.65); transform: translateY(-1px); }
+    .st-card.active { border-color: #a855f7; box-shadow: 0 0 0 1px rgba(168,85,247,0.45); }
+    .st-thumb-wrap { position: relative; aspect-ratio: 16 / 9; background: #0c0c10; overflow: hidden; }
+    .st-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .st-badge-cur {
+      position: absolute; bottom: 6px; left: 6px; background: rgba(9,9,13,0.88);
+      color: #f4f4f7; border: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.62rem; font-weight: 700; padding: 1px 6px; border-radius: 5px;
+    }
+    .st-badge-chk {
+      position: absolute; bottom: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%;
+      background: #10b981; color: #052e16; font-size: 0.68rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .st-card-foot {
+      padding: 7px 8px; display: flex; justify-content: space-between; align-items: center; gap: 5px;
+    }
+    .st-card-name {
+      font-size: 0.69rem; font-weight: 700; color: #f4f4f7;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .st-char-pill {
+      font-size: 0.59rem; font-weight: 700; padding: 1px 6px; border-radius: 999px; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.1); color: #a1a1aa; background: #1d1d26;
+    }
+    .st-char-pill.has { color: #fbbf24; border-color: rgba(245,158,11,0.35); background: rgba(245,158,11,0.1); }
+    .st-selected-bar {
+      margin-top: 12px; padding: 9px 12px; border-radius: 10px;
+      background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.22);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font-size: 0.74rem; color: #d1d5db;
+    }
+    .st-hover-bar {
+      margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #14141b;
+      border: 1px solid var(--border); font-size: 0.71rem; color: var(--muted);
+    }
+    .stepper {
+      display: inline-flex; align-items: center; gap: 10px; background: #09090d;
+      border: 1px solid var(--border); border-radius: 9px; padding: 4px 10px;
+    }
+    .stepper button {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: #1a1a22; color: #fff; font-weight: 700; cursor: pointer;
+    }
+    .s-scenes-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    @media (max-width: 720px) { .s-scenes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .s-scene-card {
+      background: #13131a; border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    }
+    .s-scene-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #08080b; }
+    .s-scene-card-foot {
+      padding: 5px 7px; display: flex; justify-content: space-between; align-items: center; font-size: 0.66rem; color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -655,18 +832,18 @@
       <button class="ch-pill" data-nav="branding" onclick="openTool('branding')">Branding</button>
     </div>
 
-    <!-- 1. IMPERIO PRO (Réplica exacta de las 4 capturas) -->
+    <!-- 1. IMPERIO PRO (Un solo video paso a paso + Canales en lote) -->
     <div id="tool-imperio" class="tool-panel">
       <div class="imp-narrow">
         <div class="mode-center">
           <div class="mode-switch">
-            <button class="mode-btn" id="mode-single-btn" type="button" onclick="setImpSubMode('single')">🎬 Un solo video</button>
-            <button class="mode-btn active" id="mode-channels-btn" type="button" onclick="setImpSubMode('channels')">📺 Canales</button>
+            <button class="mode-btn active" id="mode-single-btn" type="button" onclick="setImpSubMode('single')">🎬 Un solo video</button>
+            <button class="mode-btn" id="mode-channels-btn" type="button" onclick="setImpSubMode('channels')">📺 Canales</button>
           </div>
         </div>
 
         <!-- MODO CANALES (Tanda hasta 30 guiones) -->
-        <div id="imp-channels-view">
+        <div id="imp-channels-view" style="display:none;">
           <div id="channel-pills" class="channel-pills"></div>
 
           <div class="channel-banner" id="channel-banner">
@@ -696,19 +873,22 @@
                 <select id="batch-tts" class="mini-select" onchange="refreshPreflightCost()">
                   <option value="edge">Voz Edge-TTS (Gratis)</option>
                   <option value="elevenlabs">ElevenLabs Pro ($0.18/1K)</option>
+                  <option value="dubvoice">DubVoice Español Pro</option>
                   <option value="openai">OpenAI TTS ($0.015/1K)</option>
                   <option value="piper">Piper Local</option>
                   <option value="mock">Mock Offline</option>
                 </select>
                 <select id="batch-visuals" class="mini-select" onchange="refreshPreflightCost()">
-                  <option value="auto">Visuales IA Auto (Together/Fal/Gemini/Gratis)</option>
+                  <option value="auto">Visuales: Auto (IA → Stock HD Gratis)</option>
+                  <option value="stock">Stock HD Gratis (Pexels / Wikimedia)</option>
+                  <option value="evolink">Evolink gpt-image-2 (Alta Fidelidad)</option>
                   <option value="together">Together AI Qwen Image 2.0 ($0.035/img)</option>
                   <option value="fal">fal.ai FLUX ($0.005/img)</option>
-                  <option value="gemini">Google Imagen 3 ($0.03/img)</option>
+                  <option value="gemini">Google Imagen 3 / Nano Banana ($0.03/img)</option>
                   <option value="openai">OpenAI DALL-E ($0.04/img)</option>
-                  <option value="pollinations">Pollinations IA (Gratis sin API)</option>
+                  <option value="pollinations">Pollinations IA (Clave/Gratis)</option>
                   <option value="comfyui">ComfyUI Local</option>
-                  <option value="procedural">Procedural FFmpeg (Offline)</option>
+                  <option value="procedural">Fondo Editorial Limpio (Offline)</option>
                 </select>
                 <select id="batch-music" class="mini-select" title="Música ambiental suave mezclada bajo la narración">
                   <option value="auto" selected>Música: Auto según nicho</option>
@@ -760,62 +940,267 @@
           </div>
         </div>
 
-        <!-- MODO UN SOLO VIDEO (Texto o Audio) -->
-        <div id="imp-single-view" style="display:none;">
-          <div class="box">
-            <div class="row2" style="margin-bottom:8px;">
-              <button class="ch-pill active" id="s-tab-text" type="button" onclick="setSingleMode('text')">Guion de Texto</button>
-              <button class="ch-pill" id="s-tab-audio" type="button" onclick="setSingleMode('audio')">Archivo de Audio</button>
-            </div>
-            <div id="s-panel-text">
-              <div class="row2" style="align-items:end;margin-bottom:8px;">
-                <div>
-                  <label>Tema / Título para generar guion largo con IA</label>
-                  <input id="s-topic" placeholder="Ej: La historia oculta del dólar y los bancos centrales" />
+        <!-- MODO UN SOLO VIDEO (Flujo exacto de 5 pasos + Nichos + Galería de Estilos) -->
+        <div id="imp-single-view">
+          <div class="s-timeline">
+
+            <!-- PASO 1: EL PUNTO DE PARTIDA -->
+            <div class="s-step">
+              <div class="s-num active" id="s-num-1">1</div>
+              <div class="s-body">
+                <div class="s-head">
+                  <h3>El punto de partida</h3>
+                  <span class="s-pill-tag">Idea → guion → audio</span>
                 </div>
-                <div style="display:flex;gap:8px;align-items:end;">
-                  <div style="flex:1;">
-                    <label>Duración (min)</label>
-                    <input id="s-target-min" type="number" value="20" min="1" max="120" />
+                <p class="s-sub">Empieza con tu audio ya narrado, pega tu guion en texto, elige un nicho e idea lista, o replica un video y genera la narración.</p>
+                <div class="s-card">
+                  <span class="s-lbl">¿Qué formato?</span>
+                  <div class="fmt-row">
+                    <button class="fmt-card active" id="s-fmt-169" type="button" onclick="setSingleFormat('16:9')">
+                      <div class="fmt-icon-w"></div>
+                      <div><strong style="display:block;font-size:0.82rem;">Horizontal</strong><small style="color:var(--muted);font-size:0.71rem;">16:9</small></div>
+                    </button>
+                    <button class="fmt-card" id="s-fmt-916" type="button" onclick="setSingleFormat('9:16')">
+                      <div class="fmt-icon-v"></div>
+                      <div><strong style="display:block;font-size:0.82rem;">Vertical</strong><small style="color:var(--muted);font-size:0.71rem;">9:16</small></div>
+                    </button>
                   </div>
-                  <button class="suite-pill-btn" style="height:40px;white-space:nowrap;border-color:rgba(255,123,0,.45);color:var(--orange-bright);" type="button" onclick="generateSingleLongScript()" id="s-gen-btn">✨ Redactar guion</button>
+                  <div id="s-fmt-hint" style="font-size:0.7rem;color:var(--muted);margin-bottom:14px;">Video 1920x1080 · escenas de 5 s (lo de siempre).</div>
+
+                  <span class="s-lbl">¿Cómo empezamos?</span>
+                  <div class="start-modes">
+                    <button class="start-pill" id="s-tab-audio" type="button" onclick="setSingleMode('audio')">Cargo mi audio narrado</button>
+                    <button class="start-pill active" id="s-tab-text" type="button" onclick="setSingleMode('text')">Pego mi guion</button>
+                    <button class="start-pill" id="s-tab-niches" type="button" onclick="setSingleMode('niches')">💡 Qué nicho te interesa</button>
+                    <button class="start-pill" id="s-tab-replicate" type="button" onclick="setSingleMode('replicate')">Quiero replicar un video</button>
+                  </div>
+
+                  <!-- Subpanel: Elegir Nicho -> Idea -->
+                  <div id="s-panel-niches" style="display:none;margin-bottom:14px;">
+                    <div id="s-niche-step-wrap"></div>
+                  </div>
+
+                  <!-- Subpanel: Replicar link -->
+                  <div id="s-panel-replicate" style="display:none;margin-bottom:12px;">
+                    <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Link o tema del video de YouTube a recrear</label>
+                    <div style="display:flex;gap:8px;">
+                      <input id="s-rep-url" placeholder="https://www.youtube.com/watch?v=... o tema" style="flex:1;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:0.82rem;" />
+                      <button class="suite-pill-btn" type="button" onclick="draftSingleFromReplicate()" style="border-color:rgba(249,115,22,0.5);color:var(--orange-bright);">✨ Recrear guion</button>
+                    </div>
+                  </div>
+
+                  <!-- Subpanel: Audio propio -->
+                  <div id="s-panel-audio" style="display:none;margin-bottom:12px;">
+                    <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:4px;">Archivo de audio (.wav / .mp3)</label>
+                    <input id="s-audio-file" type="file" accept="audio/*" style="width:100%;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px;" />
+                    <label style="font-size:0.74rem;color:var(--muted);display:block;margin:8px 0 4px;">Texto opcional para alinear escenas sin Whisper</label>
+                    <textarea id="s-audio-text" class="s-textarea" style="min-height:70px;" placeholder="Pega opcionalmente el guion hablado..."></textarea>
+                  </div>
+
+                  <!-- Subpanel: Texto / Guion -->
+                  <div id="s-panel-text">
+                    <div style="display:flex;gap:8px;align-items:end;margin-bottom:8px;flex-wrap:wrap;">
+                      <div style="flex:1;min-width:190px;">
+                        <label style="font-size:0.72rem;color:var(--muted);display:block;margin-bottom:3px;">Título / Tema del video</label>
+                        <input id="s-topic" value="Qué pasa en tu cuerpo cuando dejas el azúcar" placeholder="Ej: Qué pasa en tu cuerpo cuando dejas el azúcar" style="width:100%;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 11px;font-size:0.81rem;" />
+                      </div>
+                      <div style="width:92px;">
+                        <label style="font-size:0.72rem;color:var(--muted);display:block;margin-bottom:3px;">Minutos</label>
+                        <input id="s-target-min" type="number" value="1" min="1" max="120" style="width:100%;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:0.81rem;" />
+                      </div>
+                      <button class="suite-pill-btn" style="height:36px;border-color:rgba(255,123,0,.45);color:var(--orange-bright);" type="button" onclick="generateSingleLongScript()" id="s-gen-btn">✨ Redactar guion</button>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                      <span style="font-size:0.72rem;color:var(--muted);">Guion exacto</span>
+                      <small id="s-script-meta" style="color:var(--muted);font-size:0.72rem;"></small>
+                    </div>
+                    <textarea id="s-script" class="s-textarea" oninput="updateSingleCounter();updateSingleAudioBtnLabel()">¿Qué pasa en tu cuerpo cuando dejas el azúcar? Una lata de gaseosa puede tener casi diez cucharaditas de azúcar. Ese azúcar entra rápido a tu sangre y luego llega el bajón. Por eso, a media tarde, bostezas y buscas otro dulce. Los primeros días pueden costar: cada vitrina de dulces te llama. Es normal: bebe agua y deja pasar el antojo. Poco a poco, llegas a la tarde con más energía. Tu paladar cambia y una fresa te sabe más dulce. Tu sonrisa lo agradece: las bacterias de las caries se alimentan de azúcar. Sin tantas calorías vacías, cuidar tu peso es más fácil. Ojo: la fruta no es el enemigo, trae fibra y vitaminas. Cambia la gaseosa por agua y el postre diario por fruta. Empieza hoy: tómate el café sin azúcar. Dejar el azúcar no le quita dulzura a tu vida: te devuelve el control.</textarea>
+                  </div>
+
+                  <!-- Selector de Voz -->
+                  <div class="v-tabs">
+                    <button class="v-tab active" id="vt-all" type="button" onclick="setVoiceTab('all')">Todas</button>
+                    <button class="v-tab" id="vt-fav" type="button" onclick="setVoiceTab('fav')">★ Favoritas</button>
+                    <button class="v-tab" id="vt-sel" type="button" onclick="setVoiceTab('sel')">★ Selección</button>
+                    <button class="v-tab" id="vt-free" type="button" onclick="setVoiceTab('free')">Solo gratis</button>
+                    <input class="v-search" id="v-search" placeholder="🔍 Buscar voz..." oninput="renderSingleVoiceList()" />
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span class="s-lbl" style="margin:0;">Elige la voz</span>
+                    <div style="display:flex;align-items:center;gap:6px;font-size:0.74rem;color:var(--muted);">
+                      <span>Velocidad</span>
+                      <select id="s-voice-speed" style="background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:3px 8px;font-size:0.74rem;">
+                        <option value="0.9">Lenta (0.9x)</option>
+                        <option value="1.0" selected>Normal</option>
+                        <option value="1.1">Dinámica (1.1x)</option>
+                        <option value="1.2">Rápida (1.2x)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div id="s-voice-list" class="v-list"></div>
+                  <audio id="s-voice-sample-audio" style="display:none;"></audio>
+
+                  <button class="btn-orange-big" id="s-btn-audio" type="button" onclick="generateSingleAudioStep()">Generar audio</button>
+                  <div style="font-size:0.7rem;color:#fbbf24;margin-top:6px;">⚡ Con Edge-TTS la narración no gasta créditos.</div>
+                  <div id="s-audio-preview-box" style="display:none;margin-top:10px;padding:10px;background:#14141b;border:1px solid rgba(16,185,129,0.3);border-radius:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.74rem;margin-bottom:6px;">
+                      <strong id="s-audio-summary" style="color:#6ee7b7;">Narración lista</strong>
+                      <a id="s-audio-dl" href="#" download="narracion.wav" style="color:var(--orange-bright);text-decoration:none;font-weight:700;">⬇ Descargar WAV</a>
+                    </div>
+                    <audio id="s-audio-player" controls style="width:100%;height:34px;"></audio>
+                  </div>
+                  <div id="s-status" class="status"></div>
                 </div>
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;">
-                <label>Guion exacto</label>
-                <small id="s-script-meta" style="color:var(--muted);font-size:0.74rem;"></small>
+            </div>
+
+            <!-- PASO 2: ELEGIR EL ESTILO VISUAL (GALERÍA 4 COLUMNAS) -->
+            <div class="s-step">
+              <div class="s-num done" id="s-num-2">✓</div>
+              <div class="s-body">
+                <div class="s-head">
+                  <h3>Elegir el estilo visual</h3>
+                  <span class="s-pill-tag">Previsualización en tarjeta</span>
+                </div>
+                <p class="s-sub">Cada estilo trae sus propias instrucciones para convertir el guion en prompts de imagen limpios. Pasa el mouse por una tarjeta para ver su estilo, o crea el tuyo.</p>
+                <div class="s-card">
+                  <div class="st-gal-head">
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong id="s-styles-count" style="font-size:0.84rem;color:#f4f4f7;">0 estilos disponibles</strong>
+                      <button class="v-tab active" id="stf-all" type="button" onclick="setStyleFilter('all')">Todos</button>
+                      <button class="v-tab" id="stf-char" type="button" onclick="setStyleFilter('char')">Con personaje</button>
+                      <button class="v-tab" id="stf-nochar" type="button" onclick="setStyleFilter('nochar')">Sin personaje</button>
+                    </div>
+                    <button class="suite-pill-btn" type="button" onclick="openNewChannelModal()">+ Crea tu propio estilo</button>
+                  </div>
+                  <div id="s-style-grid" class="st-grid4"></div>
+                  <div id="s-style-hover" class="st-hover-bar">Pasa el mouse por cualquier tarjeta para inspeccionar su prompt visual exacto.</div>
+                  <div class="st-selected-bar">
+                    <span>🟣 Estilo elegido: <strong id="s-selected-style-name" style="color:#fff;">Píldora Científica Pastel</strong></span>
+                    <span id="s-selected-style-badge" style="color:#6ee7b7;font-weight:700;">Listo para escenas consistentes</span>
+                  </div>
+                </div>
               </div>
-              <textarea id="s-script" oninput="updateSingleCounter()">En 1999, un ingeniero solitario descubrió un fallo silencioso en los servidores bancarios que amenazaba con borrar millones de registros financieros antes del cambio de milenio. Durante setenta y dos horas consecutivas trabajó sin descanso bajo la luz fría de un sótano repleto de cintas magnéticas y monitores CRT parpadeantes.</textarea>
             </div>
-            <div id="s-panel-audio" style="display:none;">
-              <label>Archivo de audio (.wav / .mp3)</label>
-              <input id="s-audio-file" type="file" accept="audio/*" />
-              <label>Texto opcional para alinear sin Whisper instalado</label>
-              <textarea id="s-audio-text" style="min-height:70px;"></textarea>
+
+            <!-- PASO 3: EL PERSONAJE -->
+            <div class="s-step">
+              <div class="s-num" id="s-num-3">3</div>
+              <div class="s-body">
+                <div class="s-head">
+                  <h3>El personaje</h3>
+                  <span class="s-pill-tag">Sale en todas las escenas</span>
+                </div>
+                <p class="s-sub" id="s-char-desc">El estilo elegido puede llevar un personaje fijo para que aparezca consistente en cada escena.</p>
+                <div class="s-card">
+                  <label style="font-size:0.74rem;color:var(--muted);display:block;margin-bottom:5px;">Hoja de personaje fija (Character Sheet en inglés o descripción)</label>
+                  <textarea id="s-char-sheet" class="s-textarea" style="min-height:68px;" placeholder="Ej: Cute clean 2D crimson red pill scientist character wearing a white lab coat..."></textarea>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap;gap:8px;">
+                    <small style="color:var(--muted);font-size:0.7rem;">💙 Se inyecta automáticamente en las escenas donde aparece el protagonista.</small>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button class="suite-pill-btn" type="button" onclick="applyStyleCharacterHint()">↻ Usar personaje del estilo</button>
+                      <button class="suite-pill-btn" type="button" onclick="generateHeygenAvatarStep()" style="border-color:rgba(168,85,247,0.45);color:#e9d5ff;">🎭 Avatar Presentador (HeyGen)</button>
+                    </div>
+                  </div>
+                  <div id="s-heygen-out" style="margin-top:8px;"></div>
+                </div>
+              </div>
             </div>
-            <div class="row2">
-              <div><label>Estilo / Canal</label><select id="s-channel"></select></div>
-              <div><label>Formato</label><select id="s-format"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 Shorts</option></select></div>
+
+            <!-- PASO 4: GENERAR LAS IMÁGENES -->
+            <div class="s-step">
+              <div class="s-num" id="s-num-4">4</div>
+              <div class="s-body">
+                <div class="s-head">
+                  <h3>Generar las imágenes</h3>
+                  <span class="s-pill-tag" id="s-img-header-tag">Generador de imágenes · 16:9</span>
+                </div>
+                <p class="s-sub">Cada escena del guion se convierte en una imagen. Aquí puedes ver cada escena antes de montar el video.</p>
+                <div class="s-card">
+                  <div class="row2" style="align-items:center;margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:#14141b;border:1px solid var(--border);border-radius:11px;padding:10px 12px;">
+                      <div>
+                        <strong style="display:block;font-size:0.8rem;">Segundos por escena</strong>
+                        <small style="color:var(--muted);font-size:0.68rem;">Duración de cada imagen</small>
+                      </div>
+                      <div class="stepper">
+                        <button type="button" onclick="stepSingleSceneSec(-1)">−</button>
+                        <strong id="s-scene-sec-val">5</strong>
+                        <button type="button" onclick="stepSingleSceneSec(1)">+</button>
+                      </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;background:#14141b;border:1px solid var(--border);border-radius:11px;padding:10px 12px;">
+                      <div>
+                        <strong style="display:block;font-size:0.8rem;">Animar el primer minuto</strong>
+                        <small style="color:var(--muted);font-size:0.68rem;">Hook dinámico + render 4x rápido</small>
+                      </div>
+                      <input type="checkbox" id="s-hook-only" checked style="width:18px;height:18px;accent-color:var(--orange-bright);cursor:pointer;" />
+                    </div>
+                  </div>
+                  <div class="row2" style="margin-bottom:10px;">
+                    <div>
+                      <label style="font-size:0.72rem;color:var(--muted);display:block;margin-bottom:4px;">Motor visual</label>
+                      <select id="s-visuals" style="width:100%;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:0.8rem;" onchange="refreshSingleCostNote()">
+                        <option value="auto" selected>Auto (IA con saldo → Stock HD Gratis)</option>
+                        <option value="stock">Banco Visual HD Gratis (Pexels / Wikimedia)</option>
+                        <option value="evolink">Evolink gpt-image-2 (Más realista)</option>
+                        <option value="fal">fal.ai FLUX / Nano Banana ($0.005/img)</option>
+                        <option value="together">Together AI Qwen ($0.035/img)</option>
+                        <option value="gemini">Google Nano Banana / Imagen ($0.03/img)</option>
+                        <option value="openai">OpenAI DALL-E ($0.04/img)</option>
+                        <option value="comfyui">ComfyUI Local (Gratis GPU)</option>
+                        <option value="procedural">Fondo Editorial Limpio (Offline)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style="font-size:0.72rem;color:var(--muted);display:block;margin-bottom:4px;">Estimación de consumo</label>
+                      <div id="s-cost-note" style="background:#09090d;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:0.78rem;color:#34d399;">Calculando...</div>
+                    </div>
+                  </div>
+                  <button class="btn-orange-big" id="s-btn-images" type="button" onclick="generateSingleImagesStep()">Generar imágenes</button>
+                  <div id="s-images-status" class="status"></div>
+                  <div id="s-images-warnings" class="status err" style="display:none;"></div>
+                  <div id="s-scenes-preview" class="s-scenes-grid"></div>
+                </div>
+              </div>
             </div>
-            <div class="row2">
-              <div><label>Ritmo de escenas</label><select id="s-scene-sec"><option value="8" selected>8s por escena (Óptimo 20m+)</option><option value="4">4s por escena (Dinámico)</option><option value="6">6s por escena (Balanceado)</option><option value="10">10s por escena (Económico)</option><option value="12">12s por escena (Ultra largo)</option></select></div>
-              <div><label>TTS</label><select id="s-tts"><option value="edge">Edge-TTS (Gratis)</option><option value="elevenlabs">ElevenLabs Pro</option><option value="openai">OpenAI TTS</option><option value="piper">Piper Local</option><option value="mock">Mock Offline</option></select></div>
+
+            <!-- PASO 5: MONTAR EL VIDEO -->
+            <div class="s-step">
+              <div class="s-num" id="s-num-5">5</div>
+              <div class="s-body">
+                <div class="s-head">
+                  <h3>Montar el video</h3>
+                  <span class="s-pill-tag">Full HD · gratis local</span>
+                </div>
+                <p class="s-sub">Junta las imágenes con el audio, con movimiento Ken Burns y fundidos, y exporta un MP4 listo en Biblioteca para descargar.</p>
+                <div class="s-card">
+                  <div class="row2" style="margin-bottom:10px;">
+                    <div>
+                      <label style="font-size:0.72rem;color:var(--muted);display:block;margin-bottom:4px;">Música de fondo</label>
+                      <select id="s-music" style="width:100%;background:#09090d;color:var(--text);border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:0.8rem;">
+                        <option value="auto" selected>Auto según nicho</option>
+                        <option value="none">Sin música</option>
+                        <option value="lofi-hip-hop">Lo-Fi Hip Hop</option>
+                        <option value="ambient-meditacion">Ambient Meditación</option>
+                        <option value="cuerdas-contemplativas">Cuerdas Contemplativas</option>
+                        <option value="rainy-jazz">Smooth Rainy Jazz</option>
+                        <option value="piano-camara">Piano Nocturno</option>
+                      </select>
+                    </div>
+                    <div style="display:flex;align-items:end;">
+                      <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);cursor:pointer;margin:0;padding:8px 0;">
+                        <input type="checkbox" id="s-burn-subs" checked style="width:auto;" /> Quemar subtítulos animados
+                      </label>
+                    </div>
+                  </div>
+                  <button class="btn-orange-big" id="s-btn-assemble" type="button" onclick="assembleSingleVideoStep()">▶ Montar video MP4</button>
+                  <div id="s-assemble-status" class="status"></div>
+                  <div id="s-result" style="margin-top:14px;"></div>
+                </div>
+              </div>
             </div>
-            <div class="row2">
-              <div><label>Visuales</label><select id="s-visuals"><option value="auto">Auto (Together / Fal / Gemini / Gratis)</option><option value="together">Together AI Qwen Image 2.0 ($0.035/img)</option><option value="fal">fal.ai FLUX ($0.005/img)</option><option value="gemini">Google Imagen 3 ($0.03/img)</option><option value="openai">OpenAI DALL-E ($0.04/img)</option><option value="pollinations">Pollinations IA (Gratis sin API)</option><option value="comfyui">ComfyUI Local</option><option value="procedural">Procedural FFmpeg (Offline)</option></select></div>
-              <div><label>Música de fondo</label><select id="s-music"><option value="auto" selected>Auto según nicho</option><option value="none">Sin música</option><option value="lofi-hip-hop">Lo-Fi Hip Hop</option><option value="ambient-meditacion">Ambient Meditación</option><option value="cuerdas-contemplativas">Cuerdas Contemplativas</option><option value="rainy-jazz">Smooth Rainy Jazz</option><option value="piano-camara">Piano Nocturno</option></select></div>
-            </div>
-            <div class="row2" style="margin-top:8px;">
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);cursor:pointer;margin:0;">
-                <input type="checkbox" id="s-auto-expand" checked style="width:auto;" /> Auto-expandir si el texto es corto al tiempo elegido
-              </label>
-              <label style="display:flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);cursor:pointer;margin:0;">
-                <input type="checkbox" id="s-hook-only" style="width:auto;" /> Animar solo 1.er min (Render 4x rápido)
-              </label>
-            </div>
-            <button class="btn-primary" type="button" onclick="runSingleVideo()">▶ Producir Video</button>
-            <div id="s-status" class="status"></div>
-            <div id="s-result" style="margin-top:14px;"></div>
+
           </div>
         </div>
       </div>
@@ -1343,36 +1728,61 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
         <div class="eb-card">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
             <div>
-              <h2 style="margin:0;">Conexión de API Keys (Motores Profesionales)</h2>
+              <h2 style="margin:0;">Conexión de API Keys (Suite Completa Automatizada)</h2>
               <p class="eb-sub" style="margin:4px 0 0;">Pega tus llaves aquí y guárdalas en <code id="prov-env-path">.env</code> sin reiniciar. Las llaves guardadas se muestran enmascaradas; deja un campo vacío para conservar la llave actual.</p>
             </div>
-            <span class="r-badge accent" id="prov-active-llm">LLM: detectando...</span>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="suite-pill-btn" type="button" onclick="openMissingKeysModal()">🔑 Ver faltantes</button>
+              <span class="r-badge accent" id="prov-active-llm">LLM: detectando...</span>
+            </div>
           </div>
 
-          <div class="rep-sec-hdr">1. CEREBRO LLM (GUIONES, RODRI PRO, AGENTE PRO, EBOOK PRO)</div>
+          <div class="rep-sec-hdr">1. CEREBRO LLM PRINCIPAL (PROMPTS VISUALES, GUIONES, RODRI/AGENTE/EBOOK)</div>
           <div class="row2">
-            <div><label class="rep-label">Gemini API Key <small id="st-GEMINI_API_KEY"></small></label><input id="cfg-GEMINI_API_KEY" type="password" class="rep-input" placeholder="AIza..." /></div>
+            <div><label class="rep-label">DeepInfra API Key (Prompts principales) <small id="st-DEEPINFRA_API_KEY"></small></label><input id="cfg-DEEPINFRA_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">Gemini API Key (Nano Banana / LLM) <small id="st-GEMINI_API_KEY"></small></label><input id="cfg-GEMINI_API_KEY" type="password" class="rep-input" placeholder="AIza..." /></div>
+          </div>
+          <div class="row2">
             <div><label class="rep-label">OpenRouter API Key <small id="st-OPENROUTER_API_KEY"></small></label><input id="cfg-OPENROUTER_API_KEY" type="password" class="rep-input" placeholder="sk-or-v1-..." /></div>
+            <div><label class="rep-label">OpenAI API Key <small id="st-OPENAI_API_KEY"></small></label><input id="cfg-OPENAI_API_KEY" type="password" class="rep-input" placeholder="sk-..." /></div>
           </div>
           <div class="row2">
-            <div><label class="rep-label">OpenAI API Key (LLM + TTS + DALL-E) <small id="st-OPENAI_API_KEY"></small></label><input id="cfg-OPENAI_API_KEY" type="password" class="rep-input" placeholder="sk-..." /></div>
             <div><label class="rep-label">LLM Custom Base URL (opcional / Ollama)</label><input id="cfg-IMPERIO_LLM_BASE_URL" class="rep-input" placeholder="http://localhost:11434/v1" /></div>
+            <div><label class="rep-label">Modelo LLM preferido (opcional)</label><input id="cfg-IMPERIO_LLM_MODEL" class="rep-input" placeholder="Qwen/Qwen2.5-72B-Instruct" /></div>
           </div>
 
-          <div class="rep-sec-hdr" style="margin-top:14px;">2. IMÁGENES EN PARALELO &amp; MINIATURAS</div>
+          <div class="rep-sec-hdr" style="margin-top:14px;">2. IMÁGENES IA, STOCK HD GRATIS Y MÚSICA IA</div>
           <div class="row2">
-            <div><label class="rep-label">Together AI Key (Qwen Image 2.0 ~$0.035/img) <small id="st-TOGETHER_API_KEY"></small></label><input id="cfg-TOGETHER_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
-            <div><label class="rep-label">fal.ai Key (FLUX Schnell/Pro ~$0.005/img) <small id="st-FAL_KEY"></small></label><input id="cfg-FAL_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">Fal.ai Key (⚠ Tipo Admin recomendada · gpt-image / FLUX) <small id="st-FAL_KEY"></small></label><input id="cfg-FAL_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">Evolink API Key (gpt-image-2 + Música IA Suno) <small id="st-EVOLINK_API_KEY"></small></label><input id="cfg-EVOLINK_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+          </div>
+          <div class="row2">
+            <div><label class="rep-label">Together AI Key (Qwen Image 2.0) <small id="st-TOGETHER_API_KEY"></small></label><input id="cfg-TOGETHER_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">Pexels API Key (Banco Stock HD Gratis) <small id="st-PEXELS_API_KEY"></small></label><input id="cfg-PEXELS_API_KEY" type="password" class="rep-input" placeholder="Opcional" /></div>
           </div>
 
-          <div class="rep-sec-hdr" style="margin-top:14px;">3. VOZ ULTRA REALISTA &amp; YOUTUBE DATA API</div>
+          <div class="rep-sec-hdr" style="margin-top:14px;">3. VOCES NARRADAS &amp; TRANSCRIPCIÓN PALABRA A PALABRA</div>
+          <div class="row2">
+            <div><label class="rep-label">Deepgram API Key (Transcripción exacta · $200 gratis) <small id="st-DEEPGRAM_API_KEY"></small></label><input id="cfg-DEEPGRAM_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">DubVoice / Dubverse API Key (Voz española humana) <small id="st-DUBVOICE_API_KEY"></small></label><input id="cfg-DUBVOICE_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+          </div>
           <div class="row2">
             <div><label class="rep-label">ElevenLabs API Key (+ Auto-QA) <small id="st-ELEVENLABS_API_KEY"></small></label><input id="cfg-ELEVENLABS_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
             <div><label class="rep-label">ElevenLabs Voice ID (opcional)</label><input id="cfg-ELEVENLABS_VOICE_ID" class="rep-input" placeholder="JBFqnCBsd6RMkjVDRZzb" /></div>
           </div>
           <div class="row2">
+            <div><label class="rep-label">ai33 Key (opcional) <small id="st-AI33_API_KEY"></small></label><input id="cfg-AI33_API_KEY" type="password" class="rep-input" placeholder="Opcional" /></div>
+            <div><label class="rep-label">DubVoice Speaker ID (opcional)</label><input id="cfg-IMPERIO_DUBVOICE_SPEAKER" class="rep-input" placeholder="1195" /></div>
+          </div>
+
+          <div class="rep-sec-hdr" style="margin-top:14px;">4. ANIMACIÓN IA (KIE.AI), AVATAR (HEYGEN) &amp; YOUTUBE DATA API</div>
+          <div class="row2">
+            <div><label class="rep-label">Kie.ai API Key (Animación de escenas Image-to-Video) <small id="st-KIE_API_KEY"></small></label><input id="cfg-KIE_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+            <div><label class="rep-label">HeyGen API Key (Avatar Presentador IA) <small id="st-HEYGEN_API_KEY"></small></label><input id="cfg-HEYGEN_API_KEY" type="password" class="rep-input" placeholder="..." /></div>
+          </div>
+          <div class="row2">
             <div><label class="rep-label">YouTube Data API v3 Key (RodriPro / RéplicaPro) <small id="st-YOUTUBE_API_KEY"></small></label><input id="cfg-YOUTUBE_API_KEY" type="password" class="rep-input" placeholder="AIza..." /></div>
-            <div><label class="rep-label">Modelo LLM preferido (opcional)</label><input id="cfg-IMPERIO_LLM_MODEL" class="rep-input" placeholder="gemini-3.5-flash-lite / openai/gpt-4o-mini" /></div>
+            <div><label class="rep-label">Modelo Kie.ai (opcional)</label><input id="cfg-IMPERIO_KIE_MODEL" class="rep-input" placeholder="kling-2.6/image-to-video" /></div>
           </div>
 
           <button class="btn-rep-orange" style="margin-top:14px;" type="button" onclick="saveProvidersConfig()">Guardar API Keys en .env y activar ahora</button>
@@ -1381,6 +1791,22 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
       </div>
     </div>
   </section>
+
+  <!-- MODAL FALTAN CLAVES API -->
+  <div id="missing-keys-modal" class="modal-backdrop" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box" style="max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h3 style="margin:0;">Faltan claves API</h3>
+        <button class="btn-salir" type="button" onclick="document.getElementById('missing-keys-modal').classList.remove('open')">✕</button>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px;">Para aprovechar al máximo esta sección conecta las siguientes claves (los motores locales gratis siguen funcionando):</p>
+      <div id="missing-keys-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn-salir" type="button" onclick="document.getElementById('missing-keys-modal').classList.remove('open')">Cerrar</button>
+        <button type="button" onclick="document.getElementById('missing-keys-modal').classList.remove('open');openTool('providers')" style="background:#f59e0b;color:#111;border:none;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-size:0.8rem;">Configurar claves</button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL NUEVO ESTILO MUSICAL (MusicPro) -->
   <div id="new-music-modal" class="modal-backdrop">
@@ -1486,18 +1912,193 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     if (name === "billing") loadBilling();
     if (name === "providers") loadProvidersConfig();
   }
+  let singleFormat = "16:9";
+  let singleStyleId = "pildora-cientifica-pastel";
+  let singleStyleFilter = "all";
+  let singleVoiceId = "es-ES-AlvaroNeural";
+  let singleVoiceProvider = "edge";
+  let singleVoiceTab = "all";
+  let singleSceneSec = 5;
+  let singleJobId = null;
+  let singlePollTimer = null;
+  let favoriteVoices = new Set(["es-ES-AlvaroNeural", "es-MX-DaliaNeural"]);
+  let nichesCatalog = [];
+  let voicesCatalog = [];
+  let activeNicheId = null;
+
   function setImpSubMode(mode) {
     document.getElementById("mode-single-btn").classList.toggle("active", mode === "single");
     document.getElementById("mode-channels-btn").classList.toggle("active", mode === "channels");
     document.getElementById("imp-channels-view").style.display = mode === "channels" ? "" : "none";
     document.getElementById("imp-single-view").style.display = mode === "single" ? "" : "none";
   }
+
+  function setSingleFormat(fmt) {
+    singleFormat = fmt;
+    document.getElementById("s-fmt-169").classList.toggle("active", fmt === "16:9");
+    document.getElementById("s-fmt-916").classList.toggle("active", fmt === "9:16");
+    const resTxt = fmt === "9:16" ? "1080x1920" : "1920x1080";
+    document.getElementById("s-fmt-hint").textContent = `Video ${resTxt} · escenas de ${singleSceneSec} s.`;
+    const tag = document.getElementById("s-img-header-tag");
+    if (tag) tag.textContent = `Generador de imágenes · ${fmt}`;
+  }
+
   function setSingleMode(mode) {
     singleMode = mode;
-    document.getElementById("s-tab-text").classList.toggle("active", mode === "text");
-    document.getElementById("s-tab-audio").classList.toggle("active", mode === "audio");
-    document.getElementById("s-panel-text").style.display = mode === "text" ? "" : "none";
+    ["text", "audio", "niches", "replicate"].forEach(m => {
+      const btn = document.getElementById("s-tab-" + m);
+      if (btn) btn.classList.toggle("active", mode === m);
+    });
+    document.getElementById("s-panel-text").style.display = (mode === "text" || mode === "replicate") ? "" : "none";
     document.getElementById("s-panel-audio").style.display = mode === "audio" ? "" : "none";
+    document.getElementById("s-panel-niches").style.display = mode === "niches" ? "" : "none";
+    document.getElementById("s-panel-replicate").style.display = mode === "replicate" ? "" : "none";
+    if (mode === "niches") renderNichesPanel();
+  }
+
+  async function loadNichesAndVoices() {
+    try {
+      const res = await fetch("/api/imperio/niches");
+      const data = await res.json();
+      nichesCatalog = data.niches || [];
+      voicesCatalog = data.voices || [];
+      renderSingleVoiceList();
+      renderNichesPanel();
+    } catch (_) {}
+  }
+
+  function renderNichesPanel() {
+    const wrap = document.getElementById("s-niche-step-wrap");
+    if (!wrap) return;
+    if (!activeNicheId) {
+      wrap.innerHTML = `
+        <div style="font-size:0.86rem;font-weight:800;margin-bottom:4px;">¿Qué nicho te interesa?</div>
+        <div style="font-size:0.73rem;color:var(--muted);margin-bottom:8px;">Elige uno para ver 5 ideas de video listas:</div>
+        <div class="niche-list">
+          ${nichesCatalog.map(n => `
+            <button class="niche-row" type="button" onclick="openNicheIdeas('${esc(n.id)}')">
+              <span class="niche-row-ic">${esc(n.icon)}</span>
+              <div style="flex:1;min-width:0;">
+                <div class="niche-row-t">${esc(n.name)}</div>
+                <div class="niche-row-sub">${n.ideas.map(i => esc(i.title)).join(" · ")}</div>
+              </div>
+              <span style="color:var(--muted);">→</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+      return;
+    }
+    const niche = nichesCatalog.find(n => n.id === activeNicheId) || nichesCatalog[0];
+    if (!niche) return;
+    wrap.innerHTML = `
+      <div style="margin-bottom:10px;">
+        <button class="suite-pill-btn" type="button" onclick="activeNicheId=null;renderNichesPanel()">← Otro nicho</button>
+      </div>
+      <div style="font-size:1rem;font-weight:800;margin-bottom:4px;">${esc(niche.icon)} ${esc(niche.name)}</div>
+      <div style="font-size:0.73rem;color:var(--muted);margin-bottom:10px;">Elige la idea de video para cargarla automáticamente:</div>
+      <div class="niche-list">
+        ${niche.ideas.map((idea, idx) => `
+          <button class="idea-row" type="button" onclick="selectNicheIdea('${esc(niche.id)}', ${idx})">
+            <strong>${esc(idea.title)}</strong>
+            <small>${esc(idea.teaser)}</small>
+          </button>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function openNicheIdeas(nicheId) {
+    activeNicheId = nicheId;
+    renderNichesPanel();
+  }
+
+  function selectNicheIdea(nicheId, idx) {
+    const niche = nichesCatalog.find(n => n.id === nicheId);
+    if (!niche || !niche.ideas[idx]) return;
+    const idea = niche.ideas[idx];
+    document.getElementById("s-topic").value = idea.title;
+    document.getElementById("s-script").value = idea.script;
+    if (niche.recommended_style && channels.some(c => c.id === niche.recommended_style)) {
+      selectSingleStyle(niche.recommended_style);
+    }
+    updateSingleCounter();
+    updateSingleAudioBtnLabel();
+    setSingleMode("text");
+    setStatus("s-status", `Idea cargada (${niche.name}). Ajusta los minutos si quieres redactarlo largo o genera el audio directo.`, "ok");
+  }
+
+  async function draftSingleFromReplicate() {
+    const ref = (document.getElementById("s-rep-url")?.value || "").trim();
+    if (!ref) return setStatus("s-status", "Pega el enlace o tema del video a recrear.", "err");
+    document.getElementById("s-topic").value = ref;
+    await generateSingleLongScript();
+  }
+
+  function setVoiceTab(tab) {
+    singleVoiceTab = tab;
+    ["all", "fav", "sel", "free"].forEach(t => {
+      const btn = document.getElementById("vt-" + t);
+      if (btn) btn.classList.toggle("active", tab === t);
+    });
+    renderSingleVoiceList();
+  }
+
+  function toggleFavVoice(ev, vid) {
+    ev.stopPropagation();
+    if (favoriteVoices.has(vid)) favoriteVoices.delete(vid);
+    else favoriteVoices.add(vid);
+    renderSingleVoiceList();
+  }
+
+  function playVoiceSample(ev, vid, provider) {
+    ev.stopPropagation();
+    const audio = document.getElementById("s-voice-sample-audio");
+    if (!audio) return;
+    audio.src = `/api/imperio/tts-sample?voice=${encodeURIComponent(vid)}&provider=${encodeURIComponent(provider)}`;
+    audio.play().catch(() => {});
+  }
+
+  function selectSingleVoice(vid, provider) {
+    singleVoiceId = vid;
+    singleVoiceProvider = provider || "edge";
+    renderSingleVoiceList();
+  }
+
+  function renderSingleVoiceList() {
+    const box = document.getElementById("s-voice-list");
+    if (!box) return;
+    const q = (document.getElementById("v-search")?.value || "").toLowerCase().trim();
+    const items = voicesCatalog.filter(v => {
+      if (singleVoiceTab === "fav" && !favoriteVoices.has(v.id)) return false;
+      if (singleVoiceTab === "sel" && !v.featured) return false;
+      if (singleVoiceTab === "free" && !v.free) return false;
+      if (q && !(`${v.name} ${v.lang} ${v.desc}`).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    box.innerHTML = items.length ? items.map(v => `
+      <div class="v-item ${v.id === singleVoiceId ? "active" : ""}" onclick="selectSingleVoice('${esc(v.id)}', '${esc(v.provider)}')">
+        <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+          <button class="v-play" type="button" title="Escuchar muestra" onclick="playVoiceSample(event, '${esc(v.id)}', '${esc(v.provider)}')">▶</button>
+          <div style="min-width:0;">
+            <div style="font-size:0.78rem;font-weight:700;color:#f4f4f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(v.name)}</div>
+            <div style="font-size:0.68rem;color:var(--muted);">${esc(v.gender)} · ${esc(v.lang)} · ${esc(v.desc)}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+          <span class="${v.free ? "v-badge-free" : "v-badge-pro"}">${v.free ? "Gratis" : "Pro"}</span>
+          <button type="button" onclick="toggleFavVoice(event, '${esc(v.id)}')" style="background:none;border:none;color:${favoriteVoices.has(v.id) ? "#fbbf24" : "#52525b"};cursor:pointer;font-size:0.9rem;">${favoriteVoices.has(v.id) ? "★" : "☆"}</button>
+        </div>
+      </div>
+    `).join("") : `<div style="padding:14px;text-align:center;color:var(--muted);font-size:0.76rem;">No hay voces para ese filtro.</div>`;
+  }
+
+  function updateSingleAudioBtnLabel() {
+    const btn = document.getElementById("s-btn-audio");
+    const txt = document.getElementById("s-script")?.value || "";
+    if (!btn) return;
+    if (singleMode === "audio") btn.textContent = "Procesar y alinear audio subido";
+    else btn.textContent = `Generar audio (${txt.length} caracteres)`;
   }
 
   async function loadChannels() {
@@ -1505,7 +2106,10 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     const data = await res.json();
     channels = data.channels || [];
     if (!channels.some(c => c.id === selectedChannelId) && channels.length) selectedChannelId = channels[0].id;
+    if (!channels.some(c => c.id === singleStyleId) && channels.length) singleStyleId = channels[0].id;
     renderChannels();
+    renderSingleStyleGrid();
+    applyStyleCharacterHint();
   }
 
   function renderChannels() {
@@ -1519,9 +2123,79 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
       document.getElementById("ch-title").textContent = ch.name;
       document.getElementById("ch-meta").textContent = `Voz ${ch.voice_label} (${ch.voice_id}) · Estilo ${ch.name} · ${ch.seconds_per_scene}s por escena`;
     }
-    const sel = document.getElementById("s-channel");
-    sel.innerHTML = channels.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
-    sel.value = selectedChannelId;
+  }
+
+  function setStyleFilter(f) {
+    singleStyleFilter = f;
+    ["all", "char", "nochar"].forEach(k => {
+      const btn = document.getElementById("stf-" + k);
+      if (btn) btn.classList.toggle("active", k === f);
+    });
+    renderSingleStyleGrid();
+  }
+
+  function selectSingleStyle(id) {
+    singleStyleId = id;
+    renderSingleStyleGrid();
+    applyStyleCharacterHint();
+    refreshSingleCostNote();
+  }
+
+  function applyStyleCharacterHint() {
+    const st = channels.find(c => c.id === singleStyleId) || channels[0];
+    if (!st) return;
+    document.getElementById("s-selected-style-name").textContent = st.name;
+    document.getElementById("s-selected-style-badge").textContent = st.has_character ? "Incluye personaje fijo" : "Escenas libres (Sin personaje)";
+    const charDesc = document.getElementById("s-char-desc");
+    if (charDesc) {
+      charDesc.textContent = st.has_character
+        ? `«${st.name}» lleva un personaje fijo consistente en cada escena.`
+        : `«${st.name}» funciona sin personaje fijo, aunque puedes añadir uno abajo si tu guion lo necesita.`;
+    }
+    const cs = document.getElementById("s-char-sheet");
+    if (cs) cs.value = st.character_hint || "";
+  }
+
+  function hoverSingleStyle(id) {
+    const st = channels.find(c => c.id === id);
+    const box = document.getElementById("s-style-hover");
+    if (st && box) {
+      box.innerHTML = `<strong style="color:#f4f4f7;">${esc(st.name)}:</strong> ${esc(st.style_lock)}`;
+    }
+  }
+
+  function renderSingleStyleGrid() {
+    const grid = document.getElementById("s-style-grid");
+    if (!grid) return;
+    const filtered = channels.filter(c => {
+      if (singleStyleFilter === "char") return Boolean(c.has_character);
+      if (singleStyleFilter === "nochar") return !c.has_character;
+      return true;
+    });
+    const cnt = document.getElementById("s-styles-count");
+    if (cnt) cnt.textContent = `${filtered.length} estilos disponibles`;
+    grid.innerHTML = filtered.map(c => {
+      const active = c.id === singleStyleId;
+      return `
+        <button class="st-card ${active ? "active" : ""}" type="button" onclick="selectSingleStyle('${esc(c.id)}')" onmouseenter="hoverSingleStyle('${esc(c.id)}')">
+          <div class="st-thumb-wrap">
+            <img src="${esc(c.preview_url || `/api/imperio/style-preview/${c.id}.svg`)}" alt="${esc(c.name)}" loading="lazy" />
+            ${active ? `<span class="st-badge-cur">actual</span><span class="st-badge-chk">✓</span>` : ""}
+          </div>
+          <div class="st-card-foot">
+            <span class="st-card-name">${esc(c.name)}</span>
+            <span class="st-char-pill ${c.has_character ? "has" : ""}">${c.has_character ? "Con personaje" : "Sin personaje"}</span>
+          </div>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function stepSingleSceneSec(delta) {
+    singleSceneSec = Math.max(3, Math.min(12, singleSceneSec + delta));
+    document.getElementById("s-scene-sec-val").textContent = String(singleSceneSec);
+    setSingleFormat(singleFormat);
+    refreshSingleCostNote();
   }
 
   function selectChannel(id) {
@@ -1540,8 +2214,11 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     });
     channels = data.channels;
     selectedChannelId = data.channel.id;
+    singleStyleId = data.channel.id;
     closeNewChannelModal();
     renderChannels();
+    renderSingleStyleGrid();
+    applyStyleCharacterHint();
   }
   async function deleteSelectedChannel() {
     if (channels.length <= 1) return;
@@ -1549,6 +2226,7 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     channels = data.channels;
     selectedChannelId = channels[0].id;
     renderChannels();
+    renderSingleStyleGrid();
   }
 
   function scriptStatsText(txt) {
@@ -1614,13 +2292,32 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     const el = document.getElementById("s-script-meta");
     const txt = document.getElementById("s-script")?.value || "";
     if (el) el.textContent = scriptStatsText(txt);
+    refreshSingleCostNote();
+  }
+
+  async function refreshSingleCostNote() {
+    const box = document.getElementById("s-cost-note");
+    if (!box) return;
+    try {
+      const data = await postJson("/api/billing/estimate", {
+        module: "imperio",
+        params: {
+          script: document.getElementById("s-script")?.value || "",
+          tts: singleVoiceProvider || "edge",
+          visuals: document.getElementById("s-visuals")?.value || "auto",
+          seconds_per_scene: singleSceneSec,
+          mode: "auto"
+        }
+      });
+      box.textContent = data.is_free ? "$0.0000 USD (Gratis / Stock HD)" : `~$${data.total_usd.toFixed(4)} USD (${data.scenes_count || "?"} escenas)`;
+    } catch (_) {}
   }
 
   async function generateSingleLongScript() {
     const topic = (document.getElementById("s-topic")?.value || "").trim() || "Cómo funcionan los mercados globales y el dinero moderno";
     const mins = Math.max(1, Math.min(120, Number(document.getElementById("s-target-min")?.value || 20)));
     const btn = document.getElementById("s-gen-btn");
-    const ch = channels.find(c => c.id === document.getElementById("s-channel")?.value);
+    const ch = channels.find(c => c.id === singleStyleId);
     if (btn) { btn.disabled = true; btn.textContent = `Redactando ${mins}m...`; }
     setStatus("s-status", `Generando guion continuo de ~${mins} minutos (~${mins * 150} palabras)...`, "busy");
     try {
@@ -1632,6 +2329,7 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
       });
       document.getElementById("s-script").value = data.script;
       updateSingleCounter();
+      updateSingleAudioBtnLabel();
       setStatus("s-status", `Guion listo: ${data.word_count} palabras (~${data.estimated_minutes} min) vía ${data.provider}.`, "ok");
     } catch (e) {
       setStatus("s-status", e.message, "err");
@@ -1801,57 +2499,210 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     document.getElementById("player-modal").classList.remove("open");
   }
 
-  async function runSingleVideo() {
-    try {
-      const ch = channels.find(c => c.id === document.getElementById("s-channel").value) || channels[0];
-      if (singleMode === "audio") {
-        setStatus("s-status", "Produciendo video desde audio...", "busy");
-        const f = document.getElementById("s-audio-file");
-        if (!f.files.length) throw new Error("Selecciona un audio.");
-        const body = {
-          format: document.getElementById("s-format").value,
-          tts: document.getElementById("s-tts").value,
-          voice: ch ? ch.voice_id : "es-ES-AlvaroNeural",
-          visuals: document.getElementById("s-visuals").value,
-          style: ch ? ch.style_lock : null,
-          burn_subtitles: true,
-          generate_thumbnail: true,
-          audio_base64: await fileToB64(f.files[0]),
-          filename: f.files[0].name,
-          script: document.getElementById("s-audio-text").value
-        };
-        const data = await postJson("/api/build-audio", body);
-        document.getElementById("s-result").innerHTML = `
-          <video src="${data.urls.video}?t=${Date.now()}" controls playsinline></video>
-          <div class="dl-bar">${Object.entries(data.urls).map(([k, u]) => `<a class="dl-link" href="${u}" target="_blank">${k}</a>`).join("")}</div>
-        `;
-        setStatus("s-status", `Listo (${data.total_rendered_sec}s)`, "ok");
-        return;
-      }
+  function setStepCircle(num, state) {
+    const el = document.getElementById("s-num-" + num);
+    if (!el) return;
+    el.className = "s-num " + state;
+    el.textContent = state === "done" ? "✓" : String(num);
+  }
 
-      const scriptText = document.getElementById("s-script").value.trim();
-      const titleText = (document.getElementById("s-topic")?.value || "").trim() || "Video ImperioPro";
-      if (!scriptText && !titleText) throw new Error("Escribe un tema o guion primero.");
-      setStatus("s-status", "Lanzando producción en cola en vivo (auto-ajusta duración y permite descarga directa)...", "busy");
-      const data = await postJson("/api/imperio/batch", {
-        channel_id: ch ? ch.id : selectedChannelId,
-        items: [{ title: titleText, script: scriptText || titleText }],
-        seconds_per_scene: Number(document.getElementById("s-scene-sec")?.value || 8),
-        target_minutes: Number(document.getElementById("s-target-min")?.value || 20),
-        auto_expand_script: Boolean(document.getElementById("s-auto-expand")?.checked),
+  function renderSingleState(st) {
+    if (!st) return;
+    if (st.stage === "audio_running") {
+      setStatus("s-status", `Generando narración paso 1... (${st.progress_pct}%)`, "busy");
+    } else if (st.stage === "audio_ready") {
+      setStepCircle(1, "done");
+      setStepCircle(3, "active");
+      setStepCircle(4, "active");
+      document.getElementById("s-btn-audio").disabled = false;
+      updateSingleAudioBtnLabel();
+      document.getElementById("s-audio-preview-box").style.display = "";
+      document.getElementById("s-audio-summary").textContent = `✓ Narración lista: ${st.scenes_total} escenas · ${st.total_audio_sec}s`;
+      document.getElementById("s-audio-dl").href = `${st.narration_url}?download=1&name=narracion.wav`;
+      const ap = document.getElementById("s-audio-player");
+      if (ap && ap.dataset.src !== st.narration_url) {
+        ap.dataset.src = st.narration_url;
+        ap.src = st.narration_url + "?t=" + Date.now();
+      }
+      setStatus("s-status", `Audio completo generado (${st.total_audio_sec}s). Ya puedes pasar al Paso 2–4.`, "ok");
+    } else if (st.stage === "images_running") {
+      setStepCircle(3, "done");
+      setStepCircle(4, "active");
+      setStatus("s-images-status", `Generando imágenes: ${st.images_done}/${st.scenes_total} escenas (${st.progress_pct}%)...`, "busy");
+      renderSingleScenesGrid(st);
+    } else if (st.stage === "images_ready") {
+      setStepCircle(4, "done");
+      setStepCircle(5, "active");
+      document.getElementById("s-btn-images").disabled = false;
+      setStatus("s-images-status", `✓ ${st.images_done} imágenes listas. Revísalas abajo antes de montar el MP4.`, "ok");
+      renderSingleScenesGrid(st);
+    } else if (st.stage === "assembly_running") {
+      setStepCircle(5, "active");
+      setStatus("s-assemble-status", `Montando video MP4 con FFmpeg... (${st.progress_pct}%)`, "busy");
+    } else if (st.stage === "done") {
+      setStepCircle(5, "done");
+      document.getElementById("s-btn-assemble").disabled = false;
+      setStatus("s-assemble-status", `✓ Video terminado (${st.final_duration_sec}s) y guardado en Biblioteca.`, "ok");
+      const dlFile = safeMp4Name(st.title || "video_imperio");
+      const dlHref = `${st.video_url}?download=1&name=${encodeURIComponent(dlFile)}`;
+      document.getElementById("s-result").innerHTML = `
+        <video src="${st.video_url}?t=${Date.now()}" controls playsinline></video>
+        <div class="dl-bar">
+          <a class="dl-link" href="${dlHref}" download="${esc(dlFile)}" style="background:#10b981;color:#052e16;border-color:#10b981;">⬇ Descargar MP4 completo</a>
+          ${st.report_url ? `<a class="dl-link" href="${st.report_url}" target="_blank">📄 Guion Técnico</a>` : ""}
+          ${st.payload_url ? `<a class="dl-link" href="${st.payload_url}?download=1" download="automation_payload.json">⚙ Payload JSON</a>` : ""}
+        </div>
+      `;
+    } else if (st.stage === "error") {
+      ["s-btn-audio", "s-btn-images", "s-btn-assemble"].forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.disabled = false;
+      });
+      setStatus("s-status", st.error || "Error en producción.", "err");
+      setStatus("s-images-status", st.error || "Error generando imágenes.", "err");
+    }
+
+    const warnEl = document.getElementById("s-images-warnings");
+    if (warnEl) {
+      if ((st.warnings || []).length) {
+        warnEl.style.display = "block";
+        warnEl.innerHTML = `<strong>⚠ Aviso de proveedores IA (se usó Stock HD / respaldo limpio):</strong><br/>` + st.warnings.map(esc).join("<br/>");
+      } else {
+        warnEl.style.display = "none";
+      }
+    }
+  }
+
+  function renderSingleScenesGrid(st) {
+    const grid = document.getElementById("s-scenes-preview");
+    if (!grid) return;
+    const urls = st.image_urls || [];
+    grid.innerHTML = urls.map((u, idx) => `
+      <div class="s-scene-card">
+        <img src="${esc(u)}?v=${st.images_done}_${idx}" alt="Escena ${idx + 1}" loading="lazy" />
+        <div class="s-scene-card-foot">
+          <span>Escena ${idx + 1}</span>
+          <button class="btn-xs" type="button" onclick="regenerateSingleScene(${idx + 1})">↻</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function startSinglePoll() {
+    if (singlePollTimer) clearInterval(singlePollTimer);
+    singlePollTimer = setInterval(async () => {
+      if (!singleJobId) return;
+      try {
+        const res = await fetch(`/api/imperio/single/${singleJobId}`);
+        const st = await res.json();
+        renderSingleState(st);
+        if (!["audio_running", "images_running", "assembly_running"].includes(st.stage)) {
+          clearInterval(singlePollTimer);
+          singlePollTimer = null;
+        }
+      } catch (_) {}
+    }, 850);
+  }
+
+  async function generateSingleAudioStep() {
+    try {
+      const stObj = channels.find(c => c.id === singleStyleId) || channels[0];
+      const btn = document.getElementById("s-btn-audio");
+      btn.disabled = true;
+      btn.textContent = "Generando audio...";
+      let payload = {
+        title: (document.getElementById("s-topic")?.value || "").trim() || "Video ImperioPro",
+        format: singleFormat,
+        tts: singleVoiceProvider || "edge",
+        voice: singleVoiceId || "es-ES-AlvaroNeural",
+        speed: Number(document.getElementById("s-voice-speed")?.value || 1.0),
+        seconds_per_scene: singleSceneSec,
+        style_id: stObj ? stObj.id : "",
+        style_lock: stObj ? stObj.style_lock : "",
+        character_sheet: document.getElementById("s-char-sheet")?.value || "",
+        mode: "auto",
+      };
+      if (singleMode === "audio") {
+        const f = document.getElementById("s-audio-file");
+        if (!f || !f.files.length) throw new Error("Selecciona un archivo de audio primero.");
+        payload.audio_base64 = await fileToB64(f.files[0]);
+        payload.filename = f.files[0].name;
+        payload.script = document.getElementById("s-audio-text")?.value || "";
+      } else {
+        const sc = (document.getElementById("s-script")?.value || "").trim();
+        if (!sc) throw new Error("Pega tu guion o elige un nicho e idea primero.");
+        payload.script = sc;
+      }
+      const data = await postJson("/api/imperio/single/audio", payload);
+      singleJobId = data.job_id;
+      renderSingleState(data);
+      startSinglePoll();
+    } catch (e) {
+      document.getElementById("s-btn-audio").disabled = false;
+      updateSingleAudioBtnLabel();
+      setStatus("s-status", e.message, "err");
+    }
+  }
+
+  async function generateSingleImagesStep(sceneId = null) {
+    try {
+      if (!singleJobId) {
+        setStatus("s-images-status", "Generando audio del Paso 1 primero...", "busy");
+        await generateSingleAudioStep();
+        // Espera a que termine Paso 1
+        while (singleJobId) {
+          await new Promise(r => setTimeout(r, 900));
+          const res = await fetch(`/api/imperio/single/${singleJobId}`);
+          const st = await res.json();
+          renderSingleState(st);
+          if (st.stage === "audio_ready") break;
+          if (st.stage === "error") throw new Error(st.error || "Error generando audio.");
+        }
+      }
+      const stObj = channels.find(c => c.id === singleStyleId) || channels[0];
+      const btn = document.getElementById("s-btn-images");
+      if (btn && sceneId === null) btn.disabled = true;
+      const data = await postJson("/api/imperio/single/images", {
+        job_id: singleJobId,
+        style_id: stObj ? stObj.id : "",
+        style_lock: stObj ? stObj.style_lock : "",
+        character_sheet: document.getElementById("s-char-sheet")?.value || "",
+        format: singleFormat,
+        visuals: document.getElementById("s-visuals")?.value || "auto",
+        scene_id: sceneId,
+      });
+      renderSingleState(data);
+      startSinglePoll();
+    } catch (e) {
+      const btn = document.getElementById("s-btn-images");
+      if (btn) btn.disabled = false;
+      setStatus("s-images-status", e.message, "err");
+    }
+  }
+
+  async function regenerateSingleScene(sceneId) {
+    return generateSingleImagesStep(sceneId);
+  }
+
+  async function assembleSingleVideoStep() {
+    try {
+      if (!singleJobId) throw new Error("Primero genera el audio (Paso 1) y las imágenes (Paso 4).");
+      const btn = document.getElementById("s-btn-assemble");
+      btn.disabled = true;
+      const data = await postJson("/api/imperio/single/assemble", {
+        job_id: singleJobId,
+        title: (document.getElementById("s-topic")?.value || "").trim() || "Video ImperioPro",
         animate_hook_only: Boolean(document.getElementById("s-hook-only")?.checked),
         bg_music_style: document.getElementById("s-music")?.value || "auto",
-        format: document.getElementById("s-format").value,
-        tts: document.getElementById("s-tts").value,
-        visuals: document.getElementById("s-visuals").value
+        burn_subtitles: Boolean(document.getElementById("s-burn-subs")?.checked),
+        generate_thumbnail: true,
       });
-      activeBatchId = data.batch_id;
-      document.getElementById("queue-wrap").classList.add("active");
-      renderBatchQueue(data);
-      if (batchPollTimer) clearInterval(batchPollTimer);
-      batchPollTimer = setInterval(pollBatch, 1000);
-      setStatus("s-status", "Produciendo en vivo abajo (puedes ver escena por escena sin timeouts).", "ok");
-    } catch (e) { setStatus("s-status", e.message, "err"); }
+      renderSingleState(data);
+      startSinglePoll();
+    } catch (e) {
+      document.getElementById("s-btn-assemble").disabled = false;
+      setStatus("s-assemble-status", e.message, "err");
+    }
   }
 
   function fileToB64(file) {
@@ -2590,15 +3441,58 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
   }
 
   const PROVIDER_SECRET_KEYS = [
+    "DEEPINFRA_API_KEY", "FAL_KEY", "EVOLINK_API_KEY", "DEEPGRAM_API_KEY",
+    "ELEVENLABS_API_KEY", "DUBVOICE_API_KEY", "AI33_API_KEY", "KIE_API_KEY", "HEYGEN_API_KEY",
     "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY",
-    "TOGETHER_API_KEY", "FAL_KEY", "ELEVENLABS_API_KEY", "YOUTUBE_API_KEY"
+    "TOGETHER_API_KEY", "YOUTUBE_API_KEY", "PEXELS_API_KEY"
   ];
-  const PROVIDER_PREF_KEYS = ["IMPERIO_LLM_BASE_URL", "IMPERIO_LLM_MODEL", "ELEVENLABS_VOICE_ID"];
+  const PROVIDER_PREF_KEYS = [
+    "IMPERIO_LLM_BASE_URL", "IMPERIO_LLM_MODEL", "ELEVENLABS_VOICE_ID",
+    "IMPERIO_DUBVOICE_SPEAKER", "IMPERIO_KIE_MODEL"
+  ];
+  let latestProvidersData = null;
+
+  function openMissingKeysModal(customList = null) {
+    const missing = customList || (latestProvidersData?.missing_suite_keys || ["DeepInfra", "Deepgram", "Evolink", "DubVoice"]);
+    const box = document.getElementById("missing-keys-list");
+    if (box) {
+      box.innerHTML = missing.length
+        ? missing.map(name => `
+          <div style="display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:11px;border:1px solid rgba(239,68,68,0.45);background:rgba(239,68,68,0.08);font-size:0.84rem;font-weight:700;color:#fca5a5;">
+            <span>🔑</span><span>${esc(name)}</span>
+          </div>
+        `).join("")
+        : `<div style="padding:12px;border-radius:10px;background:var(--green-bg);color:#6ee7b7;font-size:0.82rem;">✅ ¡Todas las claves de la suite ya están configuradas!</div>`;
+    }
+    document.getElementById("missing-keys-modal").classList.add("open");
+  }
+
+  async function generateHeygenAvatarStep() {
+    if (latestProvidersData && !latestProvidersData.secrets?.HEYGEN_API_KEY?.configured) {
+      return openMissingKeysModal(["HeyGen (Avatar Presentador IA)"]);
+    }
+    const script = (document.getElementById("s-script")?.value || "").trim();
+    if (!script) return setStatus("s-status", "Escribe un guion primero para el avatar HeyGen.", "err");
+    const box = document.getElementById("s-heygen-out");
+    if (box) box.innerHTML = `<div class="status busy" style="display:block;">Renderizando avatar presentador con HeyGen API...</div>`;
+    try {
+      const res = await postJson("/api/imperio/heygen", { script, format: singleFormat });
+      if (box) {
+        box.innerHTML = `
+          <video src="${res.video_url}?t=${Date.now()}" controls playsinline style="margin-top:8px;"></video>
+          <div class="dl-bar"><a class="dl-link" href="${res.video_url}?download=1" download="avatar_heygen.mp4">⬇ Descargar Avatar HeyGen MP4</a></div>
+        `;
+      }
+    } catch (e) {
+      if (box) box.innerHTML = `<div class="status err" style="display:block;">${esc(e.message)}</div>`;
+    }
+  }
 
   async function loadProvidersConfig() {
     try {
       const res = await fetch("/api/config/providers");
       const data = await res.json();
+      latestProvidersData = data;
       const envEl = document.getElementById("prov-env-path");
       if (envEl && data.env_file) envEl.textContent = data.env_file;
       const llmEl = document.getElementById("prov-active-llm");
@@ -2610,7 +3504,7 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
         const st = document.getElementById(`st-${k}`);
         if (st) st.innerHTML = info.configured
           ? `<span style="color:#34d399;">✅ Activa (${esc(info.masked)})</span>`
-          : `<span style="color:var(--muted);">Sin clave</span>`;
+          : `<span style="color:var(--muted);">sin configurar</span>`;
         const inp = document.getElementById(`cfg-${k}`);
         if (inp) {
           inp.value = "";
@@ -2663,13 +3557,14 @@ NEVER BUY THIS | Tienda nocturna con oferta engañosa</textarea>
     } catch (_) {}
   }
 
-  loadChannels().then(() => { populateReplicaStyles(); loadMusicCatalog(); });
+  loadChannels().then(() => { populateReplicaStyles(); loadMusicCatalog(); loadNichesAndVoices(); });
   loadEbookPresets();
   loadMiniaturaState();
   loadBilling();
   loadProvidersConfig();
   loadRecentBatches();
   updateSingleCounter();
+  updateSingleAudioBtnLabel();
   renderScriptCards();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
   if (location.pathname === "/ImperioProPreview") openTool("imperio");

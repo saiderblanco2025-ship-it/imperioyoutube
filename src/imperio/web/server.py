@@ -31,7 +31,8 @@ from ..miniatura_engine import MiniaturaManager
 from ..music_engine import MUSIC_CATEGORIES, MusicStyleStore, produce_music_video, synthesize_music_wav
 from ..replica_engine import analyze_channel_for_replica
 from ..rodri_engine import RodriManager
-from ..styles_catalog import ChannelStore
+from ..single_studio import SingleVideoManager
+from ..styles_catalog import ChannelStore, NICHE_IDEAS_CATALOG, VOICE_CATALOG, render_style_preview_svg
 from ..suite_tools import (
     run_agente_pro,
     run_ebook_pro,
@@ -41,6 +42,7 @@ from ..suite_tools import (
 )
 from ..thumbnail import render_thumbnail
 from ..validator import validate_package
+from ..video_ai import generate_heygen_avatar_video
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 SAFE_NAME_RE = re.compile(r"^[A-Za-z0-9._-]+$")
@@ -72,13 +74,22 @@ def create_handler(output_root: Path, env_path: Path | None = None):
     output_root.mkdir(parents=True, exist_ok=True)
 
     SECRET_PROVIDER_KEYS = (
+        "DEEPINFRA_API_KEY",
+        "FAL_KEY",
+        "EVOLINK_API_KEY",
+        "DEEPGRAM_API_KEY",
+        "ELEVENLABS_API_KEY",
+        "DUBVOICE_API_KEY",
+        "AI33_API_KEY",
+        "KIE_API_KEY",
+        "HEYGEN_API_KEY",
         "GEMINI_API_KEY",
         "OPENROUTER_API_KEY",
         "OPENAI_API_KEY",
         "TOGETHER_API_KEY",
-        "FAL_KEY",
-        "ELEVENLABS_API_KEY",
         "YOUTUBE_API_KEY",
+        "PEXELS_API_KEY",
+        "PIXABAY_API_KEY",
         "IMPERIO_IMAGE_API_KEY",
         "IMPERIO_LLM_API_KEY",
     )
@@ -89,6 +100,12 @@ def create_handler(output_root: Path, env_path: Path | None = None):
         "IMPERIO_LLM_BASE_URL",
         "IMPERIO_LLM_MODEL",
         "ELEVENLABS_VOICE_ID",
+        "IMPERIO_EVOLINK_IMAGE_MODEL",
+        "IMPERIO_EVOLINK_MUSIC_MODEL",
+        "IMPERIO_KIE_MODEL",
+        "IMPERIO_HEYGEN_AVATAR_ID",
+        "IMPERIO_DUBVOICE_SPEAKER",
+        "IMPERIO_AI33_URL",
     )
     ALLOWED_PROVIDER_KEYS = set(SECRET_PROVIDER_KEYS) | set(PREF_PROVIDER_KEYS)
 
@@ -105,11 +122,27 @@ def create_handler(output_root: Path, env_path: Path | None = None):
             val = os.getenv(key, "").strip()
             secrets[key] = {"configured": bool(val), "masked": _mask_secret(val)}
         prefs = {key: os.getenv(key, "").strip() for key in PREF_PROVIDER_KEYS}
+        missing_core = [
+            name
+            for name, k in (
+                ("DeepInfra", "DEEPINFRA_API_KEY"),
+                ("Deepgram", "DEEPGRAM_API_KEY"),
+                ("Evolink", "EVOLINK_API_KEY"),
+                ("DubVoice", "DUBVOICE_API_KEY"),
+                ("Fal.ai", "FAL_KEY"),
+                ("ElevenLabs", "ELEVENLABS_API_KEY"),
+                ("Kie.ai", "KIE_API_KEY"),
+                ("HeyGen", "HEYGEN_API_KEY"),
+            )
+            if not secrets[k]["configured"]
+        ]
         return {
             "env_file": str(resolved_env_path),
             "secrets": secrets,
             "preferences": prefs,
+            "missing_suite_keys": missing_core,
             "active_llm": (
+                "deepinfra" if os.getenv("DEEPINFRA_API_KEY") else
                 "gemini" if os.getenv("GEMINI_API_KEY") else
                 "openrouter" if os.getenv("OPENROUTER_API_KEY") else
                 "openai" if os.getenv("OPENAI_API_KEY") else
@@ -149,6 +182,12 @@ def create_handler(output_root: Path, env_path: Path | None = None):
     batch_manager = BatchManager(
         output_root,
         db=db,
+        ledger=ledger,
+        queue=queue,
+        music_store=music_store,
+    )
+    single_manager = SingleVideoManager(
+        output_root,
         ledger=ledger,
         queue=queue,
         music_store=music_store,
@@ -294,6 +333,67 @@ def create_handler(output_root: Path, env_path: Path | None = None):
 
             if path == "/api/imperio/channels":
                 self._send_json(HTTPStatus.OK, {"channels": channel_store.list_channels()})
+                return
+
+            if path == "/api/imperio/niches":
+                self._send_json(HTTPStatus.OK, {"niches": NICHE_IDEAS_CATALOG, "voices": VOICE_CATALOG})
+                return
+
+            if path.startswith("/api/imperio/style-preview/"):
+                raw_name = path[len("/api/imperio/style-preview/") :].strip("/")
+                style_id = raw_name.rsplit(".", 1)[0] if "." in raw_name else raw_name
+                jpg_file = STATIC_DIR / "previews" / f"{style_id}.jpg"
+                if jpg_file.exists():
+                    self._serve_file(jpg_file)
+                    return
+                preset = channel_store.get_channel(style_id)
+                svg = render_style_preview_svg(preset).encode("utf-8")
+                self.send_response(HTTPStatus.OK)
+                self.send_header("Content-Type", "image/svg+xml; charset=utf-8")
+                self.send_header("Content-Length", str(len(svg)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(svg)
+                return
+
+            if path == "/api/imperio/tts-sample":
+                qs = parse_qs(parsed.query)
+                voice_id = qs.get("voice", ["es-ES-AlvaroNeural"])[0]
+                provider = qs.get("provider", ["edge"])[0]
+                sample_dir = output_root / "_tts_samples"
+                safe_vid = re.sub(r"[^A-Za-z0-9._-]+", "_", voice_id)
+                sample_wav = sample_dir / f"{provider}_{safe_vid}.wav"
+                if not sample_wav.exists():
+                    from ..models import Scene
+                    from ..tts import synthesize_scene_audio
+
+                    sample_dir.mkdir(parents=True, exist_ok=True)
+                    sample_scene = Scene(
+                        scene_id=1,
+                        duration_sec=3.0,
+                        narration_text="Hola, así sonará la narración profesional de tu video con Imperio Pro.",
+                        image_prompt="clean studio voice preview",
+                        camera_motion="static",
+                        transition="cut",
+                        sfx="soft tone",
+                    )
+                    sub_dir = sample_dir / f"tmp_{safe_vid}"
+                    sub_dir.mkdir(parents=True, exist_ok=True)
+                    out_w, _ = synthesize_scene_audio(sample_scene, sub_dir, provider=provider, voice=voice_id)
+                    sample_wav.write_bytes(out_w.read_bytes())
+                self._serve_file(sample_wav)
+                return
+
+            if path.startswith("/api/imperio/single/"):
+                job_id = path[len("/api/imperio/single/") :].strip("/")
+                if not SAFE_NAME_RE.match(job_id):
+                    self._send_json(HTTPStatus.BAD_REQUEST, {"error": "job_id inválido."})
+                    return
+                data = single_manager.get_state(job_id)
+                if data is None:
+                    self._send_json(HTTPStatus.NOT_FOUND, {"error": "Proyecto individual no encontrado."})
+                    return
+                self._send_json(HTTPStatus.OK, data)
                 return
 
             if path == "/api/music/styles":
@@ -456,6 +556,10 @@ def create_handler(output_root: Path, env_path: Path | None = None):
                     "/api/imperio/channels/delete": self._handle_delete_channel,
                     "/api/imperio/generate-script": self._handle_generate_script,
                     "/api/imperio/batch": self._handle_start_batch,
+                    "/api/imperio/single/audio": self._handle_single_audio,
+                    "/api/imperio/single/images": self._handle_single_images,
+                    "/api/imperio/single/assemble": self._handle_single_assemble,
+                    "/api/imperio/heygen": self._handle_heygen_avatar,
                     "/api/rodri/run": self._handle_rodri_run,
                     "/api/rodri": self._handle_rodri,
                     "/api/replica/analyze": self._handle_replica_analyze,
@@ -496,9 +600,86 @@ def create_handler(output_root: Path, env_path: Path | None = None):
                 style_lock=style_lock,
                 voice_id=str(body.get("voice_id", "es-ES-AlvaroNeural")),
                 voice_label=str(body.get("voice_label", "Narrador")),
-                seconds_per_scene=int(body.get("seconds_per_scene", 4)),
+                seconds_per_scene=int(body.get("seconds_per_scene", 5)),
+                has_character=bool(body.get("has_character", False)),
+                character_hint=str(body.get("character_hint", "")),
             )
             self._send_json(HTTPStatus.OK, {"channel": created, "channels": channel_store.list_channels()})
+
+        def _handle_single_audio(self, body: dict[str, Any]) -> None:
+            script = str(body.get("script", "")).strip()
+            audio_b64 = body.get("audio_base64") or None
+            if not script and not audio_b64:
+                raise ValueError("Pega tu guion o sube un archivo de audio primero.")
+            style_id = str(body.get("style_id") or "")
+            preset = channel_store.get_channel(style_id) if style_id else None
+            style_lock = str(body.get("style_lock") or (preset.style_lock if preset else ""))
+            st = single_manager.start_audio_step(
+                script=script,
+                title=str(body.get("title") or "Video ImperioPro"),
+                video_format=str(body.get("format", "16:9")),
+                tts_provider=str(body.get("tts", "edge")),
+                voice_id=str(body.get("voice") or (preset.voice_id if preset else "es-ES-AlvaroNeural")),
+                speed=float(body.get("speed") or 1.0),
+                seconds_per_scene=int(body.get("seconds_per_scene") or 5),
+                style_id=style_id,
+                style_lock=style_lock,
+                character_sheet=str(body.get("character_sheet") or (preset.character_hint if preset else "")),
+                mode=str(body.get("mode", "auto")),
+                audio_base64=audio_b64,
+                audio_filename=str(body.get("filename", "input.wav")),
+            )
+            self._send_json(HTTPStatus.OK, st)
+
+        def _handle_single_images(self, body: dict[str, Any]) -> None:
+            job_id = str(body.get("job_id", "")).strip()
+            if not job_id:
+                raise ValueError("Falta job_id del Paso 1.")
+            style_id = str(body.get("style_id") or "")
+            preset = channel_store.get_channel(style_id) if style_id else None
+            style_lock = str(body.get("style_lock") or (preset.style_lock if preset else ""))
+            scene_id_raw = body.get("scene_id")
+            st = single_manager.start_images_step(
+                job_id=job_id,
+                style_id=style_id,
+                style_lock=style_lock,
+                character_sheet=str(body.get("character_sheet") or ""),
+                video_format=str(body.get("format", "16:9")),
+                visual_provider=str(body.get("visuals", "auto")),
+                scene_id=int(scene_id_raw) if scene_id_raw is not None else None,
+            )
+            self._send_json(HTTPStatus.OK, st)
+
+        def _handle_single_assemble(self, body: dict[str, Any]) -> None:
+            job_id = str(body.get("job_id", "")).strip()
+            if not job_id:
+                raise ValueError("Falta job_id del proyecto.")
+            st = single_manager.start_assemble_step(
+                job_id=job_id,
+                animate_hook_only=bool(body.get("animate_hook_only", True)),
+                bg_music_style=str(body.get("bg_music_style", "auto")),
+                burn_subtitles=bool(body.get("burn_subtitles", True)),
+                generate_thumbnail=bool(body.get("generate_thumbnail", True)),
+                title=str(body.get("title", "")),
+            )
+            self._send_json(HTTPStatus.OK, st)
+
+        def _handle_heygen_avatar(self, body: dict[str, Any]) -> None:
+            script = str(body.get("script", "")).strip()
+            if not script:
+                raise ValueError("Escribe el guion que hablará el avatar HeyGen.")
+            job_id = _new_job_id("heygen")
+            job_dir = output_root / job_id
+            res = generate_heygen_avatar_video(
+                script=script,
+                out_mp4=job_dir / "final.mp4",
+                video_format=str(body.get("format", "16:9")),
+                avatar_id=str(body.get("avatar_id", "")),
+                voice_id=str(body.get("voice_id", "")),
+            )
+            video_url = f"/files/{job_id}/final.mp4"
+            queue.register_assets_from_result(job_id, "imperio", {"urls": {"video": video_url}})
+            self._send_json(HTTPStatus.OK, {**res, "job_id": job_id, "video_url": video_url})
 
         def _handle_delete_channel(self, body: dict[str, Any]) -> None:
             cid = str(body.get("id", "")).strip()

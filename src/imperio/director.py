@@ -81,6 +81,26 @@ _VISUAL_MOTIF_RULES: list[tuple[tuple[str, ...], str]] = [
         ("teléfono", "telefono", "hoy", "semana", "móvil", "phone", "actual"),
         "macro close-up of a person holding a sleek modern smartphone in a dimly lit commuter train, subtle city bokeh behind",
     ),
+    (
+        ("azúcar", "azucar", "gaseosa", "dulce", "dulces", "cucharaditas", "refresco", "fruta", "postre"),
+        "macro tabletop close-up of sugar cubes stacked beside a clear glass measuring cup and fresh berries on a bright kitchen counter",
+    ),
+    (
+        ("sangre", "cuerpo", "corazón", "corazon", "caminar", "caminando", "energía", "energia", "músculos", "musculos"),
+        "clean visual metaphor of an energetic runner stepping into bright morning sunlight along a tree-lined park path, crisp shallow depth",
+    ),
+    (
+        ("cerebro", "mente", "hábito", "habito", "dormir", "sueño", "sueno", "dopamina", "memoria", "estrés", "estres"),
+        "stylized glowing neural network and calm bedroom window at dawn with soft light streaming over an open notebook",
+    ),
+    (
+        ("carro", "carros", "motor", "eléctrico", "electrico", "frenas", "abs", "llantas", "volante"),
+        "clean cutaway workshop view of a precision car engine and shining brake rotor illuminated under warm overhead studio lamps",
+    ),
+    (
+        ("viaje", "viajar", "avión", "avion", "tren", "japón", "japon", "islandia", "camino"),
+        "panoramic scenic composition of a sleek passenger train gliding past coastal mountains at golden hour",
+    ),
 ]
 
 
@@ -94,8 +114,10 @@ def detect_niche(script: str) -> str:
     return "ciencia_historia"
 
 
-def detect_character_sheet(script: str) -> str:
-    """Extrae una ficha física inmutable si hay un protagonista recurrente claro."""
+def detect_character_sheet(script: str, character_sheet_override: str | None = None) -> str:
+    """Extrae una ficha física inmutable si hay un protagonista recurrente claro o usa el override del usuario."""
+    if character_sheet_override and character_sheet_override.strip():
+        return character_sheet_override.strip()
     lowered = script.lower()
     if any(k in lowered for k in ("ingeniero", "programador", "técnico", "engineer")):
         return (
@@ -190,8 +212,11 @@ def _build_scene_visual(
         )
         matched_action = framing_cycle[(scene_idx - 1) % len(framing_cycle)]
 
-    character_triggers = {"ingeniero", "trabajó", "él", "ella", "solitario", "su", "engineer"}
-    uses_character = character_sheet != "N/A" and bool(word_tokens & character_triggers)
+    if character_sheet != "N/A":
+        character_triggers = {"ingeniero", "trabajó", "él", "ella", "solitario", "su", "engineer", "cuerpo", "persona", "tú", "tu", "mente", "cerebro"}
+        uses_character = bool(word_tokens & character_triggers) or (scene_idx % 2 == 1)
+    else:
+        uses_character = False
     parts = [matched_action]
     if uses_character:
         parts.append(character_sheet)
@@ -225,12 +250,13 @@ def generate_package_deterministic(
     video_format: str = "16:9",
     style_override: str | None = None,
     seconds_per_scene: int = 4,
+    character_sheet_override: str | None = None,
 ) -> ProductionPackage:
     """Genera el paquete completo de producción sin llamadas externas a LLM."""
     niche = detect_niche(script)
     profile = _NICHE_PROFILES[niche]
     style_lock = style_override.strip() if style_override else profile["style_lock"]
-    character_sheet = detect_character_sheet(script)
+    character_sheet = detect_character_sheet(script, character_sheet_override=character_sheet_override)
     min_w, max_w = words_bounds_for_scene_seconds(seconds_per_scene)
     chunks = segment_script(script, min_words=min_w, max_words=max_w)
 
@@ -290,12 +316,18 @@ def _resolve_llm_config(
     api_key: str | None = None,
     model: str | None = None,
 ) -> tuple[str, str, str]:
-    """Resuelve endpoint/key/modelo desde argumentos o GEMINI / OPENROUTER / OPENAI / IMPERIO_LLM."""
+    """Resuelve endpoint/key/modelo desde argumentos o DEEPINFRA / GEMINI / OPENROUTER / OPENAI / IMPERIO_LLM."""
     endpoint = (base_url or os.getenv("IMPERIO_LLM_BASE_URL", "")).strip().rstrip("/")
     key = (api_key or os.getenv("IMPERIO_LLM_API_KEY", "")).strip()
     llm_model = (model or os.getenv("IMPERIO_LLM_MODEL", "")).strip()
 
     if not endpoint:
+        if os.getenv("DEEPINFRA_API_KEY"):
+            return (
+                "https://api.deepinfra.com/v1/openai",
+                os.environ["DEEPINFRA_API_KEY"].strip(),
+                llm_model or os.getenv("IMPERIO_DEEPINFRA_MODEL", "Qwen/Qwen2.5-72B-Instruct"),
+            )
         if os.getenv("GEMINI_API_KEY"):
             return (
                 "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -368,10 +400,12 @@ def generate_package_llm(
     model: str | None = None,
     style_override: str | None = None,
     seconds_per_scene: int = 4,
+    character_sheet_override: str | None = None,
 ) -> ProductionPackage:
     """Genera el paquete usando Gemini, OpenRouter, OpenAI, Ollama o cualquier endpoint compatible.
 
-    Soporta guiones largos (20–60+ minutos) procesándolos por bloques manteniendo Style Lock fijo.
+    Soporta guiones largos (20–60+ minutos) procesándolos por bloques manteniendo Style Lock fijo
+    y conservando palabra por palabra cada escena del guion original.
     """
     endpoint, key, llm_model = _resolve_llm_config(base_url, api_key, model)
     if not endpoint:
@@ -387,51 +421,99 @@ def generate_package_llm(
 
     master_meta: dict[str, Any] | None = None
     all_scenes: list[dict[str, Any]] = []
+    niche_guess = detect_niche(script)
+    fallback_profile = _NICHE_PROFILES[niche_guess]
+    forced_char = (character_sheet_override or "").strip()
 
     for b_idx, block_chunks in enumerate(chunk_blocks):
-        block_text = " ".join(block_chunks)
+        numbered_lines = "\n".join(f"[{idx + 1}] {ch}" for idx, ch in enumerate(block_chunks))
         locked_instruction = ""
         if style_override:
-            locked_instruction += f"\nUsa OBLIGATORIAMENTE este style_lock: {style_override.strip()}"
+            locked_instruction += f"\nUsa OBLIGATORIAMENTE este style_lock en cada image_prompt: {style_override.strip()}"
+        if forced_char:
+            locked_instruction += f"\nUsa OBLIGATORIAMENTE este character_sheet cuando aparezca el personaje: {forced_char}"
         if master_meta is not None:
             locked_instruction += (
                 f"\nMantén EXACTAMENTE este style_lock: {master_meta['style_lock']}"
                 f"\nMantén EXACTAMENTE este character_sheet: {master_meta['character_sheet']}"
             )
         user_message = (
-            f"Formato solicitado: {video_format}. Ritmo objetivo: ~{seconds_per_scene}s por escena ({min_w}-{max_w} palabras/escena)."
+            f"Formato solicitado: {video_format}. Ritmo objetivo: ~{seconds_per_scene}s por escena. "
+            f"Debes devolver exactamente {len(block_chunks)} objetos en 'scenes', uno por cada línea numerada [1]..[{len(block_chunks)}]."
             f"{locked_instruction}\n"
+            "En cada escena escribe un 'image_prompt' en inglés concreto, visual y específico para su frase (prohibido texto dentro de la imagen o palabras vagas).\n"
             "Devuelve EXCLUSIVAMENTE un objeto JSON válido con las claves: "
             "format, niche, style_lock, character_sheet, voice_direction, music_mood, scenes "
-            "(donde cada escena tenga scene_id, duration_sec, narration_text, image_prompt, "
-            "camera_motion, transition, sfx).\n\n"
-            f"GUION EXACTO (no omitas ni cambies ninguna palabra):\n{block_text}"
+            "(cada objeto: scene_id, duration_sec, narration_text, image_prompt, camera_motion, transition, sfx).\n\n"
+            f"ESCENAS EXACTAS DEL BLOQUE:\n{numbered_lines}"
         )
-        content = _post_chat_completion(
-            endpoint=endpoint,
-            api_key=key,
-            model=llm_model,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_message},
-            ],
-            temperature=0.3,
-        )
-        parsed = _extract_json_block(content)
+        parsed: dict[str, Any] = {}
+        try:
+            content = _post_chat_completion(
+                endpoint=endpoint,
+                api_key=key,
+                model=llm_model,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_message},
+                ],
+                temperature=0.35,
+            )
+            parsed = _extract_json_block(content)
+        except Exception:
+            parsed = {}
+
         if master_meta is None:
             master_meta = {
                 "format": video_format,
-                "niche": parsed.get("niche") or detect_niche(script),
-                "style_lock": style_override.strip() if style_override else (parsed.get("style_lock") or _NICHE_PROFILES["finanzas_negocios"]["style_lock"]),
-                "character_sheet": parsed.get("character_sheet") or "N/A",
-                "voice_direction": parsed.get("voice_direction") or _NICHE_PROFILES["finanzas_negocios"]["voice_direction"],
-                "music_mood": parsed.get("music_mood") or _NICHE_PROFILES["finanzas_negocios"]["music_mood"],
+                "niche": parsed.get("niche") or niche_guess,
+                "style_lock": style_override.strip() if style_override else (parsed.get("style_lock") or fallback_profile["style_lock"]),
+                "character_sheet": forced_char or parsed.get("character_sheet") or detect_character_sheet(script),
+                "voice_direction": parsed.get("voice_direction") or fallback_profile["voice_direction"],
+                "music_mood": parsed.get("music_mood") or fallback_profile["music_mood"],
             }
-        for sc in parsed.get("scenes", []):
-            all_scenes.append(sc)
 
-    for idx, sc in enumerate(all_scenes, start=1):
-        sc["scene_id"] = idx
+        llm_scenes = list(parsed.get("scenes") or [])
+        for local_idx, exact_chunk in enumerate(block_chunks):
+            cand = llm_scenes[local_idx] if local_idx < len(llm_scenes) and isinstance(llm_scenes[local_idx], dict) else {}
+            global_idx = len(all_scenes) + 1
+            raw_prompt = str(cand.get("image_prompt") or "").strip()
+            if not raw_prompt or len(raw_prompt) < 18:
+                raw_prompt, fallback_sfx = _build_scene_visual(
+                    chunk=exact_chunk,
+                    scene_idx=global_idx,
+                    style_lock=master_meta["style_lock"],
+                    character_sheet=master_meta["character_sheet"],
+                    aspect_ratio=video_format,
+                )
+            else:
+                # Garantiza style_lock presente si el LLM lo recortó y limpia menciones vagas
+                if style_override and style_override.strip()[:24].lower() not in raw_prompt.lower():
+                    raw_prompt = f"{raw_prompt}, {master_meta['style_lock']}, aspect ratio {video_format}"
+                fallback_sfx = str(cand.get("sfx") or "subtle ambient whoosh")
+
+            motion = str(cand.get("camera_motion") or CAMERA_MOTIONS[(global_idx - 1) % len(CAMERA_MOTIONS)])
+            if motion not in CAMERA_MOTIONS:
+                motion = CAMERA_MOTIONS[(global_idx - 1) % len(CAMERA_MOTIONS)]
+            trans = str(cand.get("transition") or ("crossfade" if global_idx % 3 == 0 else "cut"))
+            if trans not in ("cut", "crossfade", "dip_to_black"):
+                trans = "cut"
+
+            all_scenes.append(
+                {
+                    "scene_id": global_idx,
+                    "duration_sec": max(3.5, round(estimate_duration_sec(exact_chunk, wpm=150), 2)),
+                    "narration_text": exact_chunk,
+                    "image_prompt": raw_prompt,
+                    "camera_motion": motion,
+                    "transition": trans,
+                    "sfx": str(cand.get("sfx") or fallback_sfx),
+                    "music_cue": master_meta["music_mood"] if global_idx == 1 else "",
+                }
+            )
+
+    if not all_scenes:
+        raise ValueError("El LLM no devolvió escenas utilizables.")
 
     merged = {
         **(master_meta or {}),
@@ -617,6 +699,7 @@ def create_production_package(
     mode: str = "auto",
     style_override: str | None = None,
     seconds_per_scene: int = 4,
+    character_sheet_override: str | None = None,
 ) -> ProductionPackage:
     """Punto de entrada principal: usa LLM si está configurado en modo llm/auto, o motor local."""
     if mode == "llm":
@@ -625,9 +708,10 @@ def create_production_package(
             video_format=video_format,
             style_override=style_override,
             seconds_per_scene=seconds_per_scene,
+            character_sheet_override=character_sheet_override,
         )
     if mode == "auto" and any(
-        os.getenv(k) for k in ("IMPERIO_LLM_BASE_URL", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY")
+        os.getenv(k) for k in ("IMPERIO_LLM_BASE_URL", "DEEPINFRA_API_KEY", "GEMINI_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY")
     ):
         try:
             return generate_package_llm(
@@ -635,6 +719,7 @@ def create_production_package(
                 video_format=video_format,
                 style_override=style_override,
                 seconds_per_scene=seconds_per_scene,
+                character_sheet_override=character_sheet_override,
             )
         except Exception:
             return generate_package_deterministic(
@@ -642,10 +727,12 @@ def create_production_package(
                 video_format=video_format,
                 style_override=style_override,
                 seconds_per_scene=seconds_per_scene,
+                character_sheet_override=character_sheet_override,
             )
     return generate_package_deterministic(
         script=script,
         video_format=video_format,
         style_override=style_override,
         seconds_per_scene=seconds_per_scene,
+        character_sheet_override=character_sheet_override,
     )
